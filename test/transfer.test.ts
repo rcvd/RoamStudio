@@ -51,6 +51,11 @@ const read = (text: string) => {
 };
 
 describe("Feather icon theme", () => {
+  it("imports Catppuccin as a theme", () => {
+    const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Catppuccin" } }));
+    expect(result.settings).toEqual({ "rs-theme": "Catppuccin" });
+  });
+
   it("imports and exports a stored Feather choice as Lucide", () => {
     const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-icon-theme": "feather" } }));
     expect(result.settings).toEqual({ "rs-icon-theme": "lucide" });

@@ -2111,16 +2111,6 @@ textarea.roamstudio-import-dialog__text {
   --craft-bg-dark: light-dark(#202224, #222222);
 }
 
-html.roamstudio-craft-hard {
-  --craft-bg-light: light-dark(#ffffff, #f4f4f4);
-  --craft-bg-dark: light-dark(#202224, #222222);
-}
-
-html.roamstudio-craft-soft {
-  --craft-bg-light: light-dark(#ffffff, #f4f4f4);
-  --craft-bg-dark: light-dark(#202224, #222222);
-}
-
 html:root {
   color-scheme: light dark !important;
 }

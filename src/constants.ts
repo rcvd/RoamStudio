@@ -32,7 +32,8 @@ export const THEME_GRUVBOX = "Gruvbox";
 export const THEME_QUATTRO = "Quattro";
 export const THEME_CRAFT = "Craft";
 export const THEME_THINGS = "Things";
-export const THEMES = [THEME_QUATTRO, THEME_CRAFT, THEME_THINGS, THEME_BLUEPRINT, THEME_GRUVBOX] as const;
+export const THEME_CATPPUCCIN = "Catppuccin";
+export const THEMES = [THEME_QUATTRO, THEME_CRAFT, THEME_THINGS, THEME_BLUEPRINT, THEME_GRUVBOX, THEME_CATPPUCCIN] as const;
 /** The theme of a fresh install. */
 export const THEME_DEFAULT = THEME_QUATTRO;
 

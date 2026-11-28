@@ -29,6 +29,7 @@ Choose a theme in the extension's settings in Roam Depot:
   - **Things**: after the Things app. Blue page links, green tag pills and gray date pills.
   - **Blueprint**: Roam's own BlueprintJS look, consistent in every mode.
   - **Gruvbox**: the Gruvbox color scheme.
+  - **Catppuccin**: the Catppuccin color scheme, Latte in Light and Mocha in Dark.
 
   Quattro, Craft and Things reproduce the previous Roam Studio's themes. The fonts they bring (iA Writer, Roboto Mono, Inconsolata) are embedded, so they work offline.
 
@@ -41,7 +42,7 @@ Choose a theme in the extension's settings in Roam Depot:
 
 Both settings take effect at once, and the Auto, Dark and Light modes work the same for every theme.
 
-Gruvbox is based on the [Gruvbox color scheme](https://github.com/morhetz/gruvbox) by Pavel Pertsev, MIT licensed.
+Gruvbox is based on the [Gruvbox color scheme](https://github.com/morhetz/gruvbox) by Pavel Pertsev, MIT licensed. Catppuccin is based on the [Catppuccin palette](https://github.com/catppuccin/palette) (v1.8.0), MIT licensed; where an official color is too faint to read as text in Roam, the theme uses a slightly darker or lighter shade of it.
 
 The Lucide icon theme uses icons by [Lucide](https://lucide.dev) (ISC license; icons derived from Feather, MIT license), see `icons/LICENSE-lucide.txt`. The Phosphor icon theme uses icons by [Phosphor Icons](https://phosphoricons.com) (MIT license), see `icons/LICENSE-phosphor.txt`.
 

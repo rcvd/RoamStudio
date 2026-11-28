@@ -9,6 +9,7 @@ import { chooseSegment, chooseTheme, load, q, qa, setting } from "./helpers";
 // Fixed paths: Vite rewrites `new URL()` with a template string into a glob import.
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 const blueprint = readFileSync(here("../src/themes/blueprint.css"), "utf8");
+const catppuccin = readFileSync(here("../src/themes/catppuccin.css"), "utf8");
 const gruvbox = readFileSync(here("../src/themes/gruvbox.css"), "utf8");
 const quattro = readFileSync(here("../src/themes/quattro.css"), "utf8");
 
@@ -45,6 +46,20 @@ describe("theme selection", () => {
     expect(qa("button", setting(SETTING_GRUVBOX_CONTRAST)).map((b) => b.textContent)).toEqual(["medium", "hard", "soft"]);
   });
 
+  it("lists the themes in panel order, Catppuccin after Gruvbox", () => {
+    expect([...THEMES]).toEqual(["Quattro", "Craft", "Things", "Blueprint", "Gruvbox", "Catppuccin"]);
+  });
+
+  it("switches to Catppuccin with exactly one theme stylesheet and no contrast class, whatever contrast is stored", () => {
+    current = load({ [SETTING_THEME]: "Gruvbox", [SETTING_GRUVBOX_CONTRAST]: "hard" });
+    expect(hasClass(CSS_CLASS_GRUVBOX_HARD)).toBe(true);
+    chooseTheme("Catppuccin");
+    expect(styles()).toHaveLength(1);
+    expect(styleText()).toBe(catppuccin);
+    expect(hasClass(CSS_CLASS_GRUVBOX_HARD) || hasClass(CSS_CLASS_GRUVBOX_SOFT)).toBe(false);
+    expect(setting(SETTING_GRUVBOX_CONTRAST)).toBeNull();
+  });
+
   it("switches the theme in the single style element and keeps the appearance mode", () => {
     current = load({ [SETTING_APPEARANCE]: APPEARANCE_DARK });
     const element = document.getElementById(STYLE_ELEMENT_ID);
@@ -77,7 +92,7 @@ describe("theme selection", () => {
   });
 
   it("falls back to the default theme for an unknown stored theme", () => {
-    current = load({ [SETTING_THEME]: "Solarized" });
+    current = load({ [SETTING_THEME]: "Nord" });
     expect(styleText()).toBe(quattro);
     expect(q<HTMLSelectElement>("select", setting(SETTING_THEME)).value).toBe("Quattro");
   });

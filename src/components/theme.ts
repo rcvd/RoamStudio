@@ -8,6 +8,7 @@
  * appearance mode (Auto/Dark/Light, see dm-toggle) is not touched.
  */
 import blueprintCss from "../themes/blueprint.css";
+import catppuccinCss from "../themes/catppuccin.css";
 import craftCss from "../themes/craft.css";
 import gruvboxCss from "../themes/gruvbox.css";
 import quattroCss from "../themes/quattro.css";
@@ -23,6 +24,7 @@ import {
   SETTING_THEME,
   STYLE_ELEMENT_ID,
   THEME_BLUEPRINT,
+  THEME_CATPPUCCIN,
   THEME_CRAFT,
   THEME_GRUVBOX,
   THEME_QUATTRO,
@@ -40,6 +42,7 @@ const STYLESHEETS: Record<Theme, string> = {
   [THEME_THINGS]: thingsCss,
   [THEME_BLUEPRINT]: blueprintCss,
   [THEME_GRUVBOX]: gruvboxCss,
+  [THEME_CATPPUCCIN]: catppuccinCss,
 };
 
 /**

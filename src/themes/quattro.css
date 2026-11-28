@@ -2111,16 +2111,6 @@ textarea.roamstudio-import-dialog__text {
   --quattro-bg-dark: light-dark(#171717, #171717);
 }
 
-html.roamstudio-quattro-hard {
-  --quattro-bg-light: light-dark(#ffffff, #c3c3c3);
-  --quattro-bg-dark: light-dark(#171717, #171717);
-}
-
-html.roamstudio-quattro-soft {
-  --quattro-bg-light: light-dark(#ffffff, #c3c3c3);
-  --quattro-bg-dark: light-dark(#171717, #171717);
-}
-
 html:root {
   color-scheme: light dark !important;
 }
