@@ -332,7 +332,7 @@ table.bp3-html-table tfoot tr:first-child td {
 .bp3-light .rm-diagram,
 .rm-diagram {
   background-color: var(--everforest-bg-light) !important;
-  --group-area-fill-color: rgba(var(--everforest-light-gray3), 0.2);
+  --group-area-fill-color: color-mix(in srgb, var(--everforest-light-gray3) 20%, transparent);
   --block-fill-color: #fffbef;
   --block-text-color: #1e2326;
   --block-border-color: var(--everforest-gray4);
@@ -346,7 +346,7 @@ table.bp3-html-table tfoot tr:first-child td {
 @media (prefers-color-scheme: dark) {
   html:not(.bp3-light) .rm-diagram {
     background-color: var(--everforest-bg-dark) !important;
-    --group-area-fill-color: rgba(var(--everforest-light-gray3), 0.2);
+    --group-area-fill-color: color-mix(in srgb, var(--everforest-light-gray3) 20%, transparent);
     --block-fill-color: #fffbef;
     --block-text-color: #1e2326;
     --block-border-color: var(--everforest-gray4);
@@ -378,7 +378,7 @@ table.bp3-html-table tfoot tr:first-child td {
 }
 .bp3-dark .rm-diagram {
   background-color: var(--everforest-bg-dark) !important;
-  --group-area-fill-color: rgba(var(--everforest-light-gray3), 0.2);
+  --group-area-fill-color: color-mix(in srgb, var(--everforest-light-gray3) 20%, transparent);
   --block-fill-color: #fffbef;
   --block-text-color: #1e2326;
   --block-border-color: var(--everforest-gray4);
