@@ -111,7 +111,7 @@ describe("stored values", () => {
   });
 
   it("read missing, unknown or malformed values as the default", () => {
-    expect(readValue(theme, "Solarized")).toBe(defaultValue(theme));
+    expect(readValue(theme, "Nord")).toBe(defaultValue(theme));
     expect(readValue(size, "huge")).toBeNull();
     expect(readValue(linkColor, "rose-650")).toBeNull();
     expect(readValue(linkColor, "salmon-600")).toBeNull();

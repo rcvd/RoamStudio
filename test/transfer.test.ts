@@ -58,6 +58,11 @@ describe("Feather icon theme", () => {
     expect(exportDocument(store.lookup).settings).toEqual({ "rs-theme": "Everforest", "rs-everforest-contrast": "hard" });
   });
 
+  it("imports Solarized as a theme", () => {
+    const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Solarized" } }));
+    expect(result.settings).toEqual({ "rs-theme": "Solarized" });
+  });
+
   it("imports Catppuccin as a theme", () => {
     const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Catppuccin" } }));
     expect(result.settings).toEqual({ "rs-theme": "Catppuccin" });

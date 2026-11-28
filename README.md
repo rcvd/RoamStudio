@@ -31,6 +31,7 @@ Choose a theme in the extension's settings in Roam Depot:
   - **Gruvbox**: the Gruvbox color scheme.
   - **Catppuccin**: the Catppuccin color scheme, Latte in Light and Mocha in Dark.
   - **Everforest**: the Everforest color scheme, its Light and Dark variants.
+  - **Solarized**: the Solarized color scheme, Solarized Light and Dark. Body text uses Solarized's emphasized tone and muted text its body tone, one step stronger than in editors, so Roam's text stays readable.
 
   Quattro, Craft and Things reproduce the previous Roam Studio's themes. The fonts they bring (iA Writer, Roboto Mono, Inconsolata) are embedded, so they work offline.
 
@@ -44,7 +45,7 @@ Choose a theme in the extension's settings in Roam Depot:
 
 Both settings take effect at once, and the Auto, Dark and Light modes work the same for every theme.
 
-Gruvbox is based on the [Gruvbox color scheme](https://github.com/morhetz/gruvbox) by Pavel Pertsev, MIT licensed. Catppuccin is based on the [Catppuccin palette](https://github.com/catppuccin/palette) (v1.8.0), MIT licensed; where an official color is too faint to read as text in Roam, the theme uses a slightly darker or lighter shade of it. Everforest is based on the [Everforest color scheme](https://github.com/sainnhe/everforest) by sainnhe, MIT licensed, with the same treatment of faint colors.
+Gruvbox is based on the [Gruvbox color scheme](https://github.com/morhetz/gruvbox) by Pavel Pertsev, MIT licensed. Catppuccin is based on the [Catppuccin palette](https://github.com/catppuccin/palette) (v1.8.0), MIT licensed; where an official color is too faint to read as text in Roam, the theme uses a slightly darker or lighter shade of it. Everforest is based on the [Everforest color scheme](https://github.com/sainnhe/everforest) by sainnhe, MIT licensed, with the same treatment of faint colors. Solarized is based on [Solarized](https://ethanschoonover.com/solarized/) by Ethan Schoonover, MIT licensed, likewise.
 
 The Lucide icon theme uses icons by [Lucide](https://lucide.dev) (ISC license; icons derived from Feather, MIT license), see `icons/LICENSE-lucide.txt`. The Phosphor icon theme uses icons by [Phosphor Icons](https://phosphoricons.com) (MIT license), see `icons/LICENSE-phosphor.txt`.
 

@@ -14,6 +14,7 @@ import craftCss from "../themes/craft.css";
 import everforestCss from "../themes/everforest.css";
 import gruvboxCss from "../themes/gruvbox.css";
 import quattroCss from "../themes/quattro.css";
+import solarizedCss from "../themes/solarized.css";
 import thingsCss from "../themes/things.css";
 import themeFonts from "../themes/fonts.json";
 import {
@@ -28,6 +29,7 @@ import {
   THEME_EVERFOREST,
   THEME_GRUVBOX,
   THEME_QUATTRO,
+  THEME_SOLARIZED,
   THEME_THINGS,
   type THEMES,
 } from "../constants";
@@ -44,6 +46,7 @@ const STYLESHEETS: Record<Theme, string> = {
   [THEME_GRUVBOX]: gruvboxCss,
   [THEME_CATPPUCCIN]: catppuccinCss,
   [THEME_EVERFOREST]: everforestCss,
+  [THEME_SOLARIZED]: solarizedCss,
 };
 
 /**

@@ -35,7 +35,8 @@ export const THEME_CRAFT = "Craft";
 export const THEME_THINGS = "Things";
 export const THEME_CATPPUCCIN = "Catppuccin";
 export const THEME_EVERFOREST = "Everforest";
-export const THEMES = [THEME_QUATTRO, THEME_CRAFT, THEME_THINGS, THEME_BLUEPRINT, THEME_GRUVBOX, THEME_CATPPUCCIN, THEME_EVERFOREST] as const;
+export const THEME_SOLARIZED = "Solarized";
+export const THEMES = [THEME_QUATTRO, THEME_CRAFT, THEME_THINGS, THEME_BLUEPRINT, THEME_GRUVBOX, THEME_CATPPUCCIN, THEME_EVERFOREST, THEME_SOLARIZED] as const;
 /** The theme of a fresh install. */
 export const THEME_DEFAULT = THEME_QUATTRO;
 
