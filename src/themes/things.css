@@ -26700,8 +26700,7 @@ code {
   color: var(--rs-h1-color, light-dark(#26272b, var(--things-bg-light)));
 }
 
-.rm-level1, .rm-heading-level-1 > .rm-block__self .rm-block__input,
-.bp3-light .rm-level1, .bp3-light .rm-heading-level-1 > .rm-block__self .rm-block__input {
+.rm-level1, .rm-heading-level-1 > .rm-block__self .rm-block__input {
   font-family: var(--rs-font-heading, Inter, sans-serif);
   font-size: var(--rs-h1-size, 28px);
   font-weight: 600;
@@ -26713,8 +26712,7 @@ code {
   color: var(--rs-h2-color, light-dark(#26272b, var(--things-bg-light)));
 }
 
-.level2, .rm-level2, .rm-heading-level-2 > .rm-block__self .rm-block__input,
-.bp3-light .level2, .bp3-light .rm-level2, .bp3-light .rm-heading-level-2 > .rm-block__self .rm-block__input {
+.level2, .rm-level2, .rm-heading-level-2 > .rm-block__self .rm-block__input {
   font-family: var(--rs-font-heading, Inter, sans-serif) !important;
   font-size: var(--rs-h2-size, 22px);
   font-weight: 600;
@@ -26726,8 +26724,7 @@ code {
   color: var(--rs-h3-color, light-dark(#26272b, var(--things-bg-light)));
 }
 
-.rm-level3, .rm-heading-level-3 > .rm-block__self .rm-block__input,
-.bp3-light .rm-level3, .bp3-light .rm-heading-level-3 > .rm-block__self .rm-block__input {
+.rm-level3, .rm-heading-level-3 > .rm-block__self .rm-block__input {
   font-family: var(--rs-font-heading, Inter, sans-serif);
   font-size: var(--rs-h3-size, 18px);
   font-weight: 600;
@@ -27185,6 +27182,12 @@ a.rm-alias--page:hover, a.rm-alias--block:hover {
 
 .roam-body .roam-app .roam-body-main .roam-article {
   font-family: var(--rs-font-main, Inter, sans-serif);
+}
+
+.roam-article > div, .roam-log-page {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: var(--rs-line-width, none);
 }
 
 .roam-body .roam-app .roam-body-main,

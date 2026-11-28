@@ -14,6 +14,7 @@ import craftCss from "../themes/craft.css";
 import everforestCss from "../themes/everforest.css";
 import gruvboxCss from "../themes/gruvbox.css";
 import quattroCss from "../themes/quattro.css";
+import minimalCss from "../themes/minimal.css";
 import solarizedCss from "../themes/solarized.css";
 import thingsCss from "../themes/things.css";
 import themeFonts from "../themes/fonts.json";
@@ -29,6 +30,7 @@ import {
   THEME_EVERFOREST,
   THEME_GRUVBOX,
   THEME_QUATTRO,
+  THEME_MINIMAL,
   THEME_SOLARIZED,
   THEME_THINGS,
   type THEMES,
@@ -47,6 +49,7 @@ const STYLESHEETS: Record<Theme, string> = {
   [THEME_CATPPUCCIN]: catppuccinCss,
   [THEME_EVERFOREST]: everforestCss,
   [THEME_SOLARIZED]: solarizedCss,
+  [THEME_MINIMAL]: minimalCss,
 };
 
 /**

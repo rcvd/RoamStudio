@@ -124,6 +124,13 @@ const LINE_SPACINGS: Option[] = [
   { value: "large", label: "large", css: "calc(var(--rs-font-size, 15px) + 10px)" },
 ];
 
+const LINE_WIDTHS: Option[] = [
+  { value: "34rem", label: "narrow (34rem)", css: "34rem" },
+  { value: "40rem", label: "medium (40rem)", css: "40rem" },
+  { value: "50rem", label: "wide (50rem)", css: "50rem" },
+  { value: "full", label: "full width", css: "none" },
+];
+
 const HEADING_SIZES: Option[] = [
   { value: "text", label: "text (1rem)", css: "1rem" },
   { value: "xs", label: "extra small (1.2rem)", css: "1.2rem" },
@@ -271,6 +278,7 @@ export const GROUPS: Group[] = [
         choice("rs-font-main", "Font family", "Font of page text, references, the right sidebar and the log page", TEXT_FONTS, tokens("font-main"), { control: "font" }),
         choice("rs-font-size", "Base font size", "Root font size; other sizes scale with it", PX_SIZES, tokens("font-size")),
         choice("rs-line-spacing", "Line spacing", "Line height of block text", LINE_SPACINGS, tokens("line-height")),
+        choice("rs-line-width", "Line width", "Maximum width of the page and the log pages, centered", LINE_WIDTHS, tokens("line-width")),
       ],
     }],
   },

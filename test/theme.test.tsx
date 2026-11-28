@@ -12,6 +12,7 @@ const blueprint = readFileSync(here("../src/themes/blueprint.css"), "utf8");
 const catppuccin = readFileSync(here("../src/themes/catppuccin.css"), "utf8");
 const everforest = readFileSync(here("../src/themes/everforest.css"), "utf8");
 const solarized = readFileSync(here("../src/themes/solarized.css"), "utf8");
+const minimal = readFileSync(here("../src/themes/minimal.css"), "utf8");
 const gruvbox = readFileSync(here("../src/themes/gruvbox.css"), "utf8");
 const quattro = readFileSync(here("../src/themes/quattro.css"), "utf8");
 
@@ -49,7 +50,7 @@ describe("theme selection", () => {
   });
 
   it("lists the themes in panel order, Catppuccin, Everforest and Solarized after Gruvbox", () => {
-    expect([...THEMES]).toEqual(["Quattro", "Craft", "Things", "Blueprint", "Gruvbox", "Catppuccin", "Everforest", "Solarized"]);
+    expect([...THEMES]).toEqual(["Quattro", "Craft", "Things", "Blueprint", "Gruvbox", "Catppuccin", "Everforest", "Solarized", "Minimal"]);
   });
 
   it("switches to Catppuccin with exactly one theme stylesheet and no contrast class, whatever contrast is stored", () => {
@@ -91,6 +92,14 @@ describe("theme selection", () => {
     expect(hasClass(CSS_CLASS_EVERFOREST_SOFT)).toBe(false);
     expect(setting(SETTING_EVERFOREST_CONTRAST)).toBeNull();
     expect(setting(SETTING_GRUVBOX_CONTRAST)).toBeNull();
+  });
+
+  it("switches to Minimal with one theme stylesheet and no contrast class", () => {
+    current = load({ [SETTING_THEME]: "Everforest", [SETTING_EVERFOREST_CONTRAST]: "soft" });
+    chooseTheme("Minimal");
+    expect(styles()).toHaveLength(1);
+    expect(styleText()).toBe(minimal);
+    expect(hasClass(CSS_CLASS_EVERFOREST_SOFT)).toBe(false);
   });
 
   it("stores no contrast when Everforest is chosen", () => {

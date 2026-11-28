@@ -51,6 +51,13 @@ const read = (text: string) => {
 };
 
 describe("Feather icon theme", () => {
+  it("round-trips a line width", () => {
+    const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-line-width": "50rem" } }));
+    expect(result.settings).toEqual({ "rs-line-width": "50rem" });
+    const { store } = storeOf({ "rs-line-width": "50rem" });
+    expect(exportDocument(store.lookup).settings).toEqual({ "rs-line-width": "50rem" });
+  });
+
   it("round-trips Everforest with its own contrast", () => {
     const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Everforest", "rs-everforest-contrast": "hard" } }));
     expect(result.settings).toEqual({ "rs-theme": "Everforest", "rs-everforest-contrast": "hard" });
@@ -61,6 +68,11 @@ describe("Feather icon theme", () => {
   it("imports Solarized as a theme", () => {
     const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Solarized" } }));
     expect(result.settings).toEqual({ "rs-theme": "Solarized" });
+  });
+
+  it("imports Minimal with a line width", () => {
+    const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Minimal", "rs-line-width": "50rem" } }));
+    expect(result.settings).toEqual({ "rs-theme": "Minimal", "rs-line-width": "50rem" });
   });
 
   it("imports Catppuccin as a theme", () => {

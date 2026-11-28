@@ -32,6 +32,7 @@ Choose a theme in the extension's settings in Roam Depot:
   - **Catppuccin**: the Catppuccin color scheme, Latte in Light and Mocha in Dark.
   - **Everforest**: the Everforest color scheme, its Light and Dark variants.
   - **Solarized**: the Solarized color scheme, Solarized Light and Dark. Body text uses Solarized's emphasized tone and muted text its body tone, one step stronger than in editors, so Roam's text stays readable.
+  - **Minimal**: after kepano's Minimal theme for Obsidian, its Default scheme. The system font, a centered reading column of 40rem, gray sidebars, outlined tag pills, round checkboxes and a muted blue-gray accent. Links and primary buttons are a little darker in Light than in Obsidian, so they read at 4.5:1.
 
   Quattro, Craft and Things reproduce the previous Roam Studio's themes. The fonts they bring (iA Writer, Roboto Mono, Inconsolata) are embedded, so they work offline.
 
@@ -40,12 +41,15 @@ Choose a theme in the extension's settings in Roam Depot:
 | Quattro | ![Quattro on Roam's help graph, light](screenshots/theme-quattro-light.png) | ![Quattro on Roam's help graph, dark](screenshots/theme-quattro-dark.png) |
 | Craft | ![Craft on Roam's help graph, light](screenshots/theme-craft-light.png) | ![Craft on Roam's help graph, dark](screenshots/theme-craft-dark.png) |
 | Things | ![Things on Roam's help graph, light](screenshots/theme-things-light.png) | ![Things on Roam's help graph, dark](screenshots/theme-things-dark.png) |
+| Minimal | ![Minimal on Roam's help graph, light](screenshots/theme-minimal-light.png) | ![Minimal on Roam's help graph, dark](screenshots/theme-minimal-dark.png) |
 - **Gruvbox contrast:** hard, medium (the default) or soft. It sets the main background and only applies to Gruvbox.
 - **Everforest contrast:** hard, medium (the default) or soft. It sets Everforest's background tones and only applies to Everforest.
 
 Both settings take effect at once, and the Auto, Dark and Light modes work the same for every theme.
 
 Gruvbox is based on the [Gruvbox color scheme](https://github.com/morhetz/gruvbox) by Pavel Pertsev, MIT licensed. Catppuccin is based on the [Catppuccin palette](https://github.com/catppuccin/palette) (v1.8.0), MIT licensed; where an official color is too faint to read as text in Roam, the theme uses a slightly darker or lighter shade of it. Everforest is based on the [Everforest color scheme](https://github.com/sainnhe/everforest) by sainnhe, MIT licensed, with the same treatment of faint colors. Solarized is based on [Solarized](https://ethanschoonover.com/solarized/) by Ethan Schoonover, MIT licensed, likewise.
+
+Minimal is based on the [Minimal theme for Obsidian](https://github.com/kepano/obsidian-minimal) by Stephan Ango (kepano), MIT licensed (Copyright © 2020-2026 Stephan Ango); its colors and sizes were captured from Minimal 9.1.4 in Obsidian 1.15.1. If you like it, consider [buying kepano a coffee](https://www.buymeacoffee.com/kepano).
 
 The Lucide icon theme uses icons by [Lucide](https://lucide.dev) (ISC license; icons derived from Feather, MIT license), see `icons/LICENSE-lucide.txt`. The Phosphor icon theme uses icons by [Phosphor Icons](https://phosphoricons.com) (MIT license), see `icons/LICENSE-phosphor.txt`.
 
@@ -56,6 +60,8 @@ Roam Studio's settings are in its tab of Roam Depot's settings, in groups you op
 ![The Roam Studio settings panel](screenshots/settings-panel.png)
 
 Every customization starts at **Theme default**: the active theme decides, and switching themes keeps only what you changed.
+
+**Line width** (Typography) limits the page and the daily notes to a centered column: narrow (34rem), medium (40rem), wide (50rem) or full. Minimal uses medium; every other theme uses the full width.
 
 ### Export and import
 

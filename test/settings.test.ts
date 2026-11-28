@@ -109,6 +109,8 @@ describe("settings applier", () => {
     ["rs-date-size", "xl", "--rs-date-size: 1.1rem;"],
     ["rs-font-main", "lato", "--rs-font-main: Lato, sans-serif;"],
     ["rs-code-size", "s", "--rs-code-size: 14px;"],
+    ["rs-line-width", "40rem", "--rs-line-width: 40rem;"],
+    ["rs-line-width", "full", "--rs-line-width: none;"],
   ])("%s = %s", (key, value, decl) => {
     const css = settingsCss(lookup({ [key]: value }));
     expect(css).toBe(`:root:root {\n  ${decl}\n}\n`);
