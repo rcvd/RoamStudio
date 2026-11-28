@@ -33,7 +33,7 @@ describe("settings schema", () => {
   });
 
   it("assigns the groups' settings as the spec lists them", () => {
-    expect(labelsIn("Theme & Appearance")).toEqual(["Theme", "Appearance", "Gruvbox contrast", "Icon theme"]);
+    expect(labelsIn("Theme & Appearance")).toEqual(["Theme", "Appearance", "Gruvbox contrast", "Everforest contrast", "Icon theme"]);
     expect(labelsIn("Typography")).toEqual(["Font family", "Base font size", "Line spacing"]);
     expect(labelsIn("Headings")).toEqual(["Heading font", "Heading spacing", "Advanced heading spacing", "Heading 1 size", "Heading 1 color", "Heading 2 size", "Heading 2 color", "Heading 3 size", "Heading 3 color"]);
     expect(labelsIn("Code")).toEqual(["Code font", "Code font size", "Hide line numbers"]);

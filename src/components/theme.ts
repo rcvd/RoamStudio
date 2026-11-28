@@ -1,8 +1,9 @@
 /**
- * Theme selection: which stylesheet is injected and, for Gruvbox, which contrast
- * level its main background uses.
+ * Theme selection: which stylesheet is injected and, for a theme with contrast levels
+ * (Gruvbox, Everforest), which level its backgrounds use.
  *
- * Both choices are settings (`rs-theme`, `rs-gruvbox-contrast`) read through the
+ * Both choices are settings (`rs-theme`, and the theme's own contrast setting such as
+ * `rs-gruvbox-contrast`) read through the
  * settings store. Changing one applies at once: the single theme `<style>` element
  * gets the other stylesheet's text, and the contrast is a class on `<html>`. The
  * appearance mode (Auto/Dark/Light, see dm-toggle) is not touched.
@@ -10,22 +11,21 @@
 import blueprintCss from "../themes/blueprint.css";
 import catppuccinCss from "../themes/catppuccin.css";
 import craftCss from "../themes/craft.css";
+import everforestCss from "../themes/everforest.css";
 import gruvboxCss from "../themes/gruvbox.css";
 import quattroCss from "../themes/quattro.css";
 import thingsCss from "../themes/things.css";
 import themeFonts from "../themes/fonts.json";
 import {
-  CONTRAST_HARD,
-  CONTRAST_SOFT,
+  CONTRAST_MEDIUM,
+  CONTRAST_SETTINGS,
   type CONTRASTS,
-  CSS_CLASS_GRUVBOX_HARD,
-  CSS_CLASS_GRUVBOX_SOFT,
-  SETTING_GRUVBOX_CONTRAST,
   SETTING_THEME,
   STYLE_ELEMENT_ID,
   THEME_BLUEPRINT,
   THEME_CATPPUCCIN,
   THEME_CRAFT,
+  THEME_EVERFOREST,
   THEME_GRUVBOX,
   THEME_QUATTRO,
   THEME_THINGS,
@@ -43,6 +43,7 @@ const STYLESHEETS: Record<Theme, string> = {
   [THEME_BLUEPRINT]: blueprintCss,
   [THEME_GRUVBOX]: gruvboxCss,
   [THEME_CATPPUCCIN]: catppuccinCss,
+  [THEME_EVERFOREST]: everforestCss,
 };
 
 /**
@@ -53,24 +54,26 @@ export const THEME_FONTS = Object.fromEntries(
   (Object.keys(STYLESHEETS) as Theme[]).map((theme) => [theme, (themeFonts as Record<string, string[]>)[theme.toLowerCase()] ?? []]),
 ) as unknown as Record<Theme, readonly string[]>;
 
-const CONTRAST_CLASSES: Partial<Record<Contrast, string>> = {
-  [CONTRAST_HARD]: CSS_CLASS_GRUVBOX_HARD,
-  [CONTRAST_SOFT]: CSS_CLASS_GRUVBOX_SOFT,
-};
+/** The contrast class for a theme and level: `roamstudio-<theme>-hard` or `-soft`; none for medium or a theme without levels. */
+export const contrastClass = (theme: Theme, contrast: Contrast): string | undefined =>
+  CONTRAST_SETTINGS[theme] && contrast !== CONTRAST_MEDIUM ? `roamstudio-${theme.toLowerCase()}-${contrast}` : undefined;
+
+const ALL_CONTRAST_CLASSES = Object.keys(CONTRAST_SETTINGS).flatMap((theme) => ["hard", "soft"].map((level) => `roamstudio-${theme.toLowerCase()}-${level}`));
 
 /** The stored theme; the store falls back to the default theme for anything invalid. */
 export const storedTheme = (store: SettingsStore): Theme => store.get(SETTING_THEME) as Theme;
 
-/** The stored Gruvbox contrast, or medium. */
-export const storedContrast = (store: SettingsStore): Contrast => store.get(SETTING_GRUVBOX_CONTRAST) as Contrast;
+/** The stored contrast of a theme with contrast levels, or medium. */
+export const storedContrast = (store: SettingsStore, theme: Theme = storedTheme(store)): Contrast =>
+  CONTRAST_SETTINGS[theme] ? (store.get(CONTRAST_SETTINGS[theme]) as Contrast) : CONTRAST_MEDIUM;
 
 function clearContrastClasses() {
-  document.documentElement.classList.remove(CSS_CLASS_GRUVBOX_HARD, CSS_CLASS_GRUVBOX_SOFT);
+  document.documentElement.classList.remove(...ALL_CONTRAST_CLASSES);
 }
 
 /**
  * Injects the theme's stylesheet into the single theme `<style>` element (creating
- * it if needed) and sets the contrast class. The contrast only applies to Gruvbox.
+ * it if needed) and sets the theme's contrast class, if it has contrast levels.
  */
 export function applyTheme(theme: Theme, contrast: Contrast) {
   let style = document.getElementById(STYLE_ELEMENT_ID);
@@ -85,8 +88,8 @@ export function applyTheme(theme: Theme, contrast: Contrast) {
   if (style.textContent !== css) style.textContent = css;
 
   clearContrastClasses();
-  const contrastClass = theme === THEME_GRUVBOX ? CONTRAST_CLASSES[contrast] : undefined;
-  if (contrastClass) document.documentElement.classList.add(contrastClass);
+  const cls = contrastClass(theme, contrast);
+  if (cls) document.documentElement.classList.add(cls);
 }
 
 /** Applies the stored theme and contrast. */

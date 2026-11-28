@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import extension from "../src/index";
-import { APPEARANCE_DARK, CSS_CLASS_GRUVBOX_HARD, CSS_CLASS_GRUVBOX_SOFT, SETTING_APPEARANCE, SETTING_GRUVBOX_CONTRAST, SETTING_THEME, STYLE_ELEMENT_ID, THEMES } from "../src/constants";
+import { APPEARANCE_DARK, CSS_CLASS_EVERFOREST_HARD, CSS_CLASS_EVERFOREST_SOFT, CSS_CLASS_GRUVBOX_HARD, CSS_CLASS_GRUVBOX_SOFT, SETTING_APPEARANCE, SETTING_EVERFOREST_CONTRAST, SETTING_GRUVBOX_CONTRAST, SETTING_THEME, STYLE_ELEMENT_ID, THEMES } from "../src/constants";
 import type { ExtensionAPI } from "../src/types";
 import { chooseSegment, chooseTheme, load, q, qa, setting } from "./helpers";
 
@@ -10,6 +10,7 @@ import { chooseSegment, chooseTheme, load, q, qa, setting } from "./helpers";
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 const blueprint = readFileSync(here("../src/themes/blueprint.css"), "utf8");
 const catppuccin = readFileSync(here("../src/themes/catppuccin.css"), "utf8");
+const everforest = readFileSync(here("../src/themes/everforest.css"), "utf8");
 const gruvbox = readFileSync(here("../src/themes/gruvbox.css"), "utf8");
 const quattro = readFileSync(here("../src/themes/quattro.css"), "utf8");
 
@@ -46,8 +47,8 @@ describe("theme selection", () => {
     expect(qa("button", setting(SETTING_GRUVBOX_CONTRAST)).map((b) => b.textContent)).toEqual(["medium", "hard", "soft"]);
   });
 
-  it("lists the themes in panel order, Catppuccin after Gruvbox", () => {
-    expect([...THEMES]).toEqual(["Quattro", "Craft", "Things", "Blueprint", "Gruvbox", "Catppuccin"]);
+  it("lists the themes in panel order, Catppuccin and Everforest after Gruvbox", () => {
+    expect([...THEMES]).toEqual(["Quattro", "Craft", "Things", "Blueprint", "Gruvbox", "Catppuccin", "Everforest"]);
   });
 
   it("switches to Catppuccin with exactly one theme stylesheet and no contrast class, whatever contrast is stored", () => {
@@ -58,6 +59,34 @@ describe("theme selection", () => {
     expect(styleText()).toBe(catppuccin);
     expect(hasClass(CSS_CLASS_GRUVBOX_HARD) || hasClass(CSS_CLASS_GRUVBOX_SOFT)).toBe(false);
     expect(setting(SETTING_GRUVBOX_CONTRAST)).toBeNull();
+  });
+
+  it("applies a stored Everforest with soft contrast, from its own setting", () => {
+    current = load({ [SETTING_THEME]: "Everforest", [SETTING_EVERFOREST_CONTRAST]: "soft", [SETTING_GRUVBOX_CONTRAST]: "hard" });
+    expect(styleText()).toBe(everforest);
+    expect(hasClass(CSS_CLASS_EVERFOREST_SOFT)).toBe(true);
+    expect(hasClass(CSS_CLASS_GRUVBOX_HARD)).toBe(false);
+  });
+
+  it("keeps two contrast settings apart: Gruvbox soft, then Everforest hard", () => {
+    current = load({ [SETTING_THEME]: "Gruvbox", [SETTING_GRUVBOX_CONTRAST]: "soft", [SETTING_EVERFOREST_CONTRAST]: "hard" });
+    expect(hasClass(CSS_CLASS_GRUVBOX_SOFT)).toBe(true);
+    chooseTheme("Everforest");
+    expect(styles()).toHaveLength(1);
+    expect(hasClass(CSS_CLASS_EVERFOREST_HARD)).toBe(true);
+    expect(hasClass(CSS_CLASS_GRUVBOX_SOFT)).toBe(false);
+    expect(setting(SETTING_GRUVBOX_CONTRAST)).toBeNull();
+    expect(qa("button", setting(SETTING_EVERFOREST_CONTRAST)).map((b) => b.textContent)).toEqual(["medium", "hard", "soft"]);
+    chooseSegment(SETTING_EVERFOREST_CONTRAST, "medium");
+    expect(hasClass(CSS_CLASS_EVERFOREST_HARD) || hasClass(CSS_CLASS_EVERFOREST_SOFT)).toBe(false);
+    expect(styleText()).toBe(everforest);
+  });
+
+  it("stores no contrast when Everforest is chosen", () => {
+    current = load();
+    chooseTheme("Everforest");
+    expect(current.store.has(SETTING_EVERFOREST_CONTRAST)).toBe(false);
+    expect(hasClass(CSS_CLASS_EVERFOREST_HARD) || hasClass(CSS_CLASS_EVERFOREST_SOFT)).toBe(false);
   });
 
   it("switches the theme in the single style element and keeps the appearance mode", () => {
@@ -104,7 +133,13 @@ describe("theme selection", () => {
     expect(styleText()).toBe(gruvbox);
   });
 
-  it("onunload removes the style element and both contrast classes", () => {
+  it("onunload removes the style element and every contrast class", () => {
+    current = load({ [SETTING_THEME]: "Everforest", [SETTING_EVERFOREST_CONTRAST]: "hard" });
+    expect(hasClass(CSS_CLASS_EVERFOREST_HARD)).toBe(true);
+    current.unmount();
+    current = null;
+    extension.onunload();
+    expect(hasClass(CSS_CLASS_EVERFOREST_HARD)).toBe(false);
     current = load({ [SETTING_THEME]: "Gruvbox", [SETTING_GRUVBOX_CONTRAST]: "soft" });
     current.unmount();
     current = null;

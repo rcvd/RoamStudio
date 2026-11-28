@@ -51,6 +51,13 @@ const read = (text: string) => {
 };
 
 describe("Feather icon theme", () => {
+  it("round-trips Everforest with its own contrast", () => {
+    const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Everforest", "rs-everforest-contrast": "hard" } }));
+    expect(result.settings).toEqual({ "rs-theme": "Everforest", "rs-everforest-contrast": "hard" });
+    const { store } = storeOf({ "rs-theme": "Everforest", "rs-everforest-contrast": "hard" });
+    expect(exportDocument(store.lookup).settings).toEqual({ "rs-theme": "Everforest", "rs-everforest-contrast": "hard" });
+  });
+
   it("imports Catppuccin as a theme", () => {
     const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Catppuccin" } }));
     expect(result.settings).toEqual({ "rs-theme": "Catppuccin" });

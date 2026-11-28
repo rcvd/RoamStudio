@@ -13,12 +13,14 @@ import {
   CONTRASTS,
   CONTRAST_MEDIUM,
   SETTING_APPEARANCE,
+  SETTING_EVERFOREST_CONTRAST,
   SETTING_GRUVBOX_CONTRAST,
   SETTING_COLLAPSED_BULLET,
   SETTING_ICON_THEME,
   SETTING_THEME,
   THEMES,
   THEME_DEFAULT,
+  THEME_EVERFOREST,
   THEME_GRUVBOX,
 } from "../constants";
 import { parseColorChoice } from "./color-value";
@@ -253,6 +255,9 @@ export const GROUPS: Group[] = [
         choice(SETTING_APPEARANCE, "Appearance", "Auto follows your system's light or dark preference. The top-bar button switches it too.", plain(APPEARANCES), { kind: "appearance" }, { control: "segmented", themeDefault: false, fallback: APPEARANCE_AUTO }),
         choice(SETTING_GRUVBOX_CONTRAST, "Gruvbox contrast", "Main background of Gruvbox: medium, hard (darker in Dark, lighter in Light) or soft.", plain(CONTRASTS), { kind: "contrast" }, {
           control: "segmented", themeDefault: false, fallback: CONTRAST_MEDIUM, visible: (get) => get(SETTING_THEME) === THEME_GRUVBOX,
+        }),
+        choice(SETTING_EVERFOREST_CONTRAST, "Everforest contrast", "Background tones of Everforest: medium, hard (darker in Dark, lighter in Light) or soft.", plain(CONTRASTS), { kind: "contrast" }, {
+          control: "segmented", themeDefault: false, fallback: CONTRAST_MEDIUM, visible: (get) => get(SETTING_THEME) === THEME_EVERFOREST,
         }),
         choice(SETTING_ICON_THEME, "Icon theme", "Icons in the top bar, sidebars and menus.", ICON_THEMES, { kind: "icon-theme" }, { themeDefault: false, fallback: "blueprint" }),
       ],
