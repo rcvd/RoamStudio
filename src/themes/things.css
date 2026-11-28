@@ -38044,7 +38044,7 @@ code {
   color: light-dark(#26272b, #ffffff);
 }
 
-.roam-body .roam-app .roam-main .roam-article .rm-title-display {
+.roam-body .roam-app .roam-main .roam-article .rm-title-display, .roam-body .roam-app .roam-main .roam-article .rm-title-editing-display {
   margin-top: 2rem;
   margin-bottom: 2rem;
   line-height: calc(1.6rem + 8px);
@@ -38060,7 +38060,7 @@ code {
   color: light-dark(#404040, #939393);
 }
 
-#right-sidebar .rm-title-display, #right-sidebar .rm-title-textarea {
+#right-sidebar .rm-title-display, #right-sidebar .rm-title-editing-display, #right-sidebar .rm-title-textarea {
   line-height: calc(1rem + 8px);
 }
 
