@@ -1167,14 +1167,8 @@ textarea.zr-text-input {
   display: inline-flex;
 }
 
-.rm-pomodoro.running {
-  color: light-dark(#a82a2a, #ff7373);
-}
-
-.rm-pomodoro.break {
-  color: light-dark(#0a6640, #3dcc91);
-}
-
+/* The text colors of a running timer and a break are in roam-rules.json (text-danger and
+   text-success): Roam sets them with !important, which a rule here would not beat. */
 .rm-query div[style="color: red;"] {
   margin: 0 8px;
 }
@@ -13386,22 +13380,34 @@ a.rm-alias--page:hover, a.rm-alias--block:hover {
   background-color: light-dark(#e1e8ed, #394b59) !important;
 }
 
+.rm-pomodoro.running,
+.bp3-light .rm-pomodoro.running,
 .bp3-dark .rm-pomodoro.running {
-  background: rgba(219, 57, 57, 0.25) !important;
+  color: light-dark(#c23030, #ff7373) !important;
+}
+
+.bp3-dark .rm-pomodoro.running {
+  background: rgba(219, 57, 57, 0.15) !important;
 }
 
 @media (prefers-color-scheme: dark) {
   :where(html:not(.bp3-light)) .rm-pomodoro.running {
-    background: rgba(219, 57, 57, 0.25) !important;
+    background: rgba(219, 57, 57, 0.15) !important;
   }
 }
+.rm-pomodoro.break,
+.bp3-light .rm-pomodoro.break,
 .bp3-dark .rm-pomodoro.break {
-  background: rgba(5.94%, 60.06%, 37.51%, 0.25) !important;
+  color: light-dark(#0d8050, #3dcc91) !important;
+}
+
+.bp3-dark .rm-pomodoro.break {
+  background: rgba(5.94%, 60.06%, 37.51%, 0.15) !important;
 }
 
 @media (prefers-color-scheme: dark) {
   :where(html:not(.bp3-light)) .rm-pomodoro.break {
-    background: rgba(5.94%, 60.06%, 37.51%, 0.25) !important;
+    background: rgba(5.94%, 60.06%, 37.51%, 0.15) !important;
   }
 }
 .bp3-dark .rm-bullet.rm-bullet--closed .rm-bullet__inner--user-icon {

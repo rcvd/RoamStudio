@@ -1167,14 +1167,8 @@ textarea.zr-text-input {
   display: inline-flex;
 }
 
-.rm-pomodoro.running {
-  color: light-dark(var(--bear-red-1), var(--bear-red-5));
-}
-
-.rm-pomodoro.break {
-  color: light-dark(var(--bear-green-1), var(--bear-green-5));
-}
-
+/* The text colors of a running timer and a break are in roam-rules.json (text-danger and
+   text-success): Roam sets them with !important, which a rule here would not beat. */
 .rm-query div[style="color: red;"] {
   margin: 0 8px;
 }
@@ -29124,22 +29118,34 @@ a.rm-alias--page:hover, a.rm-alias--block:hover {
   background-color: light-dark(var(--bear-light-gray3), var(--bear-dark-gray5)) !important;
 }
 
+.rm-pomodoro.running,
+.bp3-light .rm-pomodoro.running,
 .bp3-dark .rm-pomodoro.running {
-  background: color-mix(in srgb, var(--bear-red-3) 25%, transparent) !important;
+  color: light-dark(var(--bear-red-2), var(--bear-red-5)) !important;
+}
+
+.bp3-dark .rm-pomodoro.running {
+  background: color-mix(in srgb, var(--bear-red-3) 15%, transparent) !important;
 }
 
 @media (prefers-color-scheme: dark) {
   :where(html:not(.bp3-light)) .rm-pomodoro.running {
-    background: color-mix(in srgb, var(--bear-red-3) 25%, transparent) !important;
+    background: color-mix(in srgb, var(--bear-red-3) 15%, transparent) !important;
   }
 }
+.rm-pomodoro.break,
+.bp3-light .rm-pomodoro.break,
 .bp3-dark .rm-pomodoro.break {
-  background: color-mix(in srgb, var(--bear-green-3) 25%, transparent) !important;
+  color: light-dark(var(--bear-green-2), var(--bear-green-5)) !important;
+}
+
+.bp3-dark .rm-pomodoro.break {
+  background: color-mix(in srgb, var(--bear-green-3) 15%, transparent) !important;
 }
 
 @media (prefers-color-scheme: dark) {
   :where(html:not(.bp3-light)) .rm-pomodoro.break {
-    background: color-mix(in srgb, var(--bear-green-3) 25%, transparent) !important;
+    background: color-mix(in srgb, var(--bear-green-3) 15%, transparent) !important;
   }
 }
 .bp3-dark .rm-bullet.rm-bullet--closed .rm-bullet__inner--user-icon {
