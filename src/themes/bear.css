@@ -35390,3 +35390,9 @@ summary.rm-agent-chat-step-line:hover,
 .bp3-dark .block-highlight-blue .rm-page-ref--link, .bp3-dark .block-highlight-blue .rm-alias, .bp3-dark .block-highlight-blue .rm-block__input a {
   color: light-dark(#ad1728, #dfe0e0);
 }
+
+.roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row, .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
+.bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row, .bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
+.bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row, .bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover {
+  background-color: transparent;
+}

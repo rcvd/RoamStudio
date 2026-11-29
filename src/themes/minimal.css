@@ -42152,3 +42152,19 @@ html.roamstudio-minimal-colorful-headings {
   --rs-h2-color: var(--minimal-h2c);
   --rs-h3-color: var(--minimal-h3c);
 }
+
+.roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row, .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
+.bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row, .bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
+.bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row, .bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover {
+  background-color: var(--minimal-l-bg-secondary);
+}
+
+.bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row, .bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover {
+  background-color: var(--minimal-d-bg-secondary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row, :where(html:not(.bp3-light)) .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover {
+    background-color: var(--minimal-d-bg-secondary);
+  }
+}
