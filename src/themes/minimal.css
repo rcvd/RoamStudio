@@ -869,6 +869,11 @@ iframe {
 
 .rm-article-wrapper .roam-log-container .roam-log-page {
   border-top: none;
+  /* The log container is a flex column, where the auto margins that center a page under the
+     line width (roam-rules.json, .roam-log-page) would also shrink it to its content: an empty
+     daily note became narrow and indented. The full width keeps every page as wide as the
+     column, up to the line width. */
+  width: 100%;
 }
 
 /* Remove negative margin from content area */
