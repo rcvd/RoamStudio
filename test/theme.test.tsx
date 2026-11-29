@@ -13,6 +13,7 @@ const catppuccin = readFileSync(here("../src/themes/catppuccin.css"), "utf8");
 const everforest = readFileSync(here("../src/themes/everforest.css"), "utf8");
 const solarized = readFileSync(here("../src/themes/solarized.css"), "utf8");
 const minimal = readFileSync(here("../src/themes/minimal.css"), "utf8");
+const bear = readFileSync(here("../src/themes/bear.css"), "utf8");
 const gruvbox = readFileSync(here("../src/themes/gruvbox.css"), "utf8");
 const quattro = readFileSync(here("../src/themes/quattro.css"), "utf8");
 
@@ -50,7 +51,7 @@ describe("theme selection", () => {
   });
 
   it("lists the themes in panel order, Catppuccin, Everforest and Solarized after Gruvbox", () => {
-    expect([...THEMES]).toEqual(["Quattro", "Craft", "Things", "Blueprint", "Gruvbox", "Catppuccin", "Everforest", "Solarized", "Minimal"]);
+    expect([...THEMES]).toEqual(["Quattro", "Craft", "Things", "Blueprint", "Gruvbox", "Catppuccin", "Everforest", "Solarized", "Minimal", "Bear"]);
   });
 
   it("switches to Catppuccin with exactly one theme stylesheet and no contrast class, whatever contrast is stored", () => {
@@ -100,6 +101,26 @@ describe("theme selection", () => {
     expect(styles()).toHaveLength(1);
     expect(styleText()).toBe(minimal);
     expect(hasClass(CSS_CLASS_EVERFOREST_SOFT)).toBe(false);
+  });
+
+  it("switches to Bear with one theme stylesheet, and loads only its fonts", () => {
+    current = load({ [SETTING_THEME]: "Quattro" });
+    chooseTheme("Bear");
+    expect(styles()).toHaveLength(1);
+    expect(styleText()).toBe(bear);
+    const fonts = document.getElementById("roamstudio-fonts")?.textContent ?? "";
+    expect(fonts).toContain('font-family: "Nunito Sans"');
+    expect(fonts).toContain('font-family: "Roboto Mono"');
+    expect(fonts).not.toContain("iA Writer");
+  });
+
+  it("leaves only Quattro's fonts after switching from Bear to Quattro", () => {
+    current = load({ [SETTING_THEME]: "Bear" });
+    chooseTheme("Quattro");
+    const fonts = document.getElementById("roamstudio-fonts")?.textContent ?? "";
+    expect(fonts).toContain("iA Writer Quattro S");
+    expect(fonts).not.toContain("Nunito Sans");
+    expect(fonts).not.toContain("Roboto Mono");
   });
 
   it("applies Minimal's stored schemes, contrast levels and colorful headings as classes on <html>", () => {

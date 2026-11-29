@@ -8,6 +8,7 @@
  * gets the other stylesheet's text, and the contrast is a class on `<html>`. The
  * appearance mode (Auto/Dark/Light, see dm-toggle) is not touched.
  */
+import bearCss from "../themes/bear.css";
 import blueprintCss from "../themes/blueprint.css";
 import catppuccinCss from "../themes/catppuccin.css";
 import craftCss from "../themes/craft.css";
@@ -24,6 +25,7 @@ import {
   type CONTRASTS,
   SETTING_THEME,
   STYLE_ELEMENT_ID,
+  THEME_BEAR,
   THEME_BLUEPRINT,
   THEME_CATPPUCCIN,
   THEME_CRAFT,
@@ -51,6 +53,7 @@ const STYLESHEETS: Record<Theme, string> = {
   [THEME_EVERFOREST]: everforestCss,
   [THEME_SOLARIZED]: solarizedCss,
   [THEME_MINIMAL]: minimalCss,
+  [THEME_BEAR]: bearCss,
 };
 
 /**

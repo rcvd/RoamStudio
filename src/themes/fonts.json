@@ -1,5 +1,9 @@
 {
   "blueprint": [],
+  "bear": [
+    "Nunito Sans",
+    "Roboto Mono"
+  ],
   "catppuccin": [],
   "craft": [
     "Roboto Mono"

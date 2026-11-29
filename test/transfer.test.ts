@@ -83,6 +83,13 @@ describe("Feather icon theme", () => {
     expect(exportDocument(store.lookup).settings).toEqual({ "rs-theme": "Minimal", "rs-minimal-colorful-headings": true });
   });
 
+  it("round-trips Bear as a theme", () => {
+    const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Bear" } }));
+    expect(result.settings).toEqual({ "rs-theme": "Bear" });
+    const { store } = storeOf({ "rs-theme": "Bear" });
+    expect(exportDocument(store.lookup).settings).toEqual({ "rs-theme": "Bear" });
+  });
+
   it("imports Catppuccin as a theme", () => {
     const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Catppuccin" } }));
     expect(result.settings).toEqual({ "rs-theme": "Catppuccin" });

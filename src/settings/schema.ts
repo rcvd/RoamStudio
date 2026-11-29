@@ -295,7 +295,7 @@ export const GROUPS: Group[] = [
         choice(SETTING_MINIMAL_DARK_SCHEME, "Minimal dark scheme", "Minimal's color scheme in Dark.", MINIMAL_SCHEME_OPTIONS, { kind: "theme-option" }, {
           themeDefault: false, fallback: "default", visible: onlyMinimal,
         }),
-        choice(SETTING_MINIMAL_LIGHT_CONTRAST, "Minimal light contrast", "Background contrast in Light: Default, Low contrast, All white, or High contrast (a dark left sidebar).", MINIMAL_LIGHT_CONTRAST_OPTIONS, { kind: "theme-option" }, {
+        choice(SETTING_MINIMAL_LIGHT_CONTRAST, "Minimal light contrast", "Background contrast in Light: Default, Low contrast, All white, or High contrast.", MINIMAL_LIGHT_CONTRAST_OPTIONS, { kind: "theme-option" }, {
           control: "segmented", themeDefault: false, fallback: "default", visible: onlyMinimal,
         }),
         choice(SETTING_MINIMAL_DARK_CONTRAST, "Minimal dark contrast", "Background contrast in Dark: Default, Low contrast or True black.", MINIMAL_DARK_CONTRAST_OPTIONS, { kind: "theme-option" }, {
