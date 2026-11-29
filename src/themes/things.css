@@ -1098,7 +1098,8 @@ textarea.zr-text-input {
 }
 
 .rm-pomodoro__tomato {
-  color: transparent;
+  /* Roam's emoji is hidden by its size alone: the icon in ::before takes the timer's
+     color (currentColor), which a transparent color here would hide too. */
   font-size: 0;
 }
 
@@ -1109,12 +1110,13 @@ textarea.zr-text-input {
   font-weight: 400;
   line-height: 23px;
   content: "⏲";
-  color: light-dark(#525252, #a3a3a3);
+  color: currentColor;
   margin-right: 3px;
 }
 
 .rm-pomodoro__checkmark {
-  color: transparent;
+  /* Roam's emoji is hidden by its size alone: the icon in ::before takes the timer's
+     color (currentColor), which a transparent color here would hide too. */
   font-size: 0;
 }
 
@@ -1127,7 +1129,7 @@ textarea.zr-text-input {
   content: "✓";
   float: right;
   margin-left: 3px;
-  color: light-dark(#525252, #a3a3a3);
+  color: currentColor;
 }
 
 .rm-pomodoro {
@@ -1137,10 +1139,17 @@ textarea.zr-text-input {
   text-align: left;
 }
 
+/* No background in any state, hover and press included: the timer is a word in the text,
+   and its color says its state (roam-rules.json). Roam and BlueprintJS paint fills with
+   !important (the running and break tints) and through the button's states. */
+.rm-pomodoro,
+.rm-pomodoro:hover,
+.rm-pomodoro:active,
 .rm-pomodoro.break,
 .rm-pomodoro.running {
   padding: 0;
   border: 0;
+  box-shadow: none;
   background: none !important;
 }
 
@@ -26913,12 +26922,11 @@ a.rm-alias--page:hover, a.rm-alias--block:hover {
 .rm-pomodoro,
 .bp3-light .rm-pomodoro,
 .bp3-dark .rm-pomodoro {
-  background-color: light-dark(#eaeaea, #26272b);
   border-top: none;
   border-right: none;
   border-bottom: none;
   border-left: none;
-  color: light-dark(#26272b, var(--things-bg-light));
+  background-color: transparent;
 }
 
 .rm-pomodoro,
@@ -27971,6 +27979,7 @@ a.rm-alias--page:hover, a.rm-alias--block:hover {
 .bp3-dark .rm-topbar {
   background-color: light-dark(var(--things-bg-light), var(--things-bg-dark));
   border-bottom: none;
+  box-shadow: inset 0 -1px 0 light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.4));
 }
 
 .workbench-guide .sectionheaders,
@@ -29005,33 +29014,19 @@ a.rm-alias--page:hover, a.rm-alias--block:hover {
 .rm-pomodoro.running,
 .bp3-light .rm-pomodoro.running,
 .bp3-dark .rm-pomodoro.running {
+  background: transparent !important;
+  border: none;
   color: light-dark(#b91c1c, #f87171) !important;
 }
 
-.bp3-dark .rm-pomodoro.running {
-  background: rgba(220, 38, 38, 0.15) !important;
-}
-
-@media (prefers-color-scheme: dark) {
-  :where(html:not(.bp3-light)) .rm-pomodoro.running {
-    background: rgba(220, 38, 38, 0.15) !important;
-  }
-}
 .rm-pomodoro.break,
 .bp3-light .rm-pomodoro.break,
 .bp3-dark .rm-pomodoro.break {
+  background: transparent !important;
+  border: none;
   color: light-dark(#15803d, #4ade80) !important;
 }
 
-.bp3-dark .rm-pomodoro.break {
-  background: rgba(22, 163, 74, 0.15) !important;
-}
-
-@media (prefers-color-scheme: dark) {
-  :where(html:not(.bp3-light)) .rm-pomodoro.break {
-    background: rgba(22, 163, 74, 0.15) !important;
-  }
-}
 .bp3-dark .rm-bullet.rm-bullet--closed .rm-bullet__inner--user-icon {
   border-color: color-mix(in srgb, var(--rm-edited-email-color), #000000 40%);
 }
@@ -37717,32 +37712,26 @@ code {
 .roam-block .bp3-button:not([class*=bp3-intent-]).rm-pomodoro.break,
 .bp3-light .roam-block .bp3-button:not([class*=bp3-intent-]).rm-pomodoro.break,
 .bp3-dark .roam-block .bp3-button:not([class*=bp3-intent-]).rm-pomodoro.break {
-  background-color: light-dark(#e5e5e5, transparent) !important;
   border-top: 1px solid light-dark(#e5e5e5, #525252);
   border-right: 1px solid light-dark(#e5e5e5, #525252);
   border-bottom: 1px solid light-dark(#e5e5e5, #525252);
   border-left: 1px solid light-dark(#e5e5e5, #525252);
   box-shadow: none;
-  color: light-dark(#14532d, #f0fdf4) !important;
 }
 
 .roam-block .bp3-button:not([class*=bp3-intent-]).rm-pomodoro.running,
 .bp3-light .roam-block .bp3-button:not([class*=bp3-intent-]).rm-pomodoro.running,
 .bp3-dark .roam-block .bp3-button:not([class*=bp3-intent-]).rm-pomodoro.running {
-  background-color: light-dark(#e5e5e5, transparent) !important;
   border-top: 1px solid light-dark(#e5e5e5, #525252);
   border-right: 1px solid light-dark(#e5e5e5, #525252);
   border-bottom: 1px solid light-dark(#e5e5e5, #525252);
   border-left: 1px solid light-dark(#e5e5e5, #525252);
   box-shadow: none;
-  color: light-dark(#7f1d1d, #fef2f2) !important;
 }
 
 .roam-block .bp3-button:not([class*=bp3-intent-]).rm-pomodoro,
 .bp3-light .roam-block .bp3-button:not([class*=bp3-intent-]).rm-pomodoro,
 .bp3-dark .roam-block .bp3-button:not([class*=bp3-intent-]).rm-pomodoro {
-  background-color: light-dark(#e5e5e5, transparent) !important;
-  color: light-dark(#26272b, #a3a3a3) !important;
   border-top: 1px solid light-dark(#e5e5e5, #525252);
   border-right: 1px solid light-dark(#e5e5e5, #525252);
   border-bottom: 1px solid light-dark(#e5e5e5, #525252);
