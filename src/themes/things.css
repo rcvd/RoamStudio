@@ -905,10 +905,6 @@ code {
   height: 16px;
 }
 
-.check-mark {
-  border-radius: 3px;
-}
-
 .check-container .checkmark:after {
   left: 4px;
   top: 0.5px;
@@ -1529,10 +1525,13 @@ textarea.zr-text-input {
   padding: 0;
 }
 
-.image-1,
+.image-1 {
+  margin-right: 8px;
+}
+
 .rm-add-db-form .rm-error-message,
 .rm-modal-dialog.rm-modal-dialog--create-new-api-token .rm-error-message {
-  margin-right: 8px;
+  margin-bottom: 8px;
 }
 
 .rm-choose-filter .rm-filter-button .bp3-icon-globe {
@@ -1567,10 +1566,6 @@ textarea.zr-text-input {
 
 .rm-bullet:active {
   cursor: grab;
-}
-
-.rm-block-input {
-  overflow-wrap: normal;
 }
 
 #mobile-capture li {
@@ -6029,6 +6024,14 @@ html {
   color: #525252;
 }
 
+.rm-agent-chat-fork {
+  color: #525252;
+}
+
+.rm-agent-chat-fork:hover, .rm-agent-chat-fork:focus-visible {
+  background: rgba(82, 82, 82, 0.12);
+}
+
 .rm-agent-chat-edit:hover, .rm-agent-chat-edit:focus-visible {
   background: rgba(82, 82, 82, 0.12);
 }
@@ -7562,6 +7565,118 @@ html[data-roam-color-theme=Alexandretta] {
 
 .rm-sidecar-image {
   background: rgba(38, 39, 43, 0.88);
+}
+
+.rm-desk-flying .rm-desk-flying__title {
+  color: #525252;
+}
+
+.rm-desk-flying .rm-desk-flying__lines i {
+  background: rgba(163, 163, 163, 0.45);
+}
+
+.rm-window-links-bar {
+  border-top: 1px solid #eaeaea;
+  background: rgba(43, 103, 198, 0.08);
+  color: #525252;
+}
+
+.rm-window-links-bar .rm-window-links-bar__where:focus-visible, .rm-window-links-bar .rm-window-links-bar__action:focus-visible {
+  outline: 2px solid rgba(43, 103, 198, 0.6);
+}
+
+.rm-window-links-bar .rm-window-links-bar__where:hover {
+  color: #404040;
+}
+
+.rm-window-links-bar .rm-window-links-bar__action {
+  color: #0069cd;
+}
+
+.rm-window-links-bar .rm-window-links-bar__action:hover {
+  background: rgba(43, 103, 198, 0.15);
+}
+
+.rm-window-links-bar .rm-window-links-bar__key {
+  color: #a3a3a3;
+}
+
+.rm-window-links-bar--hot {
+  background: rgba(43, 103, 198, 0.18);
+}
+
+.rm-window-links-bar--hot .rm-window-links-bar__action {
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.rm-window-link .rm-window-link__button:focus-visible {
+  outline: 2px solid #639af8;
+}
+
+.rm-window-link .rm-window-link__button .bp3-icon {
+  color: #525252;
+}
+
+.rm-window-link .rm-window-link__button--here {
+  background: rgba(43, 103, 198, 0.18);
+}
+
+.rm-window-link .rm-window-link__button--here .bp3-icon {
+  color: #2b67c6;
+}
+
+.rm-window-link .rm-window-link__button--elsewhere {
+  box-shadow: inset 0 0 0 1px #a3a3a3;
+}
+
+.rm-window-link .rm-window-link__button--elsewhere .bp3-icon {
+  color: #404040;
+}
+
+.rm-window-link .rm-window-link__button--suggested .bp3-icon {
+  color: #b6b6b6;
+}
+
+.rm-window-link .rm-window-link__button--suggested:hover .bp3-icon, .rm-window-link .rm-window-link__button--suggested:focus-visible .bp3-icon {
+  color: #525252;
+}
+
+.rm-window-link-list .rm-window-link-list__note:focus-visible, .rm-window-link-list .bp3-button:focus-visible {
+  outline: 2px solid #639af8;
+}
+
+.rm-window-link-list .rm-window-link-list__group {
+  border-top: 1px solid rgba(163, 163, 163, 0.3);
+}
+
+.rm-window-link-list .rm-window-link-list__note:hover {
+  background: rgba(163, 163, 163, 0.3);
+}
+
+.rm-window-link-list .rm-window-link-list__note .bp3-icon {
+  color: #525252;
+}
+
+.rm-window-link-list .rm-window-link-list__window::before {
+  border-left: 1.5px solid #a3a3a3;
+  border-bottom: 1.5px solid #a3a3a3;
+}
+
+.rm-window-link-list .rm-window-link-list__window:not(:last-child)::after {
+  border-left: 1.5px solid #a3a3a3;
+}
+
+.rm-window-link-list .rm-window-link-list__app {
+  color: #525252;
+}
+
+.rm-window-link-list .rm-window-link-list__quiet {
+  border-top: 1px solid rgba(163, 163, 163, 0.3);
+}
+
+.rm-window-link-list .rm-window-link-list__help {
+  color: #525252;
 }
 
 .rm-desk-overview-toolbar__count {
@@ -13080,6 +13195,10 @@ html.bp3-dark {
   color: #a3a3a3;
 }
 
+.bp3-dark .rm-agent-chat-fork {
+  color: #a3a3a3;
+}
+
 .bp3-dark .rm-agent-chat-copy {
   color: #a3a3a3;
 }
@@ -13089,6 +13208,14 @@ html.bp3-dark {
 }
 
 .bp3-dark .rm-agent-chat-edit:focus-visible {
+  background: rgba(163, 163, 163, 0.15);
+}
+
+.bp3-dark .rm-agent-chat-fork:hover {
+  background: rgba(163, 163, 163, 0.15);
+}
+
+.bp3-dark .rm-agent-chat-fork:focus-visible {
   background: rgba(163, 163, 163, 0.15);
 }
 
@@ -13503,6 +13630,93 @@ html.bp3-dark {
 
 .bp3-dark .rm-table .rm-table__row-pill {
   border-color: #262626;
+}
+
+.bp3-dark .rm-desk-flying .rm-desk-flying__title {
+  color: #a3a3a3;
+}
+
+.bp3-dark .rm-desk-flying .rm-desk-flying__lines i {
+  background: rgba(82, 82, 82, 0.5);
+}
+
+.bp3-dark .rm-window-links-bar {
+  border-top-color: #404040;
+  background: rgba(119, 170, 248, 0.1);
+  color: #a3a3a3;
+}
+
+.bp3-dark .rm-window-links-bar .rm-window-links-bar__where:hover {
+  color: var(--things-bg-light);
+}
+
+.bp3-dark .rm-window-links-bar .rm-window-links-bar__action {
+  color: #77aaf8;
+}
+
+.bp3-dark .rm-window-links-bar .rm-window-links-bar__action:hover {
+  background: rgba(119, 170, 248, 0.18);
+}
+
+.bp3-dark .rm-window-links-bar--hot {
+  background: rgba(119, 170, 248, 0.2);
+}
+
+.bp3-dark .rm-window-links-bar--hot .rm-window-links-bar__action {
+  background: #262626;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.bp3-dark .rm-window-link .bp3-button.rm-window-link__button .bp3-icon {
+  color: #a3a3a3;
+}
+
+.bp3-dark .rm-window-link .bp3-button.rm-window-link__button--here {
+  background: rgba(119, 170, 248, 0.25);
+}
+
+.bp3-dark .rm-window-link .bp3-button.rm-window-link__button--here .bp3-icon {
+  color: #77aaf8;
+}
+
+.bp3-dark .rm-window-link .bp3-button.rm-window-link__button--elsewhere {
+  box-shadow: inset 0 0 0 1px #a3a3a3;
+}
+
+.bp3-dark .rm-window-link .bp3-button.rm-window-link__button--elsewhere .bp3-icon {
+  color: var(--things-bg-light);
+}
+
+.bp3-dark .rm-window-link .bp3-button.rm-window-link__button--suggested .bp3-icon {
+  color: #404040;
+}
+
+.bp3-dark .rm-window-link .bp3-button.rm-window-link__button--suggested:hover .bp3-icon {
+  color: #a3a3a3;
+}
+
+.bp3-dark .rm-window-link .bp3-button.rm-window-link__button--suggested:focus-visible .bp3-icon {
+  color: #a3a3a3;
+}
+
+.bp3-dark .rm-window-link-list .rm-window-link-list__window::before {
+  border-color: #525252;
+}
+
+.bp3-dark .rm-window-link-list .rm-window-link-list__window::after {
+  border-color: #525252;
+}
+
+.bp3-dark .rm-window-link-list .rm-window-link-list__note .bp3-icon {
+  color: #a3a3a3;
+}
+
+.bp3-dark .rm-window-link-list .rm-window-link-list__app {
+  color: #a3a3a3;
+}
+
+.bp3-dark .rm-window-link-list .rm-window-link-list__help {
+  color: #a3a3a3;
 }
 
 .bp3-dark .rm-desk-page-toggle .rm-desk-page-toggle__switch {
@@ -17617,6 +17831,9 @@ html.bp3-dark {
   :where(html:not(.bp3-light)) .rm-agent-chat-edit {
     color: #a3a3a3;
   }
+  :where(html:not(.bp3-light)) .rm-agent-chat-fork {
+    color: #a3a3a3;
+  }
   :where(html:not(.bp3-light)) .rm-agent-chat-copy {
     color: #a3a3a3;
   }
@@ -17624,6 +17841,12 @@ html.bp3-dark {
     background: rgba(163, 163, 163, 0.15);
   }
   :where(html:not(.bp3-light)) .rm-agent-chat-edit:focus-visible {
+    background: rgba(163, 163, 163, 0.15);
+  }
+  :where(html:not(.bp3-light)) .rm-agent-chat-fork:hover {
+    background: rgba(163, 163, 163, 0.15);
+  }
+  :where(html:not(.bp3-light)) .rm-agent-chat-fork:focus-visible {
     background: rgba(163, 163, 163, 0.15);
   }
   :where(html:not(.bp3-light)) .rm-agent-chat-copy:hover {
@@ -17946,6 +18169,72 @@ html.bp3-dark {
   }
   :where(html:not(.bp3-light)) .rm-table .rm-table__row-pill {
     border-color: #262626;
+  }
+  :where(html:not(.bp3-light)) .rm-desk-flying .rm-desk-flying__title {
+    color: #a3a3a3;
+  }
+  :where(html:not(.bp3-light)) .rm-desk-flying .rm-desk-flying__lines i {
+    background: rgba(82, 82, 82, 0.5);
+  }
+  :where(html:not(.bp3-light)) .rm-window-links-bar {
+    border-top-color: #404040;
+    background: rgba(119, 170, 248, 0.1);
+    color: #a3a3a3;
+  }
+  :where(html:not(.bp3-light)) .rm-window-links-bar .rm-window-links-bar__where:hover {
+    color: var(--things-bg-light);
+  }
+  :where(html:not(.bp3-light)) .rm-window-links-bar .rm-window-links-bar__action {
+    color: #77aaf8;
+  }
+  :where(html:not(.bp3-light)) .rm-window-links-bar .rm-window-links-bar__action:hover {
+    background: rgba(119, 170, 248, 0.18);
+  }
+  :where(html:not(.bp3-light)) .rm-window-links-bar--hot {
+    background: rgba(119, 170, 248, 0.2);
+  }
+  :where(html:not(.bp3-light)) .rm-window-links-bar--hot .rm-window-links-bar__action {
+    background: #262626;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+  :where(html:not(.bp3-light)) .rm-window-link .bp3-button.rm-window-link__button .bp3-icon {
+    color: #a3a3a3;
+  }
+  :where(html:not(.bp3-light)) .rm-window-link .bp3-button.rm-window-link__button--here {
+    background: rgba(119, 170, 248, 0.25);
+  }
+  :where(html:not(.bp3-light)) .rm-window-link .bp3-button.rm-window-link__button--here .bp3-icon {
+    color: #77aaf8;
+  }
+  :where(html:not(.bp3-light)) .rm-window-link .bp3-button.rm-window-link__button--elsewhere {
+    box-shadow: inset 0 0 0 1px #a3a3a3;
+  }
+  :where(html:not(.bp3-light)) .rm-window-link .bp3-button.rm-window-link__button--elsewhere .bp3-icon {
+    color: var(--things-bg-light);
+  }
+  :where(html:not(.bp3-light)) .rm-window-link .bp3-button.rm-window-link__button--suggested .bp3-icon {
+    color: #404040;
+  }
+  :where(html:not(.bp3-light)) .rm-window-link .bp3-button.rm-window-link__button--suggested:hover .bp3-icon {
+    color: #a3a3a3;
+  }
+  :where(html:not(.bp3-light)) .rm-window-link .bp3-button.rm-window-link__button--suggested:focus-visible .bp3-icon {
+    color: #a3a3a3;
+  }
+  :where(html:not(.bp3-light)) .rm-window-link-list .rm-window-link-list__window::before {
+    border-color: #525252;
+  }
+  :where(html:not(.bp3-light)) .rm-window-link-list .rm-window-link-list__window::after {
+    border-color: #525252;
+  }
+  :where(html:not(.bp3-light)) .rm-window-link-list .rm-window-link-list__note .bp3-icon {
+    color: #a3a3a3;
+  }
+  :where(html:not(.bp3-light)) .rm-window-link-list .rm-window-link-list__app {
+    color: #a3a3a3;
+  }
+  :where(html:not(.bp3-light)) .rm-window-link-list .rm-window-link-list__help {
+    color: #a3a3a3;
   }
   :where(html:not(.bp3-light)) .rm-desk-page-toggle .rm-desk-page-toggle__switch {
     color: #a3a3a3;
@@ -26352,63 +26641,6 @@ pre,
   box-shadow: 1px 0 0 light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.4));
 }
 
-.rm-alias-block:hover,
-.bp3-light .rm-alias-block:hover,
-.bp3-dark .rm-alias-block:hover {
-  border-bottom: none;
-  color: light-dark(#0069cd, #77aaf8);
-}
-
-.rm-alias-block:hover,
-.bp3-light .rm-alias-block:hover {
-  text-decoration: underline;
-}
-
-.rm-alias-block,
-.bp3-light .rm-alias-block,
-.bp3-dark .rm-alias-block {
-  border-bottom: none;
-  color: light-dark(#0069cd, #77aaf8);
-}
-
-.rm-alias-external:hover,
-.bp3-light .rm-alias-external:hover,
-.bp3-dark .rm-alias-external:hover {
-  border-bottom: none;
-  color: light-dark(#0069cd, #77aaf8);
-}
-
-.rm-alias-external:hover,
-.bp3-light .rm-alias-external:hover {
-  text-decoration: underline;
-}
-
-.rm-alias-external,
-.bp3-light .rm-alias-external,
-.bp3-dark .rm-alias-external {
-  border-bottom: none;
-  color: light-dark(#0069cd, #77aaf8);
-}
-
-.rm-alias-page:hover,
-.bp3-light .rm-alias-page:hover,
-.bp3-dark .rm-alias-page:hover {
-  border-bottom: none;
-  color: light-dark(#0069cd, #77aaf8);
-}
-
-.rm-alias-page:hover,
-.bp3-light .rm-alias-page:hover {
-  text-decoration: underline;
-}
-
-.rm-alias-page,
-.bp3-light .rm-alias-page,
-.bp3-dark .rm-alias-page {
-  border-bottom: none;
-  color: light-dark(#0069cd, #77aaf8);
-}
-
 .rm-alias-tooltip__content .rm-bq,
 .bp3-light .rm-alias-tooltip__content .rm-bq,
 .bp3-dark .rm-alias-tooltip__content .rm-bq {
@@ -26831,12 +27063,6 @@ code {
 .rm-option,
 .bp3-light .rm-option {
   border-radius: 3px;
-}
-
-.rm-option:after:hover,
-.bp3-light .rm-option:after:hover,
-.bp3-dark .rm-option:after:hover {
-  border-top: 4px solid light-dark(#525252, var(--things-bg-light));
 }
 
 .rm-option:after,
@@ -28310,10 +28536,29 @@ a.rm-alias--page:hover, a.rm-alias--block:hover {
     box-shadow: 0 0 0 1px #2b67c6, 0 0 0 1px #2b67c6, 0 0 0 3px rgba(43, 103, 198, 0.3), inset 0 0 0 1px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(0, 0, 0, 0.4);
   }
 }
-.zr-input-box input:not(.bp3-input-ghost)::placeholder, .zr-input-box.zr-date-range-input input::placeholder, [class*=zr] .bp3-numeric-input input.bp3-input::placeholder, [class*=zr] .bp3-multi-select.bp3-input::placeholder, [class*=zr] .bp3-multi-select input::placeholder,
-.bp3-light .zr-input-box input:not(.bp3-input-ghost)::placeholder, .bp3-light .zr-input-box.zr-date-range-input input::placeholder, .bp3-light [class*=zr] .bp3-numeric-input input.bp3-input::placeholder, .bp3-light [class*=zr] .bp3-multi-select.bp3-input::placeholder, .bp3-light [class*=zr] .bp3-multi-select input::placeholder,
-.bp3-dark .zr-input-box input:not(.bp3-input-ghost)::placeholder, .bp3-dark .zr-input-box.zr-date-range-input input::placeholder, .bp3-dark [class*=zr] .bp3-numeric-input input.bp3-input::placeholder, .bp3-dark [class*=zr] .bp3-multi-select.bp3-input::placeholder, .bp3-dark [class*=zr] .bp3-multi-select input::placeholder {
+.zr-input-box input:not(.bp3-input-ghost)::placeholder, .zr-input-box.zr-date-range-input input::placeholder,
+.bp3-light .zr-input-box input:not(.bp3-input-ghost)::placeholder, .bp3-light .zr-input-box.zr-date-range-input input::placeholder,
+.bp3-dark .zr-input-box input:not(.bp3-input-ghost)::placeholder, .bp3-dark .zr-input-box.zr-date-range-input input::placeholder {
   color: light-dark(rgba(82, 82, 82, 0.6), rgba(163, 163, 163, 0.6));
+}
+
+[class*=zr] .bp3-numeric-input input.bp3-input, [class*=zr] .bp3-multi-select.bp3-input, [class*=zr] .bp3-multi-select input {
+  --rs-x-zr-placeholder: rgba(82, 82, 82, 0.6);
+}
+
+.bp3-dark [class*=zr] .bp3-numeric-input input.bp3-input, .bp3-dark [class*=zr] .bp3-multi-select.bp3-input, .bp3-dark [class*=zr] .bp3-multi-select input {
+  --rs-x-zr-placeholder: rgba(163, 163, 163, 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) [class*=zr] .bp3-numeric-input input.bp3-input, :where(html:not(.bp3-light)) [class*=zr] .bp3-multi-select.bp3-input, :where(html:not(.bp3-light)) [class*=zr] .bp3-multi-select input {
+    --rs-x-zr-placeholder: rgba(163, 163, 163, 0.6);
+  }
+}
+.bp3-numeric-input input.bp3-input::placeholder, .bp3-multi-select.bp3-input::placeholder, .bp3-multi-select input::placeholder,
+.bp3-light .bp3-numeric-input input.bp3-input::placeholder, .bp3-light .bp3-multi-select.bp3-input::placeholder, .bp3-light .bp3-multi-select input::placeholder,
+.bp3-dark .bp3-numeric-input input.bp3-input::placeholder, .bp3-dark .bp3-multi-select.bp3-input::placeholder, .bp3-dark .bp3-multi-select input::placeholder {
+  color: var(--rs-x-zr-placeholder, light-dark(rgba(82, 82, 82, 0.6), rgba(163, 163, 163, 0.6)));
 }
 
 .zr-input-box input:not(.bp3-input-ghost), .zr-input-box.zr-date-range-input input, [class*=zr] .bp3-numeric-input input.bp3-input, [class*=zr] .bp3-multi-select.bp3-input, [class*=zr] .bp3-multi-select input,
@@ -29184,12 +29429,12 @@ a.rm-alias--page:hover, a.rm-alias--block:hover {
     color: var(--things-bg-light);
   }
 }
-.bp3-dark .bp3-file-input input:disabled + .bp3-file-upload-input::after.bp3-active:hover, .bp3-dark .bp3-file-input input.bp3-disabled + .bp3-file-upload-input::after.bp3-active:hover, .bp3-dark .bp3-file-upload-input::after:disabled.bp3-active:hover, .bp3-dark .bp3-file-upload-input::after.bp3-disabled.bp3-active:hover, .bp3-dark .bp3-html-select select:disabled.bp3-active:hover, .bp3-dark .bp3-select select:disabled.bp3-active:hover, .bp3-dark .bp3-html-select select.bp3-disabled.bp3-active:hover, .bp3-dark .bp3-select select.bp3-disabled.bp3-active:hover, .bp3-dark .bp3-slider-handle:disabled.bp3-active:hover, .bp3-dark .bp3-slider-handle.bp3-disabled.bp3-active:hover {
+.bp3-dark .bp3-html-select select:disabled.bp3-active:hover, .bp3-dark .bp3-select select:disabled.bp3-active:hover, .bp3-dark .bp3-html-select select.bp3-disabled.bp3-active:hover, .bp3-dark .bp3-select select.bp3-disabled.bp3-active:hover, .bp3-dark .bp3-slider-handle:disabled.bp3-active:hover, .bp3-dark .bp3-slider-handle.bp3-disabled.bp3-active:hover {
   background: rgba(64, 64, 64, 0.5);
 }
 
 @media (prefers-color-scheme: dark) {
-  :where(html:not(.bp3-light)) .bp3-file-input input:disabled + .bp3-file-upload-input::after.bp3-active:hover, :where(html:not(.bp3-light)) .bp3-file-input input.bp3-disabled + .bp3-file-upload-input::after.bp3-active:hover, :where(html:not(.bp3-light)) .bp3-file-upload-input::after:disabled.bp3-active:hover, :where(html:not(.bp3-light)) .bp3-file-upload-input::after.bp3-disabled.bp3-active:hover, :where(html:not(.bp3-light)) .bp3-html-select select:disabled.bp3-active:hover, :where(html:not(.bp3-light)) .bp3-select select:disabled.bp3-active:hover, :where(html:not(.bp3-light)) .bp3-html-select select.bp3-disabled.bp3-active:hover, :where(html:not(.bp3-light)) .bp3-select select.bp3-disabled.bp3-active:hover, :where(html:not(.bp3-light)) .bp3-slider-handle:disabled.bp3-active:hover, :where(html:not(.bp3-light)) .bp3-slider-handle.bp3-disabled.bp3-active:hover {
+  :where(html:not(.bp3-light)) .bp3-html-select select:disabled.bp3-active:hover, :where(html:not(.bp3-light)) .bp3-select select:disabled.bp3-active:hover, :where(html:not(.bp3-light)) .bp3-html-select select.bp3-disabled.bp3-active:hover, :where(html:not(.bp3-light)) .bp3-select select.bp3-disabled.bp3-active:hover, :where(html:not(.bp3-light)) .bp3-slider-handle:disabled.bp3-active:hover, :where(html:not(.bp3-light)) .bp3-slider-handle.bp3-disabled.bp3-active:hover {
     background: rgba(64, 64, 64, 0.5);
   }
 }
@@ -29624,9 +29869,9 @@ html.bp3-dark {
   background-color: light-dark(#b91c1c, #f87171);
 }
 
-.rm-input::-webkit-input-placeholder, .rm-input:-moz-placeholder, .rm-input::-moz-placeholder, .rm-input:-ms-input-placeholder, .rm-input::placeholder, .rm-title-textarea::-webkit-input-placeholder, .rm-title-textarea:-moz-placeholder, .rm-title-textarea::-moz-placeholder, .rm-title-textarea:-ms-input-placeholder, .rm-title-textarea::placeholder, .rm-title-untitled,
-.bp3-light .rm-input::-webkit-input-placeholder, .bp3-light .rm-input:-moz-placeholder, .bp3-light .rm-input::-moz-placeholder, .bp3-light .rm-input:-ms-input-placeholder, .bp3-light .rm-input::placeholder, .bp3-light .rm-title-textarea::-webkit-input-placeholder, .bp3-light .rm-title-textarea:-moz-placeholder, .bp3-light .rm-title-textarea::-moz-placeholder, .bp3-light .rm-title-textarea:-ms-input-placeholder, .bp3-light .rm-title-textarea::placeholder, .bp3-light .rm-title-untitled,
-.bp3-dark .rm-input::-webkit-input-placeholder, .bp3-dark .rm-input:-moz-placeholder, .bp3-dark .rm-input::-moz-placeholder, .bp3-dark .rm-input:-ms-input-placeholder, .bp3-dark .rm-input::placeholder, .bp3-dark .rm-title-textarea::-webkit-input-placeholder, .bp3-dark .rm-title-textarea:-moz-placeholder, .bp3-dark .rm-title-textarea::-moz-placeholder, .bp3-dark .rm-title-textarea:-ms-input-placeholder, .bp3-dark .rm-title-textarea::placeholder, .bp3-dark .rm-title-untitled {
+.rm-input::placeholder, .rm-title-textarea::placeholder, .rm-title-untitled,
+.bp3-light .rm-input::placeholder, .bp3-light .rm-title-textarea::placeholder, .bp3-light .rm-title-untitled,
+.bp3-dark .rm-input::placeholder, .bp3-dark .rm-title-textarea::placeholder, .bp3-dark .rm-title-untitled {
   color: light-dark(rgba(82, 82, 82, 0.6), rgba(163, 163, 163, 0.6));
 }
 
@@ -30818,6 +31063,123 @@ button.emoji-mart-anchor-selected svg, button.emoji-mart-anchor-selected img,
   background: light-dark(#b6b6b6, #737373);
 }
 
+.rm-agent-chat-fork:hover, .rm-agent-chat-fork:focus-visible,
+.bp3-light .rm-agent-chat-fork:hover, .bp3-light .rm-agent-chat-fork:focus-visible,
+.bp3-dark .rm-agent-chat-fork:hover, .bp3-dark .rm-agent-chat-fork:focus-visible {
+  background: light-dark(#b6b6b6, #737373);
+}
+
+.rm-desk-flying .rm-desk-flying__lines i,
+.bp3-light .rm-desk-flying .rm-desk-flying__lines i,
+.bp3-dark .rm-desk-flying .rm-desk-flying__lines i {
+  background: light-dark(#b6b6b6, #3b6ab7);
+}
+
+.rm-window-links-bar,
+.bp3-light .rm-window-links-bar,
+.bp3-dark .rm-window-links-bar {
+  border-top-color: light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.4));
+  background: light-dark(rgba(43, 103, 198, 0.15), rgba(43, 103, 198, 0.25));
+  color: light-dark(#26272b, var(--things-bg-light));
+}
+
+.rm-window-links-bar .rm-window-links-bar__where:hover,
+.bp3-light .rm-window-links-bar .rm-window-links-bar__where:hover,
+.bp3-dark .rm-window-links-bar .rm-window-links-bar__where:hover {
+  color: light-dark(#26272b, var(--things-bg-light));
+}
+
+.rm-window-links-bar .rm-window-links-bar__key,
+.bp3-light .rm-window-links-bar .rm-window-links-bar__key,
+.bp3-dark .rm-window-links-bar .rm-window-links-bar__key {
+  color: light-dark(#26272b, var(--things-bg-light));
+}
+
+.rm-window-links-bar .rm-window-links-bar__action:hover,
+.bp3-light .rm-window-links-bar .rm-window-links-bar__action:hover,
+.bp3-dark .rm-window-links-bar .rm-window-links-bar__action:hover {
+  background: light-dark(rgba(43, 103, 198, 0.15), rgba(43, 103, 198, 0.2));
+}
+
+.rm-window-links-bar--hot,
+.bp3-light .rm-window-links-bar--hot,
+.bp3-dark .rm-window-links-bar--hot {
+  background: rgba(43, 103, 198, 0.3);
+}
+
+.rm-window-links-bar--hot .rm-window-links-bar__action,
+.bp3-light .rm-window-links-bar--hot .rm-window-links-bar__action,
+.bp3-dark .rm-window-links-bar--hot .rm-window-links-bar__action {
+  box-shadow: 0 0 0 1px light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.4)), 0 0 0 rgba(0, 0, 0, 0), 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.rm-window-link .rm-window-link__button:focus-visible, .rm-window-link-list .rm-window-link-list__note:focus-visible, .rm-window-link-list .bp3-button:focus-visible,
+.bp3-light .rm-window-link .rm-window-link__button:focus-visible, .bp3-light .rm-window-link-list .rm-window-link-list__note:focus-visible, .bp3-light .rm-window-link-list .bp3-button:focus-visible,
+.bp3-dark .rm-window-link .rm-window-link__button:focus-visible, .bp3-dark .rm-window-link-list .rm-window-link-list__note:focus-visible, .bp3-dark .rm-window-link-list .bp3-button:focus-visible {
+  outline-color: light-dark(#0069cd, #77aaf8);
+}
+
+.rm-window-link .rm-window-link__button--here, .rm-window-link .bp3-button.rm-window-link__button--here,
+.bp3-light .rm-window-link .rm-window-link__button--here, .bp3-light .rm-window-link .bp3-button.rm-window-link__button--here,
+.bp3-dark .rm-window-link .rm-window-link__button--here, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button--here {
+  background: light-dark(rgba(43, 103, 198, 0.15), rgba(43, 103, 198, 0.25));
+}
+
+.rm-window-link .rm-window-link__button--here .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button--here .bp3-icon,
+.bp3-light .rm-window-link .rm-window-link__button--here .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button--here .bp3-icon,
+.bp3-dark .rm-window-link .rm-window-link__button--here .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button--here .bp3-icon {
+  color: light-dark(#0069cd, #77aaf8);
+}
+
+.rm-window-link .rm-window-link__button--elsewhere, .rm-window-link .bp3-button.rm-window-link__button--elsewhere,
+.bp3-light .rm-window-link .rm-window-link__button--elsewhere, .bp3-light .rm-window-link .bp3-button.rm-window-link__button--elsewhere,
+.bp3-dark .rm-window-link .rm-window-link__button--elsewhere, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button--elsewhere {
+  box-shadow: inset 0 0 0 1px #a3a3a3;
+}
+
+.rm-window-link .rm-window-link__button--elsewhere .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button--elsewhere .bp3-icon,
+.bp3-light .rm-window-link .rm-window-link__button--elsewhere .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button--elsewhere .bp3-icon,
+.bp3-dark .rm-window-link .rm-window-link__button--elsewhere .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button--elsewhere .bp3-icon {
+  color: light-dark(#26272b, var(--things-bg-light));
+}
+
+.rm-window-link .rm-window-link__button--suggested .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button--suggested .bp3-icon,
+.bp3-light .rm-window-link .rm-window-link__button--suggested .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button--suggested .bp3-icon,
+.bp3-dark .rm-window-link .rm-window-link__button--suggested .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button--suggested .bp3-icon {
+  color: light-dark(#525252, #a3a3a3);
+}
+
+.rm-window-link .rm-window-link__button--suggested:hover .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button--suggested:hover .bp3-icon, .rm-window-link .rm-window-link__button--suggested:focus-visible .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button--suggested:focus-visible .bp3-icon,
+.bp3-light .rm-window-link .rm-window-link__button--suggested:hover .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button--suggested:hover .bp3-icon, .bp3-light .rm-window-link .rm-window-link__button--suggested:focus-visible .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button--suggested:focus-visible .bp3-icon,
+.bp3-dark .rm-window-link .rm-window-link__button--suggested:hover .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button--suggested:hover .bp3-icon, .bp3-dark .rm-window-link .rm-window-link__button--suggested:focus-visible .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button--suggested:focus-visible .bp3-icon {
+  color: light-dark(#26272b, var(--things-bg-light));
+}
+
+.rm-window-link-list .rm-window-link-list__group, .rm-window-link-list .rm-window-link-list__group:first-child, .rm-window-link-list .rm-window-link-list__quiet,
+.bp3-light .rm-window-link-list .rm-window-link-list__group, .bp3-light .rm-window-link-list .rm-window-link-list__group:first-child, .bp3-light .rm-window-link-list .rm-window-link-list__quiet,
+.bp3-dark .rm-window-link-list .rm-window-link-list__group, .bp3-dark .rm-window-link-list .rm-window-link-list__group:first-child, .bp3-dark .rm-window-link-list .rm-window-link-list__quiet {
+  border-top-color: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15));
+}
+
+.rm-window-link-list .rm-window-link-list__window::before,
+.bp3-light .rm-window-link-list .rm-window-link-list__window::before,
+.bp3-dark .rm-window-link-list .rm-window-link-list__window::before {
+  border-left-color: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15));
+  border-bottom-color: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15));
+}
+
+.rm-window-link-list .rm-window-link-list__window:not(:last-child)::after,
+.bp3-light .rm-window-link-list .rm-window-link-list__window:not(:last-child)::after,
+.bp3-dark .rm-window-link-list .rm-window-link-list__window:not(:last-child)::after {
+  border-left-color: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15));
+}
+
+.rm-window-link-list .rm-window-link-list__note:hover,
+.bp3-light .rm-window-link-list .rm-window-link-list__note:hover,
+.bp3-dark .rm-window-link-list .rm-window-link-list__note:hover {
+  background: light-dark(#b6b6b6, #737373);
+}
+
 .rm-agent-chat-history-row-menu,
 .bp3-light .rm-agent-chat-history-row-menu,
 .bp3-dark .rm-agent-chat-history-row-menu {
@@ -31247,7 +31609,7 @@ summary.rm-agent-chat-step-line:hover,
 .rm-agent-run-cards--topbar .rm-agent-run-card,
 .bp3-light .rm-agent-run-cards--topbar .rm-agent-run-card,
 .bp3-dark .rm-agent-run-cards--topbar .rm-agent-run-card {
-  background: linear-gradient(light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.62), rgba(38, 38, 38, 0.74), rgba(38, 38, 38, 0.6)));
+  background: linear-gradient(light-dark(rgba(255, 255, 255, 0.8), rgba(38, 38, 38, 0.74)), light-dark(rgba(255, 255, 255, 0.62), rgba(38, 38, 38, 0.6)));
   border-color: light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.4));
   box-shadow: 0 0 0 1px light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.4)), 0 0 0 rgba(0, 0, 0, 0), 0 0 0 rgba(0, 0, 0, 0);
   --rm-agent-run-glow: rgba(0, 0, 0, 0.15);
@@ -35353,7 +35715,6 @@ code {
 .rm-settings--desktop .rm-extension-settings-heading {
   font-size: 0.8rem;
   font-weight: 600;
-  text-transform: normal;
 }
 
 .rm-settings .rm-settings-panel h1, .rm-extensions-marketplace h1,
@@ -35500,15 +35861,6 @@ code {
   box-shadow: 0px 0px 0px 2px #2b67c6;
 }
 
-.bp3-dark .rm-settings input[type=password]:focus {
-  box-shadow: 5px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :where(html:not(.bp3-light)) .rm-settings input[type=password]:focus {
-    box-shadow: 5px;
-  }
-}
 .rm-settings input[type=password],
 .bp3-light .rm-settings input[type=password],
 .bp3-dark .rm-settings input[type=password] {
@@ -35766,15 +36118,6 @@ code {
   color: light-dark(#d1d5db, #e5e5e5) !important;
 }
 
-.bp3-dark .bp3-button.bp3-minimal:not([class*=bp3-intent-]):disabled, .bp3-dark .bp3-button.bp3-minimal:not([class*=bp3-intent-]).bp3-disabled, .bp3-dark .bp3-button.bp3-minimal:disabled, .bp3-dark .bp3-button.bp3-minimal.bp3-disabled, .bp3-dark .bp3-button.bp3-minimal:disabled:hover, .bp3-dark .bp3-button.bp3-minimal.bp3-disabled:hover {
-  box-shadow: 5px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:not([class*=bp3-intent-]):disabled, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:not([class*=bp3-intent-]).bp3-disabled, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:disabled, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal.bp3-disabled, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:disabled:hover, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal.bp3-disabled:hover {
-    box-shadow: 5px;
-  }
-}
 .bp3-button.bp3-minimal:not([class*=bp3-intent-]):disabled, .bp3-button.bp3-minimal:not([class*=bp3-intent-]).bp3-disabled, .bp3-button.bp3-minimal:disabled, .bp3-button.bp3-minimal.bp3-disabled, .bp3-button.bp3-minimal:disabled:hover, .bp3-button.bp3-minimal.bp3-disabled:hover {
   border-radius: 5px;
 }
@@ -35861,15 +36204,6 @@ code {
   color: light-dark(#6b7280, #939393) !important;
 }
 
-.bp3-dark .bp3-button.bp3-minimal:active .bp3-icon, .bp3-dark .bp3-button.bp3-minimal.bp3-active .bp3-icon, .bp3-dark .bp3-active .bp3-button.bp3-minimal .bp3-icon, .bp3-dark .bp3-button:not([class*=bp3-intent-]).bp3-minimal:active .bp3-icon, .bp3-dark .bp3-button.bp3-minimal:active.bp3-icon, .bp3-dark .bp3-button.bp3-minimal.bp3-active.bp3-icon, .bp3-dark .bp3-active .bp3-button.bp3-minimal.bp3-icon, .bp3-dark .bp3-button:not([class*=bp3-intent-]).bp3-minimal.bp3-icon:active, .bp3-dark .bp3-button.bp3-minimal:active::before, .bp3-dark .bp3-button.bp3-minimal:not([class*=bp3-intent-]):active::before, .bp3-dark .bp3-button.bp3-minimal.bp3-active::before, .bp3-dark .bp3-button.bp3-minimal:not([class*=bp3-intent-]).bp3-active::before {
-  box-shadow: 0px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:active .bp3-icon, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal.bp3-active .bp3-icon, :where(html:not(.bp3-light)) .bp3-active .bp3-button.bp3-minimal .bp3-icon, :where(html:not(.bp3-light)) .bp3-button:not([class*=bp3-intent-]).bp3-minimal:active .bp3-icon, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:active.bp3-icon, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal.bp3-active.bp3-icon, :where(html:not(.bp3-light)) .bp3-active .bp3-button.bp3-minimal.bp3-icon, :where(html:not(.bp3-light)) .bp3-button:not([class*=bp3-intent-]).bp3-minimal.bp3-icon:active, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:active::before, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:not([class*=bp3-intent-]):active::before, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal.bp3-active::before, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:not([class*=bp3-intent-]).bp3-active::before {
-    box-shadow: 0px;
-  }
-}
 .bp3-button.bp3-minimal:active .bp3-icon, .bp3-button.bp3-minimal.bp3-active .bp3-icon, .bp3-active .bp3-button.bp3-minimal .bp3-icon, .bp3-button:not([class*=bp3-intent-]).bp3-minimal:active .bp3-icon, .bp3-button.bp3-minimal:active.bp3-icon, .bp3-button.bp3-minimal.bp3-active.bp3-icon, .bp3-active .bp3-button.bp3-minimal.bp3-icon, .bp3-button:not([class*=bp3-intent-]).bp3-minimal.bp3-icon:active, .bp3-button.bp3-minimal:active::before, .bp3-button.bp3-minimal:not([class*=bp3-intent-]):active::before, .bp3-button.bp3-minimal.bp3-active::before, .bp3-button.bp3-minimal:not([class*=bp3-intent-]).bp3-active::before {
   border-radius: 0px;
 }
@@ -35886,41 +36220,7 @@ code {
   color: light-dark(#d1d5db, #404040) !important;
 }
 
-.bp3-dark .bp3-button.bp3-minimal:disabled::before, .bp3-dark .bp3-button.bp3-minimal:disabled.bp3-icon, .bp3-dark .bp3-button.bp3-minimal:disabled.bp3-icon-standard, .bp3-dark .bp3-button.bp3-minimal:disabled.bp3-icon-large, .bp3-dark .bp3-button.bp3-minimal.bp3-disabled::before, .bp3-dark .bp3-button.bp3-minimal.bp3-disabled.bp3-icon, .bp3-dark .bp3-button.bp3-minimal.bp3-disabled.bp3-icon-standard, .bp3-dark .bp3-button.bp3-minimal.bp3-disabled.bp3-icon-large, .bp3-dark .bp3-button.bp3-minimal:disabled::before, .bp3-dark .bp3-button.bp3-minimal:disabled .bp3-icon, .bp3-dark .bp3-button.bp3-minimal:disabled .bp3-icon-standard, .bp3-dark .bp3-button.bp3-minimal:disabled .bp3-icon-large, .bp3-dark .bp3-button.bp3-minimal.bp3-disabled::before, .bp3-dark .bp3-button.bp3-minimal.bp3-disabled .bp3-icon, .bp3-dark .bp3-button.bp3-minimal.bp3-disabled .bp3-icon-standard, .bp3-dark .bp3-button.bp3-minimal.bp3-disabled .bp3-icon-large {
-  box-shadow: 0px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:disabled::before, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:disabled.bp3-icon, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:disabled.bp3-icon-standard, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:disabled.bp3-icon-large, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal.bp3-disabled::before, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal.bp3-disabled.bp3-icon, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal.bp3-disabled.bp3-icon-standard, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal.bp3-disabled.bp3-icon-large, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:disabled::before, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:disabled .bp3-icon, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:disabled .bp3-icon-standard, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:disabled .bp3-icon-large, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal.bp3-disabled::before, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal.bp3-disabled .bp3-icon, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal.bp3-disabled .bp3-icon-standard, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal.bp3-disabled .bp3-icon-large {
-    box-shadow: 0px;
-  }
-}
 .bp3-button.bp3-minimal:disabled::before, .bp3-button.bp3-minimal:disabled.bp3-icon, .bp3-button.bp3-minimal:disabled.bp3-icon-standard, .bp3-button.bp3-minimal:disabled.bp3-icon-large, .bp3-button.bp3-minimal.bp3-disabled::before, .bp3-button.bp3-minimal.bp3-disabled.bp3-icon, .bp3-button.bp3-minimal.bp3-disabled.bp3-icon-standard, .bp3-button.bp3-minimal.bp3-disabled.bp3-icon-large, .bp3-button.bp3-minimal:disabled::before, .bp3-button.bp3-minimal:disabled .bp3-icon, .bp3-button.bp3-minimal:disabled .bp3-icon-standard, .bp3-button.bp3-minimal:disabled .bp3-icon-large, .bp3-button.bp3-minimal.bp3-disabled::before, .bp3-button.bp3-minimal.bp3-disabled .bp3-icon, .bp3-button.bp3-minimal.bp3-disabled .bp3-icon-standard, .bp3-button.bp3-minimal.bp3-disabled .bp3-icon-large {
-  border-radius: 0px;
-}
-
-.bp3-button.bp3-minimal.bp3-icon:hover, .bp3-button.bp3-minimal:not([class*=bp3-intent-]).bp3-icon:hover, .bp3-button.bp3-minimal.bp3-icon-standard:hover, .bp3-button.bp3-minimal:not([class*=bp3-intent-]).bp3-icon-standard:hover, .bp3-button.bp3-minimal:hover .bp3-icon, .bp3-button.bp3-minimal:not([class*=bp3-intent-]):hover .bp3-icon, .bp3-button.bp3-minimal:hover .bp3-icon-standard, .bp3-button.bp3-minimal:not([class*=bp3-intent-]):hover .bp3-icon-standard, .bp3-button.bp3-minimal::before:hover, .bp3-button.bp3-minimal:not([class*=bp3-intent-])::before:hover,
-.bp3-light .bp3-button.bp3-minimal.bp3-icon:hover, .bp3-light .bp3-button.bp3-minimal:not([class*=bp3-intent-]).bp3-icon:hover, .bp3-light .bp3-button.bp3-minimal.bp3-icon-standard:hover, .bp3-light .bp3-button.bp3-minimal:not([class*=bp3-intent-]).bp3-icon-standard:hover, .bp3-light .bp3-button.bp3-minimal:hover .bp3-icon, .bp3-light .bp3-button.bp3-minimal:not([class*=bp3-intent-]):hover .bp3-icon, .bp3-light .bp3-button.bp3-minimal:hover .bp3-icon-standard, .bp3-light .bp3-button.bp3-minimal:not([class*=bp3-intent-]):hover .bp3-icon-standard, .bp3-light .bp3-button.bp3-minimal::before:hover, .bp3-light .bp3-button.bp3-minimal:not([class*=bp3-intent-])::before:hover,
-.bp3-dark .bp3-button.bp3-minimal.bp3-icon:hover, .bp3-dark .bp3-button.bp3-minimal:not([class*=bp3-intent-]).bp3-icon:hover, .bp3-dark .bp3-button.bp3-minimal.bp3-icon-standard:hover, .bp3-dark .bp3-button.bp3-minimal:not([class*=bp3-intent-]).bp3-icon-standard:hover, .bp3-dark .bp3-button.bp3-minimal:hover .bp3-icon, .bp3-dark .bp3-button.bp3-minimal:not([class*=bp3-intent-]):hover .bp3-icon, .bp3-dark .bp3-button.bp3-minimal:hover .bp3-icon-standard, .bp3-dark .bp3-button.bp3-minimal:not([class*=bp3-intent-]):hover .bp3-icon-standard, .bp3-dark .bp3-button.bp3-minimal::before:hover, .bp3-dark .bp3-button.bp3-minimal:not([class*=bp3-intent-])::before:hover {
-  background-color: transparent;
-  border-top: transparent;
-  border-right: transparent;
-  border-bottom: transparent;
-  border-left: transparent;
-  box-shadow: none;
-  color: light-dark(#6b7280, #939393) !important;
-}
-
-.bp3-dark .bp3-button.bp3-minimal.bp3-icon:hover, .bp3-dark .bp3-button.bp3-minimal:not([class*=bp3-intent-]).bp3-icon:hover, .bp3-dark .bp3-button.bp3-minimal.bp3-icon-standard:hover, .bp3-dark .bp3-button.bp3-minimal:not([class*=bp3-intent-]).bp3-icon-standard:hover, .bp3-dark .bp3-button.bp3-minimal:hover .bp3-icon, .bp3-dark .bp3-button.bp3-minimal:not([class*=bp3-intent-]):hover .bp3-icon, .bp3-dark .bp3-button.bp3-minimal:hover .bp3-icon-standard, .bp3-dark .bp3-button.bp3-minimal:not([class*=bp3-intent-]):hover .bp3-icon-standard, .bp3-dark .bp3-button.bp3-minimal::before:hover, .bp3-dark .bp3-button.bp3-minimal:not([class*=bp3-intent-])::before:hover {
-  box-shadow: 0px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :where(html:not(.bp3-light)) .bp3-button.bp3-minimal.bp3-icon:hover, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:not([class*=bp3-intent-]).bp3-icon:hover, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal.bp3-icon-standard:hover, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:not([class*=bp3-intent-]).bp3-icon-standard:hover, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:hover .bp3-icon, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:not([class*=bp3-intent-]):hover .bp3-icon, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:hover .bp3-icon-standard, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:not([class*=bp3-intent-]):hover .bp3-icon-standard, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal::before:hover, :where(html:not(.bp3-light)) .bp3-button.bp3-minimal:not([class*=bp3-intent-])::before:hover {
-    box-shadow: 0px;
-  }
-}
-.bp3-button.bp3-minimal.bp3-icon:hover, .bp3-button.bp3-minimal:not([class*=bp3-intent-]).bp3-icon:hover, .bp3-button.bp3-minimal.bp3-icon-standard:hover, .bp3-button.bp3-minimal:not([class*=bp3-intent-]).bp3-icon-standard:hover, .bp3-button.bp3-minimal:hover .bp3-icon, .bp3-button.bp3-minimal:not([class*=bp3-intent-]):hover .bp3-icon, .bp3-button.bp3-minimal:hover .bp3-icon-standard, .bp3-button.bp3-minimal:not([class*=bp3-intent-]):hover .bp3-icon-standard, .bp3-button.bp3-minimal::before:hover, .bp3-button.bp3-minimal:not([class*=bp3-intent-])::before:hover {
   border-radius: 0px;
 }
 
@@ -36216,20 +36516,6 @@ code {
 .bp3-light .bp3-html-select .bp3-icon, .bp3-light .bp3-select .bp3-icon, .bp3-light .bp3-select::after,
 .bp3-dark .bp3-html-select .bp3-icon, .bp3-dark .bp3-select .bp3-icon, .bp3-dark .bp3-select::after {
   color: light-dark(#404040, #737373);
-}
-
-.bp3-dialog div[style*="border-radius: 4px;border: 1px solid rgb(156, 156, 156);padding: 8px;margin-top: 24px;"],
-.bp3-light .bp3-dialog div[style*="border-radius: 4px;border: 1px solid rgb(156, 156, 156);padding: 8px;margin-top: 24px;"],
-.bp3-dark .bp3-dialog div[style*="border-radius: 4px;border: 1px solid rgb(156, 156, 156);padding: 8px;margin-top: 24px;"] {
-  background-color: transparent;
-  border-top: transparent;
-  border-right: transparent;
-  border-bottom: transparent;
-  border-left: transparent;
-}
-
-.bp3-dialog div[style*="border-radius: 4px;border: 1px solid rgb(156, 156, 156);padding: 8px;margin-top: 24px;"] {
-  border-radius: 0px;
 }
 
 .bp3-dialog-header,
