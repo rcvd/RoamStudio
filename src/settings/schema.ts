@@ -12,16 +12,23 @@ import {
   APPEARANCE_AUTO,
   CONTRASTS,
   CONTRAST_MEDIUM,
+  MINIMAL_SCHEMES,
   SETTING_APPEARANCE,
   SETTING_EVERFOREST_CONTRAST,
   SETTING_GRUVBOX_CONTRAST,
   SETTING_COLLAPSED_BULLET,
   SETTING_ICON_THEME,
+  SETTING_MINIMAL_COLORFUL_HEADINGS,
+  SETTING_MINIMAL_DARK_CONTRAST,
+  SETTING_MINIMAL_DARK_SCHEME,
+  SETTING_MINIMAL_LIGHT_CONTRAST,
+  SETTING_MINIMAL_LIGHT_SCHEME,
   SETTING_THEME,
   THEMES,
   THEME_DEFAULT,
   THEME_EVERFOREST,
   THEME_GRUVBOX,
+  THEME_MINIMAL,
 } from "../constants";
 import { parseColorChoice } from "./color-value";
 
@@ -53,7 +60,7 @@ export interface ChoiceSetting extends Base {
   themeDefault: boolean;
   /** Used when nothing valid is stored and there is no theme default. */
   fallback?: string;
-  target: TokenTarget | { kind: "theme" } | { kind: "appearance" } | { kind: "contrast" } | { kind: "icon-theme" } | { kind: "collapsed-bullet" } | { kind: "mobile-font-size" };
+  target: TokenTarget | { kind: "theme" } | { kind: "appearance" } | { kind: "contrast" } | { kind: "theme-option" } | { kind: "icon-theme" } | { kind: "collapsed-bullet" } | { kind: "mobile-font-size" };
 }
 
 /** A color from the picker (`color-selection`); `null` is "Theme default". */
@@ -62,10 +69,10 @@ export interface ColorSetting extends Base {
   target: TokenTarget;
 }
 
-/** An on/off switch: a module, or the date icon. */
+/** An on/off switch: a module, the date icon, or a theme option (`<html>` class, THEME_OPTIONS). */
 export interface SwitchSetting extends Base {
   control: "switch";
-  target: { kind: "module"; module: string } | { kind: "date-icon" };
+  target: { kind: "module"; module: string } | { kind: "date-icon" } | { kind: "theme-option" };
 }
 
 export interface TokenTarget {
@@ -246,6 +253,22 @@ export const COLLAPSED_BULLETS: Option[] = [
   { value: "intensity", label: "Intensity (as Blueprint and Gruvbox)" },
 ];
 
+const onlyMinimal = (get: Lookup) => get(SETTING_THEME) === THEME_MINIMAL;
+
+const MINIMAL_SCHEME_LABELS: Record<string, string> = { default: "Default", macos: "macOS", flexoki: "Flexoki", notion: "Notion", atom: "Atom", ayu: "Ayu" };
+export const MINIMAL_SCHEME_OPTIONS: Option[] = MINIMAL_SCHEMES.map((value) => ({ value, label: MINIMAL_SCHEME_LABELS[value] }));
+export const MINIMAL_LIGHT_CONTRAST_OPTIONS: Option[] = [
+  { value: "default", label: "Default" },
+  { value: "tonal", label: "Low contrast" },
+  { value: "white", label: "All white" },
+  { value: "contrast", label: "High contrast" },
+];
+export const MINIMAL_DARK_CONTRAST_OPTIONS: Option[] = [
+  { value: "default", label: "Default" },
+  { value: "tonal", label: "Low contrast" },
+  { value: "black", label: "True black" },
+];
+
 export const ICON_THEMES: Option[] = [
   { value: "blueprint", label: "BlueprintJS (Roam's icons)" },
   { value: "lucide", label: "Lucide" },
@@ -265,6 +288,18 @@ export const GROUPS: Group[] = [
         }),
         choice(SETTING_EVERFOREST_CONTRAST, "Everforest contrast", "Background tones of Everforest: medium, hard (darker in Dark, lighter in Light) or soft.", plain(CONTRASTS), { kind: "contrast" }, {
           control: "segmented", themeDefault: false, fallback: CONTRAST_MEDIUM, visible: (get) => get(SETTING_THEME) === THEME_EVERFOREST,
+        }),
+        choice(SETTING_MINIMAL_LIGHT_SCHEME, "Minimal light scheme", "Minimal's color scheme in Light.", MINIMAL_SCHEME_OPTIONS, { kind: "theme-option" }, {
+          themeDefault: false, fallback: "default", visible: onlyMinimal,
+        }),
+        choice(SETTING_MINIMAL_DARK_SCHEME, "Minimal dark scheme", "Minimal's color scheme in Dark.", MINIMAL_SCHEME_OPTIONS, { kind: "theme-option" }, {
+          themeDefault: false, fallback: "default", visible: onlyMinimal,
+        }),
+        choice(SETTING_MINIMAL_LIGHT_CONTRAST, "Minimal light contrast", "Background contrast in Light: Default, Low contrast, All white, or High contrast (a dark left sidebar).", MINIMAL_LIGHT_CONTRAST_OPTIONS, { kind: "theme-option" }, {
+          control: "segmented", themeDefault: false, fallback: "default", visible: onlyMinimal,
+        }),
+        choice(SETTING_MINIMAL_DARK_CONTRAST, "Minimal dark contrast", "Background contrast in Dark: Default, Low contrast or True black.", MINIMAL_DARK_CONTRAST_OPTIONS, { kind: "theme-option" }, {
+          control: "segmented", themeDefault: false, fallback: "default", visible: onlyMinimal,
         }),
         choice(SETTING_ICON_THEME, "Icon theme", "Icons in the top bar, sidebars and menus.", ICON_THEMES, { kind: "icon-theme" }, { themeDefault: false, fallback: "blueprint" }),
       ],
@@ -290,6 +325,10 @@ export const GROUPS: Group[] = [
         choice("rs-font-heading", "Heading font", "Font of page titles and headings", TEXT_FONTS, tokens("font-heading"), { control: "font" }),
         choice("rs-heading-spacing", "Heading spacing", "Space above and below headings", HEADING_SPACINGS, tokens("heading-spacing")),
         moduleSwitch("advanced-heading-spacing", "Advanced heading spacing", "Remove the margins of collapsed headings"),
+        {
+          key: SETTING_MINIMAL_COLORFUL_HEADINGS, label: "Colorful headings", description: "Color headings 1–3 with the Minimal scheme's heading colors. A heading color you set below wins.",
+          control: "switch", target: { kind: "theme-option" }, visible: onlyMinimal,
+        },
         ...headingLevel(1),
         ...headingLevel(2),
         ...headingLevel(3),

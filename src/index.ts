@@ -17,7 +17,7 @@ import { createToggle, destroyToggle, setAppearance } from "./components/dm-togg
 import { applyFonts, removeFonts, requiredFonts } from "./components/fonts";
 import { applyModules, removeModules } from "./components/modules";
 import { THEME_FONTS, applyStoredTheme, removeTheme, storedTheme } from "./components/theme";
-import { CONTRAST_SETTINGS, SETTING_APPEARANCE, SETTING_COLLAPSED_BULLET, SETTING_ICON_THEME, SETTING_OPEN_GROUPS, SETTING_THEME } from "./constants";
+import { CONTRAST_SETTINGS, SETTING_APPEARANCE, SETTING_COLLAPSED_BULLET, SETTING_ICON_THEME, SETTING_OPEN_GROUPS, SETTING_THEME, THEME_OPTION_KEYS } from "./constants";
 import { createSettingsPanel } from "./panel/register";
 import { applySettings, removeSettings } from "./settings/apply";
 import { SettingsStore } from "./settings/store";
@@ -31,7 +31,7 @@ const applyStoredFonts = (store: SettingsStore) => applyFonts(requiredFonts(THEM
 /** Applies what a changed setting affects. */
 function applyChange(store: SettingsStore, key: string) {
   if (key === SETTING_OPEN_GROUPS) return; // panel state only
-  if (key === SETTING_THEME || Object.values(CONTRAST_SETTINGS).includes(key)) {
+  if (key === SETTING_THEME || Object.values(CONTRAST_SETTINGS).includes(key) || THEME_OPTION_KEYS.includes(key)) {
     applyStoredTheme(store);
     applyStoredFonts(store);
     // Phosphor's weight follows the theme.

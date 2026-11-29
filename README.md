@@ -32,7 +32,7 @@ Choose a theme in the extension's settings in Roam Depot:
   - **Catppuccin**: the Catppuccin color scheme, Latte in Light and Mocha in Dark.
   - **Everforest**: the Everforest color scheme, its Light and Dark variants.
   - **Solarized**: the Solarized color scheme, Solarized Light and Dark. Body text uses Solarized's emphasized tone and muted text its body tone, one step stronger than in editors, so Roam's text stays readable.
-  - **Minimal**: after kepano's Minimal theme for Obsidian, its Default scheme. The system font, a centered reading column of 40rem, gray sidebars, outlined tag pills, round checkboxes and a muted blue-gray accent. Links and primary buttons are a little darker in Light than in Obsidian, so they read at 4.5:1.
+  - **Minimal**: after kepano's Minimal theme for Obsidian. The system font, a centered reading column of 40rem, gray sidebars, outlined tag pills, round checkboxes and a muted blue-gray accent. Like Minimal it offers color schemes (Default, macOS, Flexoki, Notion, Atom and Ayu), chosen separately for Light and Dark, background contrast (Low contrast, All white or High contrast in Light; Low contrast or True black in Dark) and colorful headings. Where a scheme's text, link, button or heading color is too faint to read in Roam (body and muted text at 4.5:1, faint text at least as well as in the Default scheme), the theme uses a slightly darker or lighter shade of it. High contrast follows what Minimal shows in current Obsidian, where it darkens only the title bar: in Roam it changes little more than the top bar's border.
 
   Quattro, Craft and Things reproduce the previous Roam Studio's themes. The fonts they bring (iA Writer, Roboto Mono, Inconsolata) are embedded, so they work offline.
 
@@ -42,10 +42,16 @@ Choose a theme in the extension's settings in Roam Depot:
 | Craft | ![Craft on Roam's help graph, light](screenshots/theme-craft-light.png) | ![Craft on Roam's help graph, dark](screenshots/theme-craft-dark.png) |
 | Things | ![Things on Roam's help graph, light](screenshots/theme-things-light.png) | ![Things on Roam's help graph, dark](screenshots/theme-things-dark.png) |
 | Minimal | ![Minimal on Roam's help graph, light](screenshots/theme-minimal-light.png) | ![Minimal on Roam's help graph, dark](screenshots/theme-minimal-dark.png) |
+| Minimal, macOS | ![Minimal's macOS scheme, light](screenshots/theme-minimal-macos-light.png) | ![Minimal's macOS scheme, dark](screenshots/theme-minimal-macos-dark.png) |
+| Minimal, Flexoki | ![Minimal's Flexoki scheme, light](screenshots/theme-minimal-flexoki-light.png) | ![Minimal's Flexoki scheme, dark](screenshots/theme-minimal-flexoki-dark.png) |
+| Minimal, Notion | ![Minimal's Notion scheme, light](screenshots/theme-minimal-notion-light.png) | ![Minimal's Notion scheme, dark](screenshots/theme-minimal-notion-dark.png) |
+| Minimal, Atom | ![Minimal's Atom scheme, light](screenshots/theme-minimal-atom-light.png) | ![Minimal's Atom scheme, dark](screenshots/theme-minimal-atom-dark.png) |
+| Minimal, Ayu | ![Minimal's Ayu scheme, light](screenshots/theme-minimal-ayu-light.png) | ![Minimal's Ayu scheme, dark](screenshots/theme-minimal-ayu-dark.png) |
 - **Gruvbox contrast:** hard, medium (the default) or soft. It sets the main background and only applies to Gruvbox.
 - **Everforest contrast:** hard, medium (the default) or soft. It sets Everforest's background tones and only applies to Everforest.
+- **Minimal light scheme, Minimal dark scheme, Minimal light contrast, Minimal dark contrast** (and **Colorful headings** under Headings): Minimal's options, shown while Minimal is the theme. A heading color you set yourself wins over the colorful one.
 
-Both settings take effect at once, and the Auto, Dark and Light modes work the same for every theme.
+These settings take effect at once, and the Auto, Dark and Light modes work the same for every theme.
 
 Gruvbox is based on the [Gruvbox color scheme](https://github.com/morhetz/gruvbox) by Pavel Pertsev, MIT licensed. Catppuccin is based on the [Catppuccin palette](https://github.com/catppuccin/palette) (v1.8.0), MIT licensed; where an official color is too faint to read as text in Roam, the theme uses a slightly darker or lighter shade of it. Everforest is based on the [Everforest color scheme](https://github.com/sainnhe/everforest) by sainnhe, MIT licensed, with the same treatment of faint colors. Solarized is based on [Solarized](https://ethanschoonover.com/solarized/) by Ethan Schoonover, MIT licensed, likewise.
 

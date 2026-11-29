@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import extension from "../src/index";
-import { APPEARANCE_DARK, CSS_CLASS_EVERFOREST_HARD, CSS_CLASS_EVERFOREST_SOFT, CSS_CLASS_GRUVBOX_HARD, CSS_CLASS_GRUVBOX_SOFT, SETTING_APPEARANCE, SETTING_EVERFOREST_CONTRAST, SETTING_GRUVBOX_CONTRAST, SETTING_THEME, STYLE_ELEMENT_ID, THEMES } from "../src/constants";
+import { APPEARANCE_DARK, CSS_CLASS_EVERFOREST_HARD, CSS_CLASS_EVERFOREST_SOFT, CSS_CLASS_GRUVBOX_HARD, CSS_CLASS_GRUVBOX_SOFT, SETTING_APPEARANCE, SETTING_EVERFOREST_CONTRAST, SETTING_GRUVBOX_CONTRAST, SETTING_MINIMAL_COLORFUL_HEADINGS, SETTING_MINIMAL_DARK_CONTRAST, SETTING_MINIMAL_DARK_SCHEME, SETTING_MINIMAL_LIGHT_CONTRAST, SETTING_MINIMAL_LIGHT_SCHEME, SETTING_THEME, STYLE_ELEMENT_ID, THEMES } from "../src/constants";
 import type { ExtensionAPI } from "../src/types";
 import { chooseSegment, chooseTheme, load, q, qa, setting } from "./helpers";
 
@@ -100,6 +100,51 @@ describe("theme selection", () => {
     expect(styles()).toHaveLength(1);
     expect(styleText()).toBe(minimal);
     expect(hasClass(CSS_CLASS_EVERFOREST_SOFT)).toBe(false);
+  });
+
+  it("applies Minimal's stored schemes, contrast levels and colorful headings as classes on <html>", () => {
+    current = load({
+      [SETTING_THEME]: "Minimal",
+      [SETTING_MINIMAL_LIGHT_SCHEME]: "flexoki",
+      [SETTING_MINIMAL_DARK_SCHEME]: "atom",
+      [SETTING_MINIMAL_LIGHT_CONTRAST]: "white",
+      [SETTING_MINIMAL_DARK_CONTRAST]: "black",
+      [SETTING_MINIMAL_COLORFUL_HEADINGS]: true,
+    });
+    for (const cls of ["light-flexoki", "dark-atom", "light-white", "dark-black", "colorful-headings"]) expect(hasClass(`roamstudio-minimal-${cls}`)).toBe(true);
+  });
+
+  it("stores nothing for Minimal's options when Minimal is chosen, and sets no option class", () => {
+    current = load();
+    chooseTheme("Minimal");
+    for (const key of [SETTING_MINIMAL_LIGHT_SCHEME, SETTING_MINIMAL_DARK_SCHEME, SETTING_MINIMAL_LIGHT_CONTRAST, SETTING_MINIMAL_DARK_CONTRAST, SETTING_MINIMAL_COLORFUL_HEADINGS]) expect(current.store.has(key)).toBe(false);
+    expect([...document.documentElement.classList].filter((c) => c.startsWith("roamstudio-minimal-"))).toEqual([]);
+  });
+
+  it("shows Minimal's options only while Minimal is chosen, and applies a choice at once", () => {
+    current = load();
+    expect(setting(SETTING_MINIMAL_LIGHT_SCHEME)).toBeNull();
+    chooseTheme("Minimal");
+    expect(qa("option", setting(SETTING_MINIMAL_DARK_SCHEME)).map((o) => o.textContent)).toEqual(["Default", "macOS", "Flexoki", "Notion", "Atom", "Ayu"]);
+    expect(qa("button", setting(SETTING_MINIMAL_DARK_CONTRAST)).map((b) => b.textContent)).toEqual(["Default", "Low contrast", "True black"]);
+    chooseSegment(SETTING_MINIMAL_LIGHT_CONTRAST, "Low contrast");
+    expect(hasClass("roamstudio-minimal-light-tonal")).toBe(true);
+    expect(styleText()).toBe(minimal);
+    chooseTheme("Everforest");
+    expect(setting(SETTING_MINIMAL_LIGHT_CONTRAST)).toBeNull();
+    expect(hasClass("roamstudio-minimal-light-tonal")).toBe(false);
+  });
+
+  it("removes Minimal's classes on another theme and on unload, and restores them when Minimal comes back", () => {
+    current = load({ [SETTING_THEME]: "Minimal", [SETTING_MINIMAL_DARK_SCHEME]: "ayu", [SETTING_MINIMAL_DARK_CONTRAST]: "black" });
+    chooseTheme("Quattro");
+    expect(hasClass("roamstudio-minimal-dark-ayu") || hasClass("roamstudio-minimal-dark-black")).toBe(false);
+    chooseTheme("Minimal");
+    expect(hasClass("roamstudio-minimal-dark-ayu") && hasClass("roamstudio-minimal-dark-black")).toBe(true);
+    current.unmount();
+    current = null;
+    extension.onunload();
+    expect([...document.documentElement.classList].filter((c) => c.startsWith("roamstudio-minimal-"))).toEqual([]);
   });
 
   it("stores no contrast when Everforest is chosen", () => {

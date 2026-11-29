@@ -75,6 +75,14 @@ describe("Feather icon theme", () => {
     expect(result.settings).toEqual({ "rs-theme": "Minimal", "rs-line-width": "50rem" });
   });
 
+  it("imports Minimal's scheme and contrast, and skips an unknown scheme", () => {
+    const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Minimal", "rs-minimal-light-scheme": "flexoki", "rs-minimal-dark-contrast": "black", "rs-minimal-dark-scheme": "dracula" } }));
+    expect(result.settings).toEqual({ "rs-theme": "Minimal", "rs-minimal-light-scheme": "flexoki", "rs-minimal-dark-contrast": "black" });
+    expect(result.skipped.map((s) => s.key)).toEqual(["rs-minimal-dark-scheme"]);
+    const { store } = storeOf({ "rs-theme": "Minimal", "rs-minimal-colorful-headings": true });
+    expect(exportDocument(store.lookup).settings).toEqual({ "rs-theme": "Minimal", "rs-minimal-colorful-headings": true });
+  });
+
   it("imports Catppuccin as a theme", () => {
     const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Catppuccin" } }));
     expect(result.settings).toEqual({ "rs-theme": "Catppuccin" });

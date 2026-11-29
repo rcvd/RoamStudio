@@ -57,3 +57,38 @@ export const CONTRAST_SETTINGS: Readonly<Record<string, string>> = {
   [THEME_GRUVBOX]: SETTING_GRUVBOX_CONTRAST,
   [THEME_EVERFOREST]: SETTING_EVERFOREST_CONTRAST,
 };
+
+/** Minimal's options (openspec minimal-schemes): schemes and contrast per mode, colorful headings. */
+export const SETTING_MINIMAL_LIGHT_SCHEME = "rs-minimal-light-scheme";
+export const SETTING_MINIMAL_DARK_SCHEME = "rs-minimal-dark-scheme";
+export const SETTING_MINIMAL_LIGHT_CONTRAST = "rs-minimal-light-contrast";
+export const SETTING_MINIMAL_DARK_CONTRAST = "rs-minimal-dark-contrast";
+export const SETTING_MINIMAL_COLORFUL_HEADINGS = "rs-minimal-colorful-headings";
+export const MINIMAL_SCHEMES = ["default", "macos", "flexoki", "notion", "atom", "ayu"] as const;
+export const MINIMAL_LIGHT_CONTRASTS = ["default", "tonal", "white", "contrast"] as const;
+export const MINIMAL_DARK_CONTRASTS = ["default", "tonal", "black"] as const;
+
+/** A setting that sets a class on `<html>` while its theme is active. */
+export interface ThemeOption {
+  key: string;
+  /** Every value it can hold (a switch: "true" and "false"). */
+  values: readonly string[];
+  /** The class a value sets; none for the default. */
+  className: (value: string) => string | undefined;
+}
+
+const minimalClass = (mode: "light" | "dark") => (value: string) => (value === "default" ? undefined : `roamstudio-minimal-${mode}-${value}`);
+
+/** The `<html>` class options per theme (Minimal); Gruvbox and Everforest use CONTRAST_SETTINGS. */
+export const THEME_OPTIONS: Readonly<Record<string, readonly ThemeOption[]>> = {
+  [THEME_MINIMAL]: [
+    { key: SETTING_MINIMAL_LIGHT_SCHEME, values: MINIMAL_SCHEMES, className: minimalClass("light") },
+    { key: SETTING_MINIMAL_DARK_SCHEME, values: MINIMAL_SCHEMES, className: minimalClass("dark") },
+    { key: SETTING_MINIMAL_LIGHT_CONTRAST, values: MINIMAL_LIGHT_CONTRASTS, className: minimalClass("light") },
+    { key: SETTING_MINIMAL_DARK_CONTRAST, values: MINIMAL_DARK_CONTRASTS, className: minimalClass("dark") },
+    { key: SETTING_MINIMAL_COLORFUL_HEADINGS, values: ["true", "false"], className: (value) => (value === "true" ? "roamstudio-minimal-colorful-headings" : undefined) },
+  ],
+};
+
+/** Every key of THEME_OPTIONS. */
+export const THEME_OPTION_KEYS: readonly string[] = Object.values(THEME_OPTIONS).flatMap((options) => options.map((o) => o.key));

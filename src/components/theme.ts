@@ -32,6 +32,7 @@ import {
   THEME_QUATTRO,
   THEME_MINIMAL,
   THEME_SOLARIZED,
+  THEME_OPTIONS,
   THEME_THINGS,
   type THEMES,
 } from "../constants";
@@ -73,15 +74,23 @@ export const storedTheme = (store: SettingsStore): Theme => store.get(SETTING_TH
 export const storedContrast = (store: SettingsStore, theme: Theme = storedTheme(store)): Contrast =>
   CONTRAST_SETTINGS[theme] ? (store.get(CONTRAST_SETTINGS[theme]) as Contrast) : CONTRAST_MEDIUM;
 
+/** Every class a theme option can set (THEME_OPTIONS). */
+const ALL_OPTION_CLASSES = Object.values(THEME_OPTIONS).flatMap((options) => options.flatMap((o) => o.values.map((v) => o.className(v)).filter((c): c is string => Boolean(c))));
+
 function clearContrastClasses() {
-  document.documentElement.classList.remove(...ALL_CONTRAST_CLASSES);
+  document.documentElement.classList.remove(...ALL_CONTRAST_CLASSES, ...ALL_OPTION_CLASSES);
+}
+
+/** The `<html>` classes of a theme's stored options (Minimal's schemes, contrast and colorful headings). */
+export function optionClasses(theme: Theme, store: SettingsStore): string[] {
+  return (THEME_OPTIONS[theme] ?? []).map((o) => o.className(String(store.get(o.key)))).filter((c): c is string => Boolean(c));
 }
 
 /**
  * Injects the theme's stylesheet into the single theme `<style>` element (creating
  * it if needed) and sets the theme's contrast class, if it has contrast levels.
  */
-export function applyTheme(theme: Theme, contrast: Contrast) {
+export function applyTheme(theme: Theme, contrast: Contrast, options: readonly string[] = []) {
   let style = document.getElementById(STYLE_ELEMENT_ID);
   if (!style) {
     style = document.createElement("style");
@@ -96,11 +105,13 @@ export function applyTheme(theme: Theme, contrast: Contrast) {
   clearContrastClasses();
   const cls = contrastClass(theme, contrast);
   if (cls) document.documentElement.classList.add(cls);
+  if (options.length) document.documentElement.classList.add(...options);
 }
 
-/** Applies the stored theme and contrast. */
+/** Applies the stored theme, its contrast and its options. */
 export function applyStoredTheme(store: SettingsStore) {
-  applyTheme(storedTheme(store), storedContrast(store));
+  const theme = storedTheme(store);
+  applyTheme(theme, storedContrast(store, theme), optionClasses(theme, store));
 }
 
 /** Removes the theme stylesheet and the contrast classes. */
