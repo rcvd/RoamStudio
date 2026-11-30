@@ -22,6 +22,9 @@ export const ICON_MOON = "moon";
 export const ICON_FLASH = "flash";
 export const SETTING_THEME = "rs-theme";
 export const SETTING_GRUVBOX_CONTRAST = "rs-gruvbox-contrast";
+/** Gruvbox's style (openspec gruvbox-obsidian-style): its palette-mapped look, or the Obsidian community theme "Obsidian gruvbox". */
+export const SETTING_GRUVBOX_STYLE = "rs-gruvbox-style";
+export const GRUVBOX_STYLES = ["gruvbox", "obsidian"] as const;
 export const SETTING_EVERFOREST_CONTRAST = "rs-everforest-contrast";
 export const SETTING_ICON_THEME = "rs-icon-theme";
 export const SETTING_COLLAPSED_BULLET = "rs-collapsed-bullet";
@@ -80,8 +83,11 @@ export interface ThemeOption {
 
 const minimalClass = (mode: "light" | "dark") => (value: string) => (value === "default" ? undefined : `roamstudio-minimal-${mode}-${value}`);
 
-/** The `<html>` class options per theme (Minimal); Gruvbox and Everforest use CONTRAST_SETTINGS. */
+/** The `<html>` class options per theme (Minimal, Gruvbox's style); contrast levels use CONTRAST_SETTINGS. */
 export const THEME_OPTIONS: Readonly<Record<string, readonly ThemeOption[]>> = {
+  [THEME_GRUVBOX]: [
+    { key: SETTING_GRUVBOX_STYLE, values: GRUVBOX_STYLES, className: (value) => (value === "obsidian" ? "roamstudio-gruvbox-obsidian" : undefined) },
+  ],
   [THEME_MINIMAL]: [
     { key: SETTING_MINIMAL_LIGHT_SCHEME, values: MINIMAL_SCHEMES, className: minimalClass("light") },
     { key: SETTING_MINIMAL_DARK_SCHEME, values: MINIMAL_SCHEMES, className: minimalClass("dark") },
@@ -89,6 +95,15 @@ export const THEME_OPTIONS: Readonly<Record<string, readonly ThemeOption[]>> = {
     { key: SETTING_MINIMAL_DARK_CONTRAST, values: MINIMAL_DARK_CONTRASTS, className: minimalClass("dark") },
     { key: SETTING_MINIMAL_COLORFUL_HEADINGS, values: ["true", "false"], className: (value) => (value === "true" ? "roamstudio-minimal-colorful-headings" : undefined) },
   ],
+};
+
+/**
+ * A theme option under which the theme's contrast setting applies (Gruvbox contrast only in the
+ * Gruvbox style: the Obsidian style has one background per mode); any other value leaves the
+ * stored contrast stored and sets no contrast class.
+ */
+export const CONTRAST_ONLY_WITH: Readonly<Record<string, { key: string; value: string }>> = {
+  [THEME_GRUVBOX]: { key: SETTING_GRUVBOX_STYLE, value: "gruvbox" },
 };
 
 /** Every key of THEME_OPTIONS. */

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import extension from "../src/index";
-import { APPEARANCE_DARK, CSS_CLASS_EVERFOREST_HARD, CSS_CLASS_EVERFOREST_SOFT, CSS_CLASS_GRUVBOX_HARD, CSS_CLASS_GRUVBOX_SOFT, SETTING_APPEARANCE, SETTING_EVERFOREST_CONTRAST, SETTING_GRUVBOX_CONTRAST, SETTING_MINIMAL_COLORFUL_HEADINGS, SETTING_MINIMAL_DARK_CONTRAST, SETTING_MINIMAL_DARK_SCHEME, SETTING_MINIMAL_LIGHT_CONTRAST, SETTING_MINIMAL_LIGHT_SCHEME, SETTING_THEME, STYLE_ELEMENT_ID, THEMES } from "../src/constants";
+import { APPEARANCE_DARK, CSS_CLASS_EVERFOREST_HARD, CSS_CLASS_EVERFOREST_SOFT, CSS_CLASS_GRUVBOX_HARD, CSS_CLASS_GRUVBOX_SOFT, SETTING_APPEARANCE, SETTING_EVERFOREST_CONTRAST, SETTING_GRUVBOX_CONTRAST, SETTING_GRUVBOX_STYLE, SETTING_MINIMAL_COLORFUL_HEADINGS, SETTING_MINIMAL_DARK_CONTRAST, SETTING_MINIMAL_DARK_SCHEME, SETTING_MINIMAL_LIGHT_CONTRAST, SETTING_MINIMAL_LIGHT_SCHEME, SETTING_THEME, STYLE_ELEMENT_ID, THEMES } from "../src/constants";
 import type { ExtensionAPI } from "../src/types";
 import { chooseSegment, chooseTheme, load, q, qa, setting } from "./helpers";
 
@@ -93,6 +93,41 @@ describe("theme selection", () => {
     expect(hasClass(CSS_CLASS_EVERFOREST_SOFT)).toBe(false);
     expect(setting(SETTING_EVERFOREST_CONTRAST)).toBeNull();
     expect(setting(SETTING_GRUVBOX_CONTRAST)).toBeNull();
+  });
+
+  it("applies Gruvbox's Obsidian style as a class on <html>, without the stored contrast", () => {
+    current = load({ [SETTING_THEME]: "Gruvbox", [SETTING_GRUVBOX_STYLE]: "obsidian", [SETTING_GRUVBOX_CONTRAST]: "hard" });
+    expect(styleText()).toBe(gruvbox);
+    expect(hasClass("roamstudio-gruvbox-obsidian")).toBe(true);
+    expect(hasClass(CSS_CLASS_GRUVBOX_HARD)).toBe(false);
+    expect(current.store.get(SETTING_GRUVBOX_CONTRAST)).toBe("hard");
+  });
+
+  it("shows Gruvbox style with Gruvbox, hides the contrast under the Obsidian style, and switches both at once", () => {
+    current = load({ [SETTING_GRUVBOX_CONTRAST]: "soft" });
+    expect(setting(SETTING_GRUVBOX_STYLE)).toBeNull();
+    chooseTheme("Gruvbox");
+    expect(current.store.has(SETTING_GRUVBOX_STYLE)).toBe(false);
+    expect(qa("button", setting(SETTING_GRUVBOX_STYLE)).map((b) => b.textContent)).toEqual(["Gruvbox", "Obsidian"]);
+    expect(hasClass(CSS_CLASS_GRUVBOX_SOFT)).toBe(true);
+    chooseSegment(SETTING_GRUVBOX_STYLE, "Obsidian");
+    expect(hasClass("roamstudio-gruvbox-obsidian")).toBe(true);
+    expect(hasClass(CSS_CLASS_GRUVBOX_SOFT)).toBe(false);
+    expect(setting(SETTING_GRUVBOX_CONTRAST)).toBeNull();
+    expect(styles()).toHaveLength(1);
+    chooseSegment(SETTING_GRUVBOX_STYLE, "Gruvbox");
+    expect(hasClass("roamstudio-gruvbox-obsidian")).toBe(false);
+    expect(hasClass(CSS_CLASS_GRUVBOX_SOFT)).toBe(true);
+    expect(setting(SETTING_GRUVBOX_CONTRAST)).not.toBeNull();
+  });
+
+  it("removes the Obsidian style on another theme and restores it when Gruvbox comes back", () => {
+    current = load({ [SETTING_THEME]: "Gruvbox", [SETTING_GRUVBOX_STYLE]: "obsidian" });
+    chooseTheme("Craft");
+    expect(hasClass("roamstudio-gruvbox-obsidian")).toBe(false);
+    expect(setting(SETTING_GRUVBOX_STYLE)).toBeNull();
+    chooseTheme("Gruvbox");
+    expect(hasClass("roamstudio-gruvbox-obsidian")).toBe(true);
   });
 
   it("switches to Minimal with one theme stylesheet and no contrast class", () => {

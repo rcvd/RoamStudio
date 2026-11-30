@@ -28,7 +28,7 @@ Choose a theme in the extension's settings in Roam Depot:
   - **Craft**: after the Craft app. The system font, soft grays, gray tag and date pills, and thick link underlines.
   - **Things**: after the Things app. Blue page links, green tag pills and gray date pills.
   - **Blueprint**: Roam's own BlueprintJS look, consistent in every mode.
-  - **Gruvbox**: the Gruvbox color scheme.
+  - **Gruvbox**: the Gruvbox color scheme. Its **style** is either Gruvbox (the default), the palette on Roam's own layout, or **Obsidian**, after the community theme "Obsidian gruvbox" for Obsidian: a hard-contrast page next to tinted sidebars, red, yellow and green headings, orange links, aqua tag pills, yellow bold and italic text and a yellow highlighter. Where one of its colors is too faint to read at 4.5:1 in Roam (yellow and green text in Light, red headings in Dark, for example), the style uses a slightly darker or lighter shade of it.
   - **Catppuccin**: the Catppuccin color scheme, Latte in Light and Mocha in Dark.
   - **Everforest**: the Everforest color scheme, its Light and Dark variants.
   - **Solarized**: the Solarized color scheme, Solarized Light and Dark. Body text uses Solarized's emphasized tone and muted text its body tone, one step stronger than in editors, so Roam's text stays readable.
@@ -49,14 +49,16 @@ Choose a theme in the extension's settings in Roam Depot:
 | Minimal, Notion | ![Minimal's Notion scheme, light](screenshots/theme-minimal-notion-light.png) | ![Minimal's Notion scheme, dark](screenshots/theme-minimal-notion-dark.png) |
 | Minimal, Atom | ![Minimal's Atom scheme, light](screenshots/theme-minimal-atom-light.png) | ![Minimal's Atom scheme, dark](screenshots/theme-minimal-atom-dark.png) |
 | Minimal, Ayu | ![Minimal's Ayu scheme, light](screenshots/theme-minimal-ayu-light.png) | ![Minimal's Ayu scheme, dark](screenshots/theme-minimal-ayu-dark.png) |
+| Gruvbox, Obsidian style | ![Gruvbox's Obsidian style, light](screenshots/theme-gruvbox-obsidian-light.png) | ![Gruvbox's Obsidian style, dark](screenshots/theme-gruvbox-obsidian-dark.png) |
 | Bear | ![Bear on Roam's help graph, light](screenshots/theme-bear-light.png) | ![Bear on Roam's help graph, dark](screenshots/theme-bear-dark.png) |
-- **Gruvbox contrast:** hard, medium (the default) or soft. It sets the main background and only applies to Gruvbox.
+- **Gruvbox style:** Gruvbox (the default) or Obsidian, shown while Gruvbox is the theme.
+- **Gruvbox contrast:** hard, medium (the default) or soft. It sets the main background and only applies to Gruvbox in the Gruvbox style; the Obsidian style has its own backgrounds, and a stored contrast applies again when you switch back.
 - **Everforest contrast:** hard, medium (the default) or soft. It sets Everforest's background tones and only applies to Everforest.
 - **Minimal light scheme, Minimal dark scheme, Minimal light contrast, Minimal dark contrast** (and **Colorful headings** under Headings): Minimal's options, shown while Minimal is the theme. A heading color you set yourself wins over the colorful one.
 
 These settings take effect at once, and the Auto, Dark and Light modes work the same for every theme.
 
-Gruvbox is based on the [Gruvbox color scheme](https://github.com/morhetz/gruvbox) by Pavel Pertsev, MIT licensed. Catppuccin is based on the [Catppuccin palette](https://github.com/catppuccin/palette) (v1.8.0), MIT licensed; where an official color is too faint to read as text in Roam, the theme uses a slightly darker or lighter shade of it. Everforest is based on the [Everforest color scheme](https://github.com/sainnhe/everforest) by sainnhe, MIT licensed, with the same treatment of faint colors. Solarized is based on [Solarized](https://ethanschoonover.com/solarized/) by Ethan Schoonover, MIT licensed, likewise.
+Gruvbox is based on the [Gruvbox color scheme](https://github.com/morhetz/gruvbox) by Pavel Pertsev, MIT licensed. Its Obsidian style follows the Obsidian theme ["Obsidian gruvbox"](https://github.com/insanum/obsidian_gruvbox) by insanum (0.2.1, MIT licensed); its colors were captured from Obsidian 1.15.1 with the theme active, and Roam Studio is not affiliated with its author. Catppuccin is based on the [Catppuccin palette](https://github.com/catppuccin/palette) (v1.8.0), MIT licensed; where an official color is too faint to read as text in Roam, the theme uses a slightly darker or lighter shade of it. Everforest is based on the [Everforest color scheme](https://github.com/sainnhe/everforest) by sainnhe, MIT licensed, with the same treatment of faint colors. Solarized is based on [Solarized](https://ethanschoonover.com/solarized/) by Ethan Schoonover, MIT licensed, likewise.
 
 Minimal is based on the [Minimal theme for Obsidian](https://github.com/kepano/obsidian-minimal) by Stephan Ango (kepano), MIT licensed (Copyright © 2020-2026 Stephan Ango); its colors and sizes were captured from Minimal 9.1.4 in Obsidian 1.15.1. If you like it, consider [buying kepano a coffee](https://www.buymeacoffee.com/kepano).
 

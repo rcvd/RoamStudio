@@ -21,6 +21,7 @@ import thingsCss from "../themes/things.css";
 import themeFonts from "../themes/fonts.json";
 import {
   CONTRAST_MEDIUM,
+  CONTRAST_ONLY_WITH,
   CONTRAST_SETTINGS,
   type CONTRASTS,
   SETTING_THEME,
@@ -73,9 +74,15 @@ const ALL_CONTRAST_CLASSES = Object.keys(CONTRAST_SETTINGS).flatMap((theme) => [
 /** The stored theme; the store falls back to the default theme for anything invalid. */
 export const storedTheme = (store: SettingsStore): Theme => store.get(SETTING_THEME) as Theme;
 
-/** The stored contrast of a theme with contrast levels, or medium. */
+/** Whether a theme's contrast setting applies under its stored options (CONTRAST_ONLY_WITH). */
+export const contrastApplies = (store: SettingsStore, theme: Theme): boolean => {
+  const only = CONTRAST_ONLY_WITH[theme];
+  return Boolean(CONTRAST_SETTINGS[theme]) && (!only || String(store.get(only.key)) === only.value);
+};
+
+/** The stored contrast of a theme with contrast levels, or medium (also where the contrast does not apply). */
 export const storedContrast = (store: SettingsStore, theme: Theme = storedTheme(store)): Contrast =>
-  CONTRAST_SETTINGS[theme] ? (store.get(CONTRAST_SETTINGS[theme]) as Contrast) : CONTRAST_MEDIUM;
+  contrastApplies(store, theme) ? (store.get(CONTRAST_SETTINGS[theme]) as Contrast) : CONTRAST_MEDIUM;
 
 /** Every class a theme option can set (THEME_OPTIONS). */
 const ALL_OPTION_CLASSES = Object.values(THEME_OPTIONS).flatMap((options) => options.flatMap((o) => o.values.map((v) => o.className(v)).filter((c): c is string => Boolean(c))));

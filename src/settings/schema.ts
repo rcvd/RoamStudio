@@ -16,6 +16,7 @@ import {
   SETTING_APPEARANCE,
   SETTING_EVERFOREST_CONTRAST,
   SETTING_GRUVBOX_CONTRAST,
+  SETTING_GRUVBOX_STYLE,
   SETTING_COLLAPSED_BULLET,
   SETTING_ICON_THEME,
   SETTING_MINIMAL_COLORFUL_HEADINGS,
@@ -256,6 +257,9 @@ export const COLLAPSED_BULLETS: Option[] = [
 const onlyMinimal = (get: Lookup) => get(SETTING_THEME) === THEME_MINIMAL;
 
 const MINIMAL_SCHEME_LABELS: Record<string, string> = { default: "Default", macos: "macOS", flexoki: "Flexoki", notion: "Notion", atom: "Atom", ayu: "Ayu" };
+/** Gruvbox's styles (openspec gruvbox-obsidian-style). */
+export const GRUVBOX_STYLE_OPTIONS: Option[] = [{ value: "gruvbox", label: "Gruvbox" }, { value: "obsidian", label: "Obsidian" }];
+
 export const MINIMAL_SCHEME_OPTIONS: Option[] = MINIMAL_SCHEMES.map((value) => ({ value, label: MINIMAL_SCHEME_LABELS[value] }));
 export const MINIMAL_LIGHT_CONTRAST_OPTIONS: Option[] = [
   { value: "default", label: "Default" },
@@ -283,8 +287,11 @@ export const GROUPS: Group[] = [
       settings: [
         choice(SETTING_THEME, "Theme", "Color theme. Every theme follows the Auto, Dark and Light modes.", plain(THEMES), { kind: "theme" }, { themeDefault: false, fallback: THEME_DEFAULT }),
         choice(SETTING_APPEARANCE, "Appearance", "Auto follows your system's light or dark preference. The top-bar button switches it too.", plain(APPEARANCES), { kind: "appearance" }, { control: "segmented", themeDefault: false, fallback: APPEARANCE_AUTO }),
-        choice(SETTING_GRUVBOX_CONTRAST, "Gruvbox contrast", "Main background of Gruvbox: medium, hard (darker in Dark, lighter in Light) or soft.", plain(CONTRASTS), { kind: "contrast" }, {
-          control: "segmented", themeDefault: false, fallback: CONTRAST_MEDIUM, visible: (get) => get(SETTING_THEME) === THEME_GRUVBOX,
+        choice(SETTING_GRUVBOX_STYLE, "Gruvbox style", "Gruvbox's look: the Gruvbox palette on Roam's own layout, or the Obsidian theme \"Obsidian gruvbox\" with colored headings, tag pills and orange links.", GRUVBOX_STYLE_OPTIONS, { kind: "theme-option" }, {
+          control: "segmented", themeDefault: false, fallback: "gruvbox", visible: (get) => get(SETTING_THEME) === THEME_GRUVBOX,
+        }),
+        choice(SETTING_GRUVBOX_CONTRAST, "Gruvbox contrast", "Main background of Gruvbox: medium, hard (darker in Dark, lighter in Light) or soft. The Obsidian style has its own backgrounds.", plain(CONTRASTS), { kind: "contrast" }, {
+          control: "segmented", themeDefault: false, fallback: CONTRAST_MEDIUM, visible: (get) => get(SETTING_THEME) === THEME_GRUVBOX && get(SETTING_GRUVBOX_STYLE) !== "obsidian",
         }),
         choice(SETTING_EVERFOREST_CONTRAST, "Everforest contrast", "Background tones of Everforest: medium, hard (darker in Dark, lighter in Light) or soft.", plain(CONTRASTS), { kind: "contrast" }, {
           control: "segmented", themeDefault: false, fallback: CONTRAST_MEDIUM, visible: (get) => get(SETTING_THEME) === THEME_EVERFOREST,

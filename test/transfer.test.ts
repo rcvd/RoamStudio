@@ -75,6 +75,14 @@ describe("Feather icon theme", () => {
     expect(result.settings).toEqual({ "rs-theme": "Minimal", "rs-line-width": "50rem" });
   });
 
+  it("imports and exports Gruvbox's style, and skips an unknown style", () => {
+    const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Gruvbox", "rs-gruvbox-style": "obsidian" } }));
+    expect(result.settings).toEqual({ "rs-theme": "Gruvbox", "rs-gruvbox-style": "obsidian" });
+    expect(read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-gruvbox-style": "vim" } })).skipped.map((s) => s.key)).toEqual(["rs-gruvbox-style"]);
+    const { store } = storeOf({ "rs-theme": "Gruvbox", "rs-gruvbox-style": "obsidian" });
+    expect(exportDocument(store.lookup).settings).toEqual({ "rs-theme": "Gruvbox", "rs-gruvbox-style": "obsidian" });
+  });
+
   it("imports Minimal's scheme and contrast, and skips an unknown scheme", () => {
     const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Minimal", "rs-minimal-light-scheme": "flexoki", "rs-minimal-dark-contrast": "black", "rs-minimal-dark-scheme": "dracula" } }));
     expect(result.settings).toEqual({ "rs-theme": "Minimal", "rs-minimal-light-scheme": "flexoki", "rs-minimal-dark-contrast": "black" });
