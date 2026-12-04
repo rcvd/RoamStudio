@@ -38339,7 +38339,7 @@ code {
   line-height: calc(1.6rem + 8px);
 }
 
-.rm-alias--external::after {
+.rm-alias--external::after, .roam-block a[target=_blank]:not([class])::after {
   content: "↗";
 }
 
