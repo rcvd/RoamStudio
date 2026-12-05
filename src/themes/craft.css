@@ -25576,6 +25576,12 @@ html:root.has-blueprint-extension .full-results-chat-assistant-message, html:roo
   color: light-dark(#494b4d, #ababab) !important;
 }
 
+.rm-data-backups-settings .rm-settings-panel__description[style*="color: rgb(146, 64, 14)"],
+.bp3-light .rm-data-backups-settings .rm-settings-panel__description[style*="color: rgb(146, 64, 14)"],
+.bp3-dark .rm-data-backups-settings .rm-settings-panel__description[style*="color: rgb(146, 64, 14)"] {
+  color: light-dark(#c2410c, #fb923c) !important;
+}
+
 .rm-autocomplete__results :where(.dont-unfocus-block > .bp3-text-overflow-ellipsis[style*="color: rgb(129, 145, 157)"]),
 .bp3-light .rm-autocomplete__results :where(.dont-unfocus-block > .bp3-text-overflow-ellipsis[style*="color: rgb(129, 145, 157)"]),
 .bp3-dark .rm-autocomplete__results :where(.dont-unfocus-block > .bp3-text-overflow-ellipsis[style*="color: rgb(129, 145, 157)"]) {

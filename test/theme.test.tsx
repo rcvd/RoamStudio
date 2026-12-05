@@ -15,6 +15,7 @@ const solarized = readFileSync(here("../src/themes/solarized.css"), "utf8");
 const minimal = readFileSync(here("../src/themes/minimal.css"), "utf8");
 const bear = readFileSync(here("../src/themes/bear.css"), "utf8");
 const octarine = readFileSync(here("../src/themes/octarine.css"), "utf8");
+const kronberg = readFileSync(here("../src/themes/kronberg.css"), "utf8");
 const gruvbox = readFileSync(here("../src/themes/gruvbox.css"), "utf8");
 const quattro = readFileSync(here("../src/themes/quattro.css"), "utf8");
 
@@ -52,7 +53,7 @@ describe("theme selection", () => {
   });
 
   it("lists the themes in panel order, Catppuccin, Everforest and Solarized after Gruvbox", () => {
-    expect([...THEMES]).toEqual(["Quattro", "Craft", "Things", "Blueprint", "Gruvbox", "Catppuccin", "Everforest", "Solarized", "Minimal", "Bear", "Octarine"]);
+    expect([...THEMES]).toEqual(["Quattro", "Craft", "Things", "Blueprint", "Gruvbox", "Catppuccin", "Everforest", "Solarized", "Minimal", "Bear", "Octarine", "Kronberg"]);
   });
 
   it("switches to Catppuccin with exactly one theme stylesheet and no contrast class, whatever contrast is stored", () => {
@@ -157,6 +158,26 @@ describe("theme selection", () => {
     expect(fonts).toContain("iA Writer Quattro S");
     expect(fonts).not.toContain("Nunito Sans");
     expect(fonts).not.toContain("Roboto Mono");
+  });
+
+  it("switches to Kronberg with one theme stylesheet, and loads only Roboto Mono", () => {
+    current = load({ [SETTING_THEME]: "Quattro" });
+    chooseTheme("Kronberg");
+    expect(styles()).toHaveLength(1);
+    expect(styleText()).toBe(kronberg);
+    const fonts = document.getElementById("roamstudio-fonts")?.textContent ?? "";
+    expect(fonts).toContain('font-family: "Roboto Mono"');
+    expect(fonts).not.toContain("iA Writer");
+    expect(fonts).not.toContain("Nunito Sans");
+  });
+
+  it("loads Bear's fonts after switching from Kronberg to Bear", () => {
+    current = load({ [SETTING_THEME]: "Kronberg" });
+    chooseTheme("Bear");
+    expect(styleText()).toBe(bear);
+    const fonts = document.getElementById("roamstudio-fonts")?.textContent ?? "";
+    expect(fonts).toContain('font-family: "Nunito Sans"');
+    expect(fonts).toContain('font-family: "Roboto Mono"');
   });
 
   it("applies Minimal's stored schemes, contrast levels and colorful headings as classes on <html>", () => {

@@ -106,6 +106,13 @@ describe("Feather icon theme", () => {
     expect(exportDocument(store.lookup).settings).toEqual({ "rs-theme": "Bear" });
   });
 
+  it("round-trips Kronberg as a theme", () => {
+    const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Kronberg" } }));
+    expect(result.settings).toEqual({ "rs-theme": "Kronberg" });
+    const { store } = storeOf({ "rs-theme": "Kronberg" });
+    expect(exportDocument(store.lookup).settings).toEqual({ "rs-theme": "Kronberg" });
+  });
+
   it("imports Catppuccin as a theme", () => {
     const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Catppuccin" } }));
     expect(result.settings).toEqual({ "rs-theme": "Catppuccin" });

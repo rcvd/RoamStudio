@@ -14,6 +14,7 @@ import catppuccinCss from "../themes/catppuccin.css";
 import craftCss from "../themes/craft.css";
 import everforestCss from "../themes/everforest.css";
 import gruvboxCss from "../themes/gruvbox.css";
+import kronbergCss from "../themes/kronberg.css";
 import quattroCss from "../themes/quattro.css";
 import minimalCss from "../themes/minimal.css";
 import octarineCss from "../themes/octarine.css";
@@ -33,6 +34,7 @@ import {
   THEME_CRAFT,
   THEME_EVERFOREST,
   THEME_GRUVBOX,
+  THEME_KRONBERG,
   THEME_QUATTRO,
   THEME_MINIMAL,
   THEME_OCTARINE,
@@ -58,6 +60,7 @@ const STYLESHEETS: Record<Theme, string> = {
   [THEME_MINIMAL]: minimalCss,
   [THEME_BEAR]: bearCss,
   [THEME_OCTARINE]: octarineCss,
+  [THEME_KRONBERG]: kronbergCss,
 };
 
 /**
