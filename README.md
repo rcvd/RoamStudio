@@ -88,7 +88,7 @@ Roam Studio's settings are in its tab of Roam Depot's settings, in groups you op
 
 Every customization starts at **Theme default**: the active theme decides, and switching themes keeps only what you changed.
 
-**Line width** (Typography) limits the page and the daily notes to a centered column: narrow (34rem), medium (40rem), wide (50rem) or full. Minimal uses medium; every other theme uses the full width.
+**Line width** (Typography) limits the page and the daily notes to a centered column: narrow (34rem), medium (40rem), wide (50rem) or full. By default, Minimal uses medium, Bear and Octarine use a column of their app's width (533px and 808px), and every other theme uses the full width.
 
 ### Fonts
 
