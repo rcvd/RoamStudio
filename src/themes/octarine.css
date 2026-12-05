@@ -45034,6 +45034,231 @@ a.rm-alias--external {
   background-color: light-dark(rgba(255, 255, 255, 0.4), rgba(0, 0, 0, 0.4));
 }
 
+.bp3-control.bp3-switch .bp3-control-indicator,
+.bp3-light .bp3-control.bp3-switch .bp3-control-indicator,
+.bp3-dark .bp3-control.bp3-switch .bp3-control-indicator {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--octarine-l-border-primary);
+}
+
+.bp3-dark .bp3-control.bp3-switch .bp3-control-indicator {
+  box-shadow: inset 0 0 0 1px var(--octarine-d-border-primary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .bp3-control.bp3-switch .bp3-control-indicator {
+    box-shadow: inset 0 0 0 1px var(--octarine-d-border-primary);
+  }
+}
+.bp3-control.bp3-switch:hover .bp3-control-indicator,
+.bp3-light .bp3-control.bp3-switch:hover .bp3-control-indicator,
+.bp3-dark .bp3-control.bp3-switch:hover .bp3-control-indicator {
+  background-color: var(--octarine-l-bg-hover);
+}
+
+.bp3-dark .bp3-control.bp3-switch:hover .bp3-control-indicator {
+  background-color: var(--octarine-d-bg-hover);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .bp3-control.bp3-switch:hover .bp3-control-indicator {
+    background-color: var(--octarine-d-bg-hover);
+  }
+}
+.bp3-control.bp3-switch .bp3-control-indicator::before,
+.bp3-light .bp3-control.bp3-switch .bp3-control-indicator::before,
+.bp3-dark .bp3-control.bp3-switch .bp3-control-indicator::before {
+  background-color: var(--octarine-l-bg-tertiary);
+  box-shadow: none;
+}
+
+.bp3-dark .bp3-control.bp3-switch .bp3-control-indicator::before {
+  background-color: var(--octarine-d-bg-tertiary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .bp3-control.bp3-switch .bp3-control-indicator::before {
+    background-color: var(--octarine-d-bg-tertiary);
+  }
+}
+.bp3-control.bp3-switch input:checked ~ .bp3-control-indicator,
+.bp3-light .bp3-control.bp3-switch input:checked ~ .bp3-control-indicator,
+.bp3-dark .bp3-control.bp3-switch input:checked ~ .bp3-control-indicator {
+  background-color: var(--octarine-l-bg-doc-link);
+  box-shadow: inset 0 0 0 1px var(--octarine-l-border-primary);
+}
+
+.bp3-dark .bp3-control.bp3-switch input:checked ~ .bp3-control-indicator {
+  background-color: var(--octarine-d-bg-doc-link);
+  box-shadow: inset 0 0 0 1px var(--octarine-d-border-primary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .bp3-control.bp3-switch input:checked ~ .bp3-control-indicator {
+    background-color: var(--octarine-d-bg-doc-link);
+    box-shadow: inset 0 0 0 1px var(--octarine-d-border-primary);
+  }
+}
+.bp3-control.bp3-switch:hover input:checked ~ .bp3-control-indicator,
+.bp3-light .bp3-control.bp3-switch:hover input:checked ~ .bp3-control-indicator,
+.bp3-dark .bp3-control.bp3-switch:hover input:checked ~ .bp3-control-indicator {
+  background-color: var(--octarine-l-bg-doc-link);
+  box-shadow: inset 0 0 0 1px var(--octarine-l-border-accent);
+}
+
+.bp3-dark .bp3-control.bp3-switch:hover input:checked ~ .bp3-control-indicator {
+  background-color: var(--octarine-d-bg-doc-link);
+  box-shadow: inset 0 0 0 1px var(--octarine-d-border-accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .bp3-control.bp3-switch:hover input:checked ~ .bp3-control-indicator {
+    background-color: var(--octarine-d-bg-doc-link);
+    box-shadow: inset 0 0 0 1px var(--octarine-d-border-accent);
+  }
+}
+.bp3-control.bp3-switch input:checked ~ .bp3-control-indicator::before,
+.bp3-light .bp3-control.bp3-switch input:checked ~ .bp3-control-indicator::before,
+.bp3-dark .bp3-control.bp3-switch input:checked ~ .bp3-control-indicator::before {
+  background-color: var(--octarine-l-bg-accent);
+}
+
+.bp3-dark .bp3-control.bp3-switch input:checked ~ .bp3-control-indicator::before {
+  background-color: var(--octarine-d-bg-accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .bp3-control.bp3-switch input:checked ~ .bp3-control-indicator::before {
+    background-color: var(--octarine-d-bg-accent);
+  }
+}
+.bp3-control.bp3-checkbox .bp3-control-indicator {
+  border-radius: 4px;
+}
+
+.bp3-control.bp3-checkbox .bp3-control-indicator, .bp3-control.bp3-radio .bp3-control-indicator,
+.bp3-light .bp3-control.bp3-checkbox .bp3-control-indicator, .bp3-light .bp3-control.bp3-radio .bp3-control-indicator,
+.bp3-dark .bp3-control.bp3-checkbox .bp3-control-indicator, .bp3-dark .bp3-control.bp3-radio .bp3-control-indicator {
+  background-color: var(--octarine-l-bg-tertiary);
+  background-image: none;
+  box-shadow: inset 0 0 0 1px var(--octarine-l-border-secondary);
+}
+
+.bp3-dark .bp3-control.bp3-checkbox .bp3-control-indicator, .bp3-dark .bp3-control.bp3-radio .bp3-control-indicator {
+  background-color: var(--octarine-d-bg-tertiary);
+  box-shadow: inset 0 0 0 1px var(--octarine-d-border-secondary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .bp3-control.bp3-checkbox .bp3-control-indicator, :where(html:not(.bp3-light)) .bp3-control.bp3-radio .bp3-control-indicator {
+    background-color: var(--octarine-d-bg-tertiary);
+    box-shadow: inset 0 0 0 1px var(--octarine-d-border-secondary);
+  }
+}
+.bp3-control.bp3-checkbox:hover .bp3-control-indicator, .bp3-control.bp3-radio:hover .bp3-control-indicator,
+.bp3-light .bp3-control.bp3-checkbox:hover .bp3-control-indicator, .bp3-light .bp3-control.bp3-radio:hover .bp3-control-indicator,
+.bp3-dark .bp3-control.bp3-checkbox:hover .bp3-control-indicator, .bp3-dark .bp3-control.bp3-radio:hover .bp3-control-indicator {
+  background-color: var(--octarine-l-bg-hover);
+}
+
+.bp3-dark .bp3-control.bp3-checkbox:hover .bp3-control-indicator, .bp3-dark .bp3-control.bp3-radio:hover .bp3-control-indicator {
+  background-color: var(--octarine-d-bg-hover);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .bp3-control.bp3-checkbox:hover .bp3-control-indicator, :where(html:not(.bp3-light)) .bp3-control.bp3-radio:hover .bp3-control-indicator {
+    background-color: var(--octarine-d-bg-hover);
+  }
+}
+.bp3-control.bp3-checkbox input:checked ~ .bp3-control-indicator, .bp3-control.bp3-radio input:checked ~ .bp3-control-indicator, .bp3-control.bp3-checkbox input:indeterminate ~ .bp3-control-indicator,
+.bp3-light .bp3-control.bp3-checkbox input:checked ~ .bp3-control-indicator, .bp3-light .bp3-control.bp3-radio input:checked ~ .bp3-control-indicator, .bp3-light .bp3-control.bp3-checkbox input:indeterminate ~ .bp3-control-indicator,
+.bp3-dark .bp3-control.bp3-checkbox input:checked ~ .bp3-control-indicator, .bp3-dark .bp3-control.bp3-radio input:checked ~ .bp3-control-indicator, .bp3-dark .bp3-control.bp3-checkbox input:indeterminate ~ .bp3-control-indicator {
+  background-color: var(--octarine-l-bg-accent);
+  box-shadow: none;
+}
+
+.bp3-dark .bp3-control.bp3-checkbox input:checked ~ .bp3-control-indicator, .bp3-dark .bp3-control.bp3-radio input:checked ~ .bp3-control-indicator, .bp3-dark .bp3-control.bp3-checkbox input:indeterminate ~ .bp3-control-indicator {
+  background-color: var(--octarine-d-bg-accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .bp3-control.bp3-checkbox input:checked ~ .bp3-control-indicator, :where(html:not(.bp3-light)) .bp3-control.bp3-radio input:checked ~ .bp3-control-indicator, :where(html:not(.bp3-light)) .bp3-control.bp3-checkbox input:indeterminate ~ .bp3-control-indicator {
+    background-color: var(--octarine-d-bg-accent);
+  }
+}
+.bp3-control.bp3-checkbox:hover input:checked ~ .bp3-control-indicator, .bp3-control.bp3-radio:hover input:checked ~ .bp3-control-indicator,
+.bp3-light .bp3-control.bp3-checkbox:hover input:checked ~ .bp3-control-indicator, .bp3-light .bp3-control.bp3-radio:hover input:checked ~ .bp3-control-indicator,
+.bp3-dark .bp3-control.bp3-checkbox:hover input:checked ~ .bp3-control-indicator, .bp3-dark .bp3-control.bp3-radio:hover input:checked ~ .bp3-control-indicator {
+  background-color: light-dark(color-mix(in srgb, var(--octarine-l-bg-accent) 85%, transparent), color-mix(in srgb, var(--octarine-d-bg-accent) 85%, transparent));
+}
+
+.bp3-tag {
+  border-radius: 4px;
+  font-size: 13px;
+  padding: 2px 6px;
+}
+
+.bp3-tag:not(.bp3-minimal):not([class*=bp3-intent-]),
+.bp3-light .bp3-tag:not(.bp3-minimal):not([class*=bp3-intent-]),
+.bp3-dark .bp3-tag:not(.bp3-minimal):not([class*=bp3-intent-]) {
+  background-color: var(--octarine-l-bg-doc-link);
+  color: var(--octarine-l-accent-on-tint);
+}
+
+.bp3-dark .bp3-tag:not(.bp3-minimal):not([class*=bp3-intent-]) {
+  background-color: var(--octarine-d-bg-doc-link);
+  color: var(--octarine-d-accent-on-tint);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .bp3-tag:not(.bp3-minimal):not([class*=bp3-intent-]) {
+    background-color: var(--octarine-d-bg-doc-link);
+    color: var(--octarine-d-accent-on-tint);
+  }
+}
+.bp3-callout {
+  border-radius: 4px;
+}
+
+.bp3-callout,
+.bp3-light .bp3-callout,
+.bp3-dark .bp3-callout {
+  box-shadow: inset 4px 0 0 var(--octarine-l-border-secondary);
+}
+
+.bp3-dark .bp3-callout {
+  box-shadow: inset 4px 0 0 var(--octarine-d-border-secondary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .bp3-callout {
+    box-shadow: inset 4px 0 0 var(--octarine-d-border-secondary);
+  }
+}
+.bp3-callout.bp3-intent-primary,
+.bp3-light .bp3-callout.bp3-intent-primary,
+.bp3-dark .bp3-callout.bp3-intent-primary {
+  box-shadow: inset 4px 0 0 light-dark(color-mix(in srgb, var(--octarine-l-accent-3) 50%, transparent), color-mix(in srgb, var(--octarine-d-accent-3) 50%, transparent));
+}
+
+.bp3-callout.bp3-intent-success,
+.bp3-light .bp3-callout.bp3-intent-success,
+.bp3-dark .bp3-callout.bp3-intent-success {
+  box-shadow: inset 4px 0 0 light-dark(color-mix(in srgb, var(--octarine-l-green-3) 50%, transparent), color-mix(in srgb, var(--octarine-d-green-3) 50%, transparent));
+}
+
+.bp3-callout.bp3-intent-warning,
+.bp3-light .bp3-callout.bp3-intent-warning,
+.bp3-dark .bp3-callout.bp3-intent-warning {
+  box-shadow: inset 4px 0 0 light-dark(color-mix(in srgb, var(--octarine-l-orange-3) 50%, transparent), color-mix(in srgb, var(--octarine-d-orange-3) 50%, transparent));
+}
+
+.bp3-callout.bp3-intent-danger,
+.bp3-light .bp3-callout.bp3-intent-danger,
+.bp3-dark .bp3-callout.bp3-intent-danger {
+  box-shadow: inset 4px 0 0 light-dark(color-mix(in srgb, var(--octarine-l-red-3) 50%, transparent), color-mix(in srgb, var(--octarine-d-red-3) 50%, transparent));
+}
+
 .bp3-tab {
   font-size: 13px;
 }
