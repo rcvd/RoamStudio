@@ -2,7 +2,8 @@
  * Embedded fonts: one `<style id="roamstudio-fonts">` with the @font-face rules of
  * exactly the families the active theme and the current font settings use. Every
  * source is a WOFF2 data URL (scripts/build-fonts.mjs), so fonts work offline and
- * nothing is fetched. Inter is not embedded: Roam ships it itself.
+ * nothing is fetched. Inter and Fira Code are not embedded: Roam ships them itself
+ * (ROAM_FONTS in settings/schema.ts). Every family here is a choice of a font setting.
  */
 import iaWriterMonoS from "../fonts/ia-writer-mono-s.css";
 import iaWriterQuattroS from "../fonts/ia-writer-quattro-s.css";

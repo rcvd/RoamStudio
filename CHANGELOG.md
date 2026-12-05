@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Every font a theme uses can be chosen with every other theme. **Font family** and **Heading font** also offer **Karla** (Octarine's font) and **Nunito Sans** on its own (Bear's; before, only behind Avenir Next). **Code font** also offers **Fira Code** (Roam's own code-block font, which Blueprint and the color-scheme themes show) and **SF Mono, Monaco, Inconsolata** (Things' code fonts: SF Mono or Monaco on devices that have them, else the embedded Inconsolata). The settings' descriptions say which choices depend on your device's fonts. No font was added to the extension: Karla, Nunito Sans and Inconsolata were already embedded for their themes, and Fira Code comes with Roam.
+
 ## 2.0.0 — 2026-11-28
 
 - Roam's logo at the bottom of the left sidebar takes the wordmark's color in every theme and mode. Its white image vanished on the light sidebars of Blueprint and Gruvbox, and in Quattro, Craft and Things it was a different gray than the wordmark.

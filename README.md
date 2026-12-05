@@ -39,7 +39,7 @@ Choose a theme in the extension's settings in Roam Depot:
   - **Octarine**: after the Octarine notes app, with all 36 of its color themes. Karla for text, headings and the interface, Roboto Mono for code, 16px text at a 28px line height in an 808px column, bold headings with tight letter spacing, violet tags and page links with a dotted underline, blue underlined external links, Octarine's violet highlight and quotes on a gray panel. Like Octarine it lets you pick one of its 13 light themes (Light, Bright, Rose, Gruvbox Light, Ayu, Olive, Rosepine Dawn, Solarized, Synthwave Light, Vesper Light, Xcode Light, Catppuccin Latte, Forest Light) and one of its 23 dark themes (Dark, Dim, True Dark, Vesper, Vesper Dusk, Rosepine, Rosepine Moon, Gruvbox Dark, Ayu Dark, Monokai Pro and its Spectrum and Machine variants, Forest Dark, Xcode Dark, Midnight, Sunset and Dusk, Cyberpunk, Dracula, Synthwave, Catppuccin Mocha, Macchiato and Frappé). Its colors come from Octarine 0.60.1's own stylesheet. Where a theme's text, link, accent or button color is too faint to read at 4.5:1 in Roam, the theme uses a slightly darker or lighter shade of it.
   - **Kronberg**: inspired by Dieter Rams' work for Braun, "less, but better". A warm off-white page with light gray sidebars in Light, warm charcoal in Dark, and color only where something happens: page links in body text with a thin signal-orange underline, an orange box for done tasks and for the focused bullet, a pale yellow highlighter, quiet gray tag and date chips. Inter for text, Roboto Mono for code, 15px text on a 24px rhythm. Primary buttons are a deep signal orange, dark enough for their text to read as well as on BlueprintJS's blue ones.
 
-  Quattro, Craft and Things reproduce the previous Roam Studio's themes. The fonts they bring (iA Writer, Roboto Mono, Inconsolata) are embedded, so they work offline.
+  Quattro, Craft and Things reproduce the previous Roam Studio's themes. The fonts they bring (iA Writer, Roboto Mono, Inconsolata) are embedded, so they work offline. Every theme's fonts can be chosen with any other theme, see [Fonts](#fonts).
 
 | | Light | Dark |
 |---|---|---|
@@ -90,6 +90,42 @@ Every customization starts at **Theme default**: the active theme decides, and s
 
 **Line width** (Typography) limits the page and the daily notes to a centered column: narrow (34rem), medium (40rem), wide (50rem) or full. Minimal uses medium; every other theme uses the full width.
 
+### Fonts
+
+**Font family** (Typography) and **Heading font** (Headings) offer the text fonts, **Code font** (Code) the monospaced ones. Every font a theme uses is on these lists, so you can choose it with any other theme: Octarine's Karla in Kronberg, say, or Quattro's iA Writer Mono S in Bear.
+
+| Text font | Theme that uses it | Where it comes from |
+|---|---|---|
+| Avenir Next, Nunito Sans | | Avenir Next from your device (Apple devices have it); where it is missing, the embedded Nunito Sans |
+| iA Writer Quattro S | Quattro | embedded |
+| Ibarra Real Nova | | embedded; the one serif |
+| Inter | Blueprint, Gruvbox, Catppuccin, Everforest, Solarized, Kronberg | comes with Roam |
+| Karla | Octarine | embedded |
+| Lato | | embedded |
+| Nunito Sans | Bear | embedded |
+| System font stack | Minimal; Craft and Things on Apple devices (elsewhere they show Inter) | your device's interface font: San Francisco on Apple devices, Segoe UI on Windows, Roboto on Android |
+
+| Code font | Theme that uses it | Where it comes from |
+|---|---|---|
+| Fira Code | code blocks in Blueprint, Gruvbox, Catppuccin, Everforest and Solarized | comes with Roam |
+| iA Writer Mono S | Quattro | embedded |
+| Inconsolata | | embedded |
+| Roboto Mono | Craft, Bear, Octarine, Kronberg | embedded |
+| SF Mono, Monaco, Inconsolata | Things | SF Mono or Monaco from your device (every Mac has Monaco); where both are missing, the embedded Inconsolata |
+| System monospace stack | Minimal; inline code in Blueprint, Gruvbox, Catppuccin, Everforest and Solarized | your device's monospaced font: Menlo on Apple devices, Consolas on Windows |
+
+Embedded fonts are part of the extension and load only while a theme or a setting uses them. Together with Inter and Fira Code, which Roam brings itself, they work offline and look the same on every device. The four choices that start with a font of your device (Avenir Next, SF Mono and Monaco, and the two system stacks) can look different from one device to the next; the settings' descriptions name them. Craft, Things and Minimal reach the system fonts through stacks of their own, so on some systems (Linux, and for Minimal's code font also Windows 11 and Safari) they pick another font than the two system stacks.
+
+The embedded fonts are under the SIL Open Font License 1.1; the license texts are in `fonts/LICENSES/`:
+
+- **iA Writer Quattro S** and **iA Writer Mono S**: © 2018 Information Architects Inc., based on IBM Plex, © 2017 IBM Corp.
+- **Nunito Sans**: © 2016 The Nunito Sans Project Authors.
+- **Ibarra Real Nova**: © 2007 The Ibarra Real Nova Project Authors.
+- **Lato**: © 2010–2014 tyPoland Łukasz Dziedzic.
+- **Karla**: © 2019 The Karla Project Authors.
+- **Inconsolata**: © 2006 The Inconsolata Project Authors.
+- **Roboto Mono**: © 2015 The Roboto Mono Project Authors.
+
 ### Export and import
 
 **Export** at the top of the settings saves your customization: as a `.json` file (**Download file**) or as text (**Copy to clipboard**). An export holds only the settings you changed, not which groups are open.
@@ -112,7 +148,7 @@ Optional tweaks you switch on in the settings, grouped like the settings panel:
 
 The **icon theme** can be Roam's BlueprintJS icons, [Lucide](https://lucide.dev) or [Phosphor](https://phosphoricons.com). Phosphor's weight follows the theme: light in Quattro and Things, regular in the others. Lucide replaces Feather, which is no longer maintained; a Feather choice from an earlier version shows Lucide. **Date icons** add a calendar icon before links to daily notes, in the style of the chosen icon theme. **Collapsed bullets** sets how a collapsed block's bullet stands out in every theme: with a ring around it (as in Quattro, Craft and Things) or by intensity, with open bullets fainter (as in Blueprint and Gruvbox).
 
-Every module is off until you switch it on, and a module that is off costs nothing. Every font Roam Studio offers works offline: they are embedded, and Inter comes with Roam.
+Every module is off until you switch it on, and a module that is off costs nothing. Every font Roam Studio offers works offline: it is embedded, comes with Roam (Inter, Fira Code) or is a font of your device, see [Fonts](#fonts).
 
 ## Requirements
 

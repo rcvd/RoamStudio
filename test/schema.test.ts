@@ -51,10 +51,35 @@ describe("settings schema", () => {
 
 describe("every option of the previous Roam Studio", () => {
   // The option lists of external/RoamStudio/roamjs-roamstudio/src/build.ts.
-  it("offers its fonts", () => {
-    expect(optionLabels("rs-font-main")).toEqual(["Avenir Next, Nunito Sans", "iA Writer Quattro S", "Ibarra Real Nova", "Inter", "Lato", "System font stack"]);
+  it("offers its fonts, under the values it stored them with", () => {
+    const previous = { "rs-font-main": { avenir: "Avenir Next, Nunito Sans", "ia-quattro": "iA Writer Quattro S", ibarra: "Ibarra Real Nova", inter: "Inter", lato: "Lato", system: "System font stack" } };
+    const code = { "ia-mono": "iA Writer Mono S", inconsolata: "Inconsolata", "roboto-mono": "Roboto Mono", system: "System monospace stack" };
+    for (const [key, fonts] of Object.entries({ ...previous, "rs-font-heading": previous["rs-font-main"], "rs-font-code": code })) {
+      for (const [value, label] of Object.entries(fonts)) {
+        expect(choice(key).options.find((o) => o.value === value)?.label, `${key} ${value}`).toBe(label);
+        expect(readValue(choice(key), value)).toBe(value);
+      }
+    }
+  });
+
+  it("offers the fonts of every theme too, in alphabetical order", () => {
+    expect(optionLabels("rs-font-main")).toEqual(["Avenir Next, Nunito Sans", "iA Writer Quattro S", "Ibarra Real Nova", "Inter", "Karla", "Lato", "Nunito Sans", "System font stack"]);
     expect(optionLabels("rs-font-heading")).toEqual(optionLabels("rs-font-main"));
-    expect(optionLabels("rs-font-code")).toEqual(["iA Writer Mono S", "Inconsolata", "Roboto Mono", "System monospace stack"]);
+    expect(optionLabels("rs-font-code")).toEqual(["Fira Code", "iA Writer Mono S", "Inconsolata", "Roboto Mono", "SF Mono, Monaco, Inconsolata", "System monospace stack"]);
+    for (const key of ["rs-font-main", "rs-font-heading", "rs-font-code"]) {
+      const labels = optionLabels(key);
+      expect([...labels].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }))).toEqual(labels);
+      expect(new Set(choice(key).options.map((o) => o.value)).size).toBe(labels.length);
+    }
+  });
+
+  it("reads the new font values as stored, and an unknown font as theme default", () => {
+    for (const value of ["karla", "nunito-sans"]) expect(readValue(choice("rs-font-main"), value)).toBe(value);
+    for (const value of ["fira-code", "sf-mono"]) expect(readValue(choice("rs-font-code"), value)).toBe(value);
+    // Text fonts are not code fonts, and the other way round.
+    expect(readValue(choice("rs-font-code"), "karla")).toBeNull();
+    expect(readValue(choice("rs-font-heading"), "fira-code")).toBeNull();
+    expect(readValue(choice("rs-font-main"), "Karla")).toBeNull();
   });
 
   it("offers its sizes, spacings and shapes", () => {

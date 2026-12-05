@@ -113,6 +113,18 @@ describe("Feather icon theme", () => {
     expect(exportDocument(store.lookup).settings).toEqual({ "rs-theme": "Kronberg" });
   });
 
+  it("round-trips fonts of other themes, and skips a text font as code font", () => {
+    const settings = { "rs-theme": "Kronberg", "rs-font-main": "karla", "rs-font-heading": "nunito-sans", "rs-font-code": "sf-mono" };
+    const result = read(JSON.stringify({ format: FORMAT, version: 1, settings }));
+    expect(result.settings).toEqual(settings);
+    expect(result.skipped).toEqual([]);
+    const { store } = storeOf(settings);
+    expect(exportDocument(store.lookup).settings).toEqual(settings);
+    const mixed = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-font-main": "inter", "rs-font-code": "karla", "rs-font-heading": "fira-code" } }));
+    expect(mixed.settings).toEqual({ "rs-font-main": "inter" });
+    expect(mixed.skipped.map((s) => s.key)).toEqual(["rs-font-code", "rs-font-heading"]);
+  });
+
   it("imports Catppuccin as a theme", () => {
     const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Catppuccin" } }));
     expect(result.settings).toEqual({ "rs-theme": "Catppuccin" });

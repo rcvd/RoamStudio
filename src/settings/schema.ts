@@ -48,6 +48,8 @@ export interface Option {
   css?: string;
   /** Embedded font family this option needs (font settings). */
   font?: string;
+  /** The option names fonts only the user's device can provide (font settings); the setting's description says so. */
+  device?: boolean;
 }
 
 interface Base {
@@ -105,22 +107,45 @@ export interface Group {
 const SYSTEM_SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"';
 const SYSTEM_MONO = 'Menlo, Consolas, Monaco, "Liberation Mono", "Lucida Console", monospace';
 
+/** Things' code stack: SF Mono or Monaco where the device has one of them (every Mac has Monaco), else the embedded Inconsolata. */
+const SF_MONO = '"SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", "Source Code Pro", monospace';
+
+/**
+ * The fonts of the font settings. Every font a theme uses is among them, so it can
+ * be chosen with any theme (test/fonts.test.ts checks the theme files against these
+ * lists). An option gets its font from one of three places:
+ * - `font`: a family embedded in the extension, loaded while the option is chosen;
+ * - Roam itself, which ships Inter for its UI and Fira Code for its code blocks;
+ * - the user's device (`device`), with a stack that falls back where a font is missing.
+ */
 export const TEXT_FONTS: Option[] = [
-  { value: "avenir", label: "Avenir Next, Nunito Sans", css: '"Avenir Next", "Nunito Sans", sans-serif', font: "Nunito Sans" },
+  { value: "avenir", label: "Avenir Next, Nunito Sans", css: '"Avenir Next", "Nunito Sans", sans-serif', font: "Nunito Sans", device: true },
   { value: "ia-quattro", label: "iA Writer Quattro S", css: '"iA Writer Quattro S", sans-serif', font: "iA Writer Quattro S" },
   { value: "ibarra", label: "Ibarra Real Nova", css: '"Ibarra Real Nova", serif', font: "Ibarra Real Nova" },
   // Inter needs no embedding: Roam ships it for its own UI.
   { value: "inter", label: "Inter", css: "Inter, sans-serif" },
+  { value: "karla", label: "Karla", css: "Karla, sans-serif", font: "Karla" },
   { value: "lato", label: "Lato", css: "Lato, sans-serif", font: "Lato" },
-  { value: "system", label: "System font stack", css: SYSTEM_SANS },
+  { value: "nunito-sans", label: "Nunito Sans", css: '"Nunito Sans", sans-serif', font: "Nunito Sans" },
+  { value: "system", label: "System font stack", css: SYSTEM_SANS, device: true },
 ];
 
 export const CODE_FONTS: Option[] = [
+  // Fira Code needs no embedding either: Roam ships it for its code blocks.
+  { value: "fira-code", label: "Fira Code", css: '"Fira Code", monospace' },
   { value: "ia-mono", label: "iA Writer Mono S", css: '"iA Writer Mono S", monospace', font: "iA Writer Mono S" },
   { value: "inconsolata", label: "Inconsolata", css: "Inconsolata, monospace", font: "Inconsolata" },
   { value: "roboto-mono", label: "Roboto Mono", css: '"Roboto Mono", monospace', font: "Roboto Mono" },
-  { value: "system", label: "System monospace stack", css: SYSTEM_MONO },
+  { value: "sf-mono", label: "SF Mono, Monaco, Inconsolata", css: SF_MONO, font: "Inconsolata", device: true },
+  { value: "system", label: "System monospace stack", css: SYSTEM_MONO, device: true },
 ];
+
+/** The families Roam ships itself, which an option may name without embedding them. */
+export const ROAM_FONTS: readonly string[] = ["Inter", "Fira Code"];
+
+// What the font settings' descriptions say about the options that depend on the device (`device`).
+const TEXT_FONTS_NOTE = "Avenir Next and the system font stack come from your device; without Avenir Next, Nunito Sans shows.";
+const CODE_FONTS_NOTE = "SF Mono, Monaco and the system monospace stack come from your device; without SF Mono and Monaco, Inconsolata shows.";
 
 const PX_SIZES: Option[] = [
   { value: "xs", label: "extra small (13px)", css: "13px" },
@@ -332,7 +357,7 @@ export const GROUPS: Group[] = [
     title: "Typography",
     sections: [{
       settings: [
-        choice("rs-font-main", "Font family", "Font of page text, references, the right sidebar and the log page", TEXT_FONTS, tokens("font-main"), { control: "font" }),
+        choice("rs-font-main", "Font family", `Font of page text, references, the right sidebar and the log page. ${TEXT_FONTS_NOTE}`, TEXT_FONTS, tokens("font-main"), { control: "font" }),
         choice("rs-font-size", "Base font size", "Root font size; other sizes scale with it", PX_SIZES, tokens("font-size")),
         choice("rs-line-spacing", "Line spacing", "Line height of block text", LINE_SPACINGS, tokens("line-height")),
         choice("rs-line-width", "Line width", "Maximum width of the page and the log pages, centered", LINE_WIDTHS, tokens("line-width")),
@@ -344,7 +369,7 @@ export const GROUPS: Group[] = [
     title: "Headings",
     sections: [{
       settings: [
-        choice("rs-font-heading", "Heading font", "Font of page titles and headings", TEXT_FONTS, tokens("font-heading"), { control: "font" }),
+        choice("rs-font-heading", "Heading font", `Font of page titles and headings. ${TEXT_FONTS_NOTE}`, TEXT_FONTS, tokens("font-heading"), { control: "font" }),
         choice("rs-heading-spacing", "Heading spacing", "Space above and below headings", HEADING_SPACINGS, tokens("heading-spacing")),
         moduleSwitch("advanced-heading-spacing", "Advanced heading spacing", "Remove the margins of collapsed headings"),
         {
@@ -362,7 +387,7 @@ export const GROUPS: Group[] = [
     title: "Code",
     sections: [{
       settings: [
-        choice("rs-font-code", "Code font", "Font of code blocks, inline code and hotkey labels", CODE_FONTS, tokens("font-code", "font-code-block", "font-code-ui"), { control: "font" }),
+        choice("rs-font-code", "Code font", `Font of code blocks, inline code and hotkey labels. ${CODE_FONTS_NOTE}`, CODE_FONTS, tokens("font-code", "font-code-block", "font-code-ui"), { control: "font" }),
         choice("rs-code-size", "Code font size", "Font size of code blocks and their line numbers", PX_SIZES, tokens("code-size")),
         moduleSwitch("hide-line-numbers", "Hide line numbers", "Hide the line numbers of code blocks"),
       ],

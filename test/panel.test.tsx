@@ -126,6 +126,28 @@ describe("settings panel", () => {
     expect(document.getElementById("roamstudio-fonts")?.textContent).toContain('font-family: "Lato"');
   });
 
+  it("offers another theme's fonts in the font menus, and loads the one chosen", () => {
+    current = load({ "rs-theme": "Kronberg" });
+    click(header("typography"));
+    expect(q(".roamstudio-setting__description", setting("rs-font-main")).textContent).toContain("come from your device");
+    click(q(".roamstudio-font-button", setting("rs-font-main")));
+    const text = qa(".roamstudio-font-menu [role=menuitem]");
+    expect(text.map((i) => i.textContent)).toEqual(["Theme default", "Avenir Next, Nunito Sans", "iA Writer Quattro S", "Ibarra Real Nova", "Inter", "Karla", "Lato", "Nunito Sans", "System font stack"]);
+    click(text.find((i) => i.textContent === "Karla")!);
+    expect(settingsCss()).toContain("--rs-font-main: Karla, sans-serif;");
+    expect(q(".roamstudio-font-button", setting("rs-font-main")).textContent).toBe("Karla");
+    click(header("code"));
+    click(q(".roamstudio-font-button", setting("rs-font-code")));
+    const code = qa(".roamstudio-font-menu [role=menuitem]");
+    expect(code.map((i) => i.textContent)).toEqual(["Theme default", "Fira Code", "iA Writer Mono S", "Inconsolata", "Roboto Mono", "SF Mono, Monaco, Inconsolata", "System monospace stack"]);
+    expect(code.find((i) => i.textContent === "Fira Code")!.style.fontFamily).toContain("Fira Code");
+    click(code.find((i) => i.textContent === "SF Mono, Monaco, Inconsolata")!);
+    expect(settingsCss()).toContain('--rs-font-code: "SF Mono", "Monaco", "Inconsolata"');
+    // Kronberg's own Roboto Mono, Octarine's Karla and the SF Mono choice's Inconsolata, and nothing else.
+    const fonts = document.getElementById("roamstudio-fonts")?.textContent ?? "";
+    expect([...fonts.matchAll(/font-family: "([^"]+)";/g)].map((m) => m[1]).filter((f, i, all) => all.indexOf(f) === i)).toEqual(["Inconsolata", "Roboto Mono", "Karla"]);
+  });
+
   it("switches modules from their group", () => {
     current = load();
     click(header("sidebars"));

@@ -108,6 +108,8 @@ describe("settings applier", () => {
     ["rs-tag-radius", "heavy", "--rs-tag-radius: 10px;"],
     ["rs-date-size", "xl", "--rs-date-size: 1.1rem;"],
     ["rs-font-main", "lato", "--rs-font-main: Lato, sans-serif;"],
+    ["rs-font-main", "karla", "--rs-font-main: Karla, sans-serif;"],
+    ["rs-font-heading", "nunito-sans", '--rs-font-heading: "Nunito Sans", sans-serif;'],
     ["rs-code-size", "s", "--rs-code-size: 14px;"],
     ["rs-line-width", "40rem", "--rs-line-width: 40rem;"],
     ["rs-line-width", "full", "--rs-line-width: none;"],
@@ -124,9 +126,13 @@ describe("settings applier", () => {
     expect(css).not.toContain("--rs-x-page-link-hover-line");
   });
 
-  it("writes the code font to code blocks, inline code and hotkeys", () => {
-    const css = settingsCss(lookup({ "rs-font-code": "inconsolata" }));
-    for (const token of ["font-code", "font-code-block", "font-code-ui"]) expect(css).toContain(`--rs-${token}: Inconsolata, monospace;`);
+  it.each([
+    ["inconsolata", "Inconsolata, monospace"],
+    ["fira-code", '"Fira Code", monospace'],
+    ["sf-mono", '"SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", "Source Code Pro", monospace'],
+  ])("writes the code font %s to code blocks, inline code and hotkeys", (value, stack) => {
+    const css = settingsCss(lookup({ "rs-font-code": value }));
+    for (const token of ["font-code", "font-code-block", "font-code-ui"]) expect(css).toContain(`--rs-${token}: ${stack};`);
   });
 
   it("sets the mobile font size for narrow screens only", () => {
