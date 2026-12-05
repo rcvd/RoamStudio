@@ -24,7 +24,7 @@ The theme follows your system's light or dark preference by default. Use the top
 Choose a theme in the extension's settings in Roam Depot:
 
 - **Theme:** one of
-  - **Quattro** (the default): after iA Writer. Neutral grays, iA Writer Quattro S and Mono S, and a light blue accent.
+  - **Quattro** (the default): after iA Writer. iA Writer's page and text colors, its line height, marker gray and quick-search look, iA Writer Quattro S and Mono S, and a light blue accent; buttons and menus in the manner of macOS, as iA Writer's are.
   - **Craft**: after the Craft app. The system font, soft grays, gray tag and date pills, and thick link underlines.
   - **Things**: after the Things app. Blue page links, green tag pills and gray date pills.
   - **Blueprint**: Roam's own BlueprintJS look, consistent in every mode.

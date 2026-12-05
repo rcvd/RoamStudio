@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Quattro** follows iA Writer more closely. The page, the text and Dark's top bar take iA Writer's colors. Lines are a little looser (1.67 times the text size, 25px at 15px; **Line spacing** still sets it). Link brackets take iA's marker gray, and inline code, code blocks and highlights take its colors. Entries in the left sidebar are regular instead of bold, and the Shortcuts heading is small and gray. The search results and the command palette look like iA Writer's quick search: rounded, with a gray active row, and a hovered row now differs from the active one. Buttons follow macOS, as iA Writer's do: light gray in Light and dark gray in Dark, with the text color. The primary button is dark in Light and light in Dark, so it no longer looks like a plain button, and a minimal primary button is no longer filled. Popovers, menus and dialogs are rounder with a softer shadow. Text fields show a soft focus ring. The date picker marks the selected day like the primary button.
+
 ## 2.5.0 — 2026-12-05
 
 - In **Octarine**, menus, dialogs and tabs take Octarine's shapes too. Menus use 13px text, with rows at a 4px radius. Dialogs get an 8px radius, a thin line instead of a shadow, a gray header with a line below it, and Octarine's lighter backdrop. Tabs show the selected tab in body text over a 1px line, the others muted; a selected vertical tab sits on Octarine's hover gray.

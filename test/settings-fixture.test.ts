@@ -14,7 +14,9 @@ const SECTIONS_SETTINGS = () => GROUPS.flatMap((g) => g.sections.flatMap((s) => 
 const dir = resolve(dirname(fileURLToPath(import.meta.url)), "../../scripts/fixtures/settings");
 
 describe("settings fixtures for the measure tools", () => {
-  for (const name of ["custom-colors", "every-token"]) {
+  // quattro-original: the original Quattro's line spacing, under which Quattro is compared with the original theme
+  // (its default follows iA Writer's line height; openspec quattro-ia-writer).
+  for (const name of ["custom-colors", "every-token", "quattro-original"]) {
     it(`${name}.css is the applier's output for ${name}.json`, () => {
       const values = JSON.parse(readFileSync(resolve(dir, `${name}.json`), "utf8")) as Record<string, unknown>;
       const store = new SettingsStore({ settings: { get: (key) => values[key] ?? null, set: () => undefined } });
