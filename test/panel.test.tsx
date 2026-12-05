@@ -117,6 +117,28 @@ describe("settings panel", () => {
     expect(sheets()).toEqual(["roamstudio-module-icons-phosphor-regular"]);
   });
 
+  it("shows Octarine's Lucide as the icon theme's default, and keeps a stored choice through theme switches", () => {
+    current = load({ "rs-theme": "Octarine" });
+    const sheets = () => [...document.querySelectorAll('style[id^="roamstudio-module-icons-"]')].map((e) => e.id);
+    const icons = () => q<HTMLSelectElement>("select", setting("rs-icon-theme"));
+    expect(sheets()).toEqual(["roamstudio-module-icons-lucide"]);
+    expect(icons().value).toBe("");
+    expect(icons().selectedOptions[0].textContent).toBe("Theme default: Lucide");
+    expect(current.store.has("rs-icon-theme")).toBe(false);
+    change(icons(), "blueprint");
+    expect(current.store.get("rs-icon-theme")).toBe("blueprint");
+    expect(sheets()).toEqual([]);
+    change(q<HTMLSelectElement>("select", setting("rs-theme")), "Quattro");
+    change(q<HTMLSelectElement>("select", setting("rs-theme")), "Octarine");
+    expect(sheets()).toEqual([]);
+    change(icons(), "");
+    expect(current.store.has("rs-icon-theme")).toBe(false);
+    expect(sheets()).toEqual(["roamstudio-module-icons-lucide"]);
+    change(q<HTMLSelectElement>("select", setting("rs-theme")), "Quattro");
+    expect(sheets()).toEqual([]);
+    expect(icons().selectedOptions[0].textContent).toBe("Theme default: BlueprintJS (Roam's icons)");
+  });
+
   it("hides a link's underline color while its underline style is none", () => {
     current = load();
     click(header("links"));

@@ -3,7 +3,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { FAMILIES, PICKER_SHADES } from "../src/settings/colors";
-import { GROUPS, MODULES, SETTINGS, defaultValue, groupOf, readValue, settingByKey, type ChoiceSetting, type Setting } from "../src/settings/schema";
+import { GROUPS, MODULES, SETTINGS, defaultValue, groupOf, isDefault, readValue, settingByKey, themeIconTheme, type ChoiceSetting, type Setting } from "../src/settings/schema";
 
 // The project token list, outside the plugin (Vite rewrites `new URL()` for such paths).
 const tokens = JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "../../src/roam/tokens.json"), "utf8")) as Record<string, unknown>;
@@ -113,6 +113,18 @@ describe("every option of the previous Roam Studio", () => {
     expect(choice("rs-icon-theme").options.map((o) => o.value)).toEqual(["blueprint", "lucide", "phosphor"]);
     expect(choice("rs-icon-theme").options.map((o) => o.label)).toEqual(["BlueprintJS (Roam's icons)", "Lucide", "Phosphor"]);
     expect(settingByKey("rs-date-icon")?.control).toBe("switch");
+  });
+
+  it("leaves the icon theme to the active theme while none is stored: Lucide in Octarine, BlueprintJS's icons elsewhere", () => {
+    const icons = choice("rs-icon-theme");
+    expect(icons.themeDefault).toBe(true);
+    expect(defaultValue(icons)).toBeNull();
+    const under = (theme: string | null) => themeIconTheme((key) => (key === "rs-theme" ? theme : null));
+    expect(under("Octarine")).toBe("lucide");
+    for (const theme of ["Quattro", "Craft", "Things", "Blueprint", "Gruvbox", "Minimal", "Bear", "Kronberg"]) expect(under(theme), theme).toBe("blueprint");
+    // A stored choice is not the default, whichever theme is active.
+    expect(isDefault(icons, "blueprint")).toBe(false);
+    expect(isDefault(icons, "lucide")).toBe(false);
   });
 });
 

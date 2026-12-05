@@ -156,7 +156,10 @@ function Control({ setting, store }: { setting: Setting; store: SettingsStore })
   if (setting.control === "color") return <ColorControl setting={setting} store={store} />;
   if (setting.control === "segmented") return <Segmented setting={setting} value={value as string | null} store={store} />;
   if (setting.control === "font") return <FontMenu setting={setting} value={value as string | null} store={store} />;
-  const options = [...(setting.themeDefault ? [{ value: "", label: THEME_DEFAULT }] : []), ...setting.options.map((o) => ({ value: o.value, label: o.label }))];
+  // "Theme default" names what it stands for where the setting says (the icon theme: "Theme default: Lucide").
+  const themeLabel = setting.themeValue ? setting.options.find((o) => o.value === setting.themeValue?.(store.lookup))?.label : undefined;
+  const defaultOption = { value: "", label: themeLabel ? `${THEME_DEFAULT}: ${themeLabel}` : THEME_DEFAULT };
+  const options = [...(setting.themeDefault ? [defaultOption] : []), ...setting.options.map((o) => ({ value: o.value, label: o.label }))];
   return (
     <HTMLSelect
       className="roamstudio-select"

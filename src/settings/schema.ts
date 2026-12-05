@@ -35,6 +35,7 @@ import {
   THEME_MINIMAL,
   THEME_OCTARINE,
 } from "../constants";
+import themeIcons from "../themes/icons.json";
 import { parseColorChoice } from "./color-value";
 
 export type SettingValue = string | boolean | null;
@@ -67,6 +68,11 @@ export interface ChoiceSetting extends Base {
   themeDefault: boolean;
   /** Used when nothing valid is stored and there is no theme default. */
   fallback?: string;
+  /**
+   * The option "Theme default" stands for under the active theme, where code needs a
+   * value (the icon theme picks its modules by it); the panel names it next to "Theme default".
+   */
+  themeValue?: (get: Lookup) => string;
   target: TokenTarget | { kind: "theme" } | { kind: "appearance" } | { kind: "contrast" } | { kind: "theme-option" } | { kind: "icon-theme" } | { kind: "collapsed-bullet" } | { kind: "mobile-font-size" };
 }
 
@@ -307,6 +313,13 @@ export const MINIMAL_DARK_CONTRAST_OPTIONS: Option[] = [
   { value: "black", label: "True black" },
 ];
 
+/**
+ * The icon theme a theme shows while none is stored: its file's `icons.default`
+ * (src/themes/<theme>.json, through plugin/src/themes/icons.json), else BlueprintJS's icons.
+ */
+export const themeIconTheme = (get: Lookup): string =>
+  (themeIcons as Record<string, { default?: string }>)[String(get(SETTING_THEME)).toLowerCase()]?.default ?? "blueprint";
+
 export const ICON_THEMES: Option[] = [
   { value: "blueprint", label: "BlueprintJS (Roam's icons)" },
   { value: "lucide", label: "Lucide" },
@@ -348,7 +361,7 @@ export const GROUPS: Group[] = [
         choice(SETTING_OCTARINE_DARK_SCHEME, "Octarine dark theme", "Octarine's color theme in Dark.", OCTARINE_DARK_OPTIONS, { kind: "theme-option" }, {
           themeDefault: false, fallback: OCTARINE_SCHEMES.defaults.dark, visible: onlyOctarine,
         }),
-        choice(SETTING_ICON_THEME, "Icon theme", "Icons in the top bar, sidebars and menus.", ICON_THEMES, { kind: "icon-theme" }, { themeDefault: false, fallback: "blueprint" }),
+        choice(SETTING_ICON_THEME, "Icon theme", "Icons in the top bar, sidebars and menus. Theme default is the active theme's own: Lucide in Octarine, BlueprintJS's icons in every other theme.", ICON_THEMES, { kind: "icon-theme" }, { themeValue: themeIconTheme }),
       ],
     }],
   },

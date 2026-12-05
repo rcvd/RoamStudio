@@ -38,6 +38,7 @@
 - The top bar has a 1px line along its lower edge, like the edge the sidebars have along the page. Quattro, Craft and Minimal keep their own line.
 - In Quattro, Craft and Things, clicking a page title no longer makes it jump: the title keeps its line height and margins while it is edited.
 - The agent chat's headings keep Roam's size in forced Light too; there the heading size setting had enlarged them.
+- In **Octarine**, the icon theme defaults to **Lucide**, the icon set the Octarine app uses. The icon theme's choice is now **Theme default** until you pick one: Lucide in Octarine, Roam's BlueprintJS icons in every other theme. An icon theme you choose, BlueprintJS included, stays under every theme.
 
 ## 2.0.0 — 2026-11-28
 

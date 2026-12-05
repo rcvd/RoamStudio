@@ -85,6 +85,15 @@ describe("module loader", () => {
     expect(moduleIds()).toEqual(["done"]);
   });
 
+  it("uses the active theme's default icon set while no icon theme is stored", () => {
+    expect(enabledModules(lookup({ "rs-theme": "Octarine" }))).toEqual(["icons-lucide"]);
+    expect(enabledModules(lookup({ "rs-theme": "Octarine", "rs-date-icon": true }))).toEqual(["icons-lucide", "date-icon-lucide"]);
+    expect(enabledModules(lookup({ "rs-theme": "Octarine", "rs-icon-theme": "blueprint", "rs-date-icon": true }))).toEqual(["date-icon"]);
+    expect(enabledModules(lookup({ "rs-theme": "Octarine", "rs-icon-theme": "phosphor" }))).toEqual(["icons-phosphor-regular"]);
+    expect(enabledModules(lookup({ "rs-theme": "Quattro", "rs-date-icon": true }))).toEqual(["date-icon"]);
+    expect(enabledModules(lookup({}))).toEqual([]);
+  });
+
   it("loads stored modules on load and removes every module on unload", () => {
     extension.onload({ extensionAPI: api({ "rs-module-hide-logo": "true", "rs-module-masonry": true, "rs-icon-theme": "feather" }) });
     expect(moduleIds()).toEqual(["hide-logo", "icons-lucide", "masonry"]);

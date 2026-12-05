@@ -130,6 +130,12 @@ describe("Feather icon theme", () => {
     expect(result.settings).toEqual({ "rs-theme": "Catppuccin" });
   });
 
+  it("exports nothing for Octarine's default icon theme, and a stored icon theme even where it matches the default", () => {
+    expect(exportDocument(storeOf({ "rs-theme": "Octarine" }).store.lookup).settings).toEqual({ "rs-theme": "Octarine" });
+    expect(exportDocument(storeOf({ "rs-theme": "Octarine", "rs-icon-theme": "blueprint" }).store.lookup).settings).toEqual({ "rs-theme": "Octarine", "rs-icon-theme": "blueprint" });
+    expect(exportDocument(storeOf({ "rs-theme": "Octarine", "rs-icon-theme": "lucide" }).store.lookup).settings).toEqual({ "rs-theme": "Octarine", "rs-icon-theme": "lucide" });
+  });
+
   it("imports and exports a stored Feather choice as Lucide", () => {
     const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-icon-theme": "feather" } }));
     expect(result.settings).toEqual({ "rs-icon-theme": "lucide" });

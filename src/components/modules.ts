@@ -41,7 +41,7 @@ import sidebarBorders from "../modules/sidebar-borders.css";
 import subtleControls from "../modules/subtle-controls.css";
 import topbarBorders from "../modules/topbar-borders.css";
 import { SETTING_COLLAPSED_BULLET, SETTING_ICON_THEME, SETTING_THEME } from "../constants";
-import { MODULES, type Lookup } from "../settings/schema";
+import { MODULES, themeIconTheme, type Lookup } from "../settings/schema";
 
 /** Every compiled module, by key. */
 export const MODULE_CSS: Record<string, string> = {
@@ -83,12 +83,14 @@ const ID_PREFIX = "roamstudio-module-";
 const ICON_WEIGHTS = themeIcons as Record<string, Record<string, string>>;
 
 /**
- * The icon module set the settings choose, without its `icons-`/`date-icon-` prefix:
+ * The icon module set the settings choose (or, while none is stored, the active theme's
+ * default), without its `icons-`/`date-icon-` prefix:
  * `lucide`, `phosphor-<weight>` (the active theme's Phosphor weight), or null for
  * BlueprintJS's own icons.
  */
 export function iconSet(get: Lookup): string | null {
-  const theme = get(SETTING_ICON_THEME);
+  // Not stored: the active theme's default icon set (src/themes/<theme>.json "icons").
+  const theme = get(SETTING_ICON_THEME) ?? themeIconTheme(get);
   if (theme === "lucide") return "lucide";
   if (theme === "phosphor") return `phosphor-${ICON_WEIGHTS[String(get(SETTING_THEME)).toLowerCase()]?.phosphor ?? "regular"}`;
   return null;
