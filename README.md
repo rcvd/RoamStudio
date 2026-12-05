@@ -37,7 +37,7 @@ Choose a theme in the extension's settings in Roam Depot:
   - **Bear**: after the Bear note app's default themes, Red Graphite in Light and Dark Graphite in Dark. Red links and bullets and a dark left sidebar in Light, blue in Dark, gray tag pills, Bear's green highlight, 15px text at line height 1.5 in a column of Bear's width. Its colors come from Bear 3.0.6's own theme files. Text and headings use Nunito Sans, since Bear's own typeface ships only inside Bear, and code Roboto Mono, as in Bear. Where Bear's red link color or its secondary gray is too faint to read at 4.5:1 in Roam, the theme uses a slightly darker shade.
 
   - **Octarine**: after the Octarine notes app, with all 36 of its color themes. Karla for text, headings and the interface, Roboto Mono for code, 16px text at a 28px line height in an 808px column, bold headings with tight letter spacing, violet tags and page links with a dotted underline, blue underlined external links, Octarine's violet highlight and quotes on a gray panel. Lucide icons, as in Octarine, unless you choose another icon theme. Like Octarine it lets you pick one of its 13 light themes (Light, Bright, Rose, Gruvbox Light, Ayu, Olive, Rosepine Dawn, Solarized, Synthwave Light, Vesper Light, Xcode Light, Catppuccin Latte, Forest Light) and one of its 23 dark themes (Dark, Dim, True Dark, Vesper, Vesper Dusk, Rosepine, Rosepine Moon, Gruvbox Dark, Ayu Dark, Monokai Pro and its Spectrum and Machine variants, Forest Dark, Xcode Dark, Midnight, Sunset and Dusk, Cyberpunk, Dracula, Synthwave, Catppuccin Mocha, Macchiato and Frappé). Its colors come from Octarine 0.60.1's own stylesheet. Where a theme's text, link, accent or button color is too faint to read at 4.5:1 in Roam, the theme uses a slightly darker or lighter shade of it. Buttons, inputs, popovers, the date picker and the search results take Octarine's shapes: 6px corners and thin lines instead of shadows, primary buttons in accent text on Octarine's accent tint, and a calendar in the code font that marks today with the tint and days with a note with a dot.
-  - **Kronberg**: inspired by Dieter Rams' work for Braun, "less, but better". A warm off-white page with light gray sidebars in Light, warm charcoal in Dark, and color only where something happens: page links in body text with a thin signal-orange underline, an orange box for done tasks and for the focused bullet, a pale yellow highlighter, quiet gray tag and date chips. Inter for text, Roboto Mono for code, 15px text on a 24px rhythm. Primary buttons are a deep signal orange, dark enough for their text to read as well as on BlueprintJS's blue ones.
+  - **Kronberg**: inspired by Dieter Rams' work for Braun, "less, but better". A warm off-white page with light gray sidebars in Light, warm charcoal in Dark, and color only where something happens: page links in body text with a thin signal-orange underline, an orange box for done tasks and for the focused bullet, a pale yellow highlighter, quiet gray tag and date chips. Hanken Grotesk for text, headings and the interface, Roboto Mono for code, 15px text on a 24px rhythm, and small tracked uppercase captions. Its controls recall Braun's: what you press is a flat round key (buttons, switches, the days of the date picker), what you read or write in is rectangular with a fine line (fields, menus, dialogs). The primary button is the one yellow key with a dark legend; a key that is on, and the selected day, is the dark key; orange means checked, on or focused. Phosphor icons, unless you choose another icon theme.
 
   Quattro, Craft and Things reproduce the previous Roam Studio's themes. The fonts they bring (iA Writer, Roboto Mono, Inconsolata) are embedded, so they work offline. Every theme's fonts can be chosen with any other theme, see [Fonts](#fonts).
 
@@ -76,7 +76,7 @@ Octarine is inspired by [Octarine](https://octarine.app); Roam Studio's Octarine
 
 Bear is inspired by [Bear](https://bear.app) by Shiny Frog; Roam Studio's Bear is not affiliated with or endorsed by Shiny Frog, and "Bear" is their trademark. Its fonts, Nunito Sans and Roboto Mono, are under the SIL Open Font License, see `fonts/LICENSES/`.
 
-Kronberg is inspired by Dieter Rams' product design for Braun (the SK 4, T3 and ET 66) and Vitsœ (the 606 shelving system), and named after Kronberg im Taunus, Braun's home. Its colors were chosen for the theme, not sampled from the products. Roam Studio's Kronberg is not affiliated with or endorsed by Braun, Vitsœ or Dieter Rams. It uses Inter, which Roam already loads, and the embedded Roboto Mono (SIL Open Font License, see `fonts/LICENSES/`).
+Kronberg is inspired by Dieter Rams' product design for Braun (the SK 4, T3 and ET 66) and Vitsœ (the 606 shelving system), and named after Kronberg im Taunus, Braun's home. Its colors were chosen for the theme, not sampled from the products. Roam Studio's Kronberg is not affiliated with or endorsed by Braun, Vitsœ or Dieter Rams. It uses the embedded Hanken Grotesk and Roboto Mono (SIL Open Font License, see `fonts/LICENSES/`).
 
 The Lucide icon theme uses icons by [Lucide](https://lucide.dev) (ISC license; icons derived from Feather, MIT license), see `icons/LICENSE-lucide.txt`. The Phosphor icon theme uses icons by [Phosphor Icons](https://phosphoricons.com) (MIT license), see `icons/LICENSE-phosphor.txt`.
 
@@ -97,9 +97,10 @@ Every customization starts at **Theme default**: the active theme decides, and s
 | Text font | Theme that uses it | Where it comes from |
 |---|---|---|
 | Avenir Next, Nunito Sans | | Avenir Next from your device (Apple devices have it); where it is missing, the embedded Nunito Sans |
+| Hanken Grotesk | Kronberg | embedded |
 | iA Writer Quattro S | Quattro | embedded |
 | Ibarra Real Nova | | embedded; the one serif |
-| Inter | Blueprint, Gruvbox, Catppuccin, Everforest, Solarized, Kronberg | comes with Roam |
+| Inter | Blueprint, Gruvbox, Catppuccin, Everforest, Solarized | comes with Roam |
 | Karla | Octarine | embedded |
 | Lato | | embedded |
 | Nunito Sans | Bear | embedded |
@@ -123,6 +124,7 @@ The embedded fonts are under the SIL Open Font License 1.1; the license texts ar
 - **Ibarra Real Nova**: © 2007 The Ibarra Real Nova Project Authors.
 - **Lato**: © 2010–2014 tyPoland Łukasz Dziedzic.
 - **Karla**: © 2019 The Karla Project Authors.
+- **Hanken Grotesk**: © 2021 The Hanken Grotesk Project Authors.
 - **Inconsolata**: © 2006 The Inconsolata Project Authors.
 - **Roboto Mono**: © 2015 The Roboto Mono Project Authors.
 
@@ -146,7 +148,7 @@ Optional tweaks you switch on in the settings, grouped like the settings panel:
 - **Performance:** disable animations.
 - **Headings, Code, Dates:** advanced heading spacing, hide line numbers, no line break within dates.
 
-The **icon theme** can be Roam's BlueprintJS icons, [Lucide](https://lucide.dev) or [Phosphor](https://phosphoricons.com). Its Theme default is Lucide in Octarine, whose app draws its icons with Lucide, and Roam's BlueprintJS icons in every other theme; an icon theme you choose stays under every theme. Phosphor's weight follows the theme: light in Quattro and Things, regular in the others. Lucide replaces Feather, which is no longer maintained; a Feather choice from an earlier version shows Lucide. **Date icons** add a calendar icon before links to daily notes, in the style of the chosen icon theme. **Collapsed bullets** sets how a collapsed block's bullet stands out in every theme: with a ring around it (as in Quattro, Craft and Things) or by intensity, with open bullets fainter (as in Blueprint and Gruvbox).
+The **icon theme** can be Roam's BlueprintJS icons, [Lucide](https://lucide.dev) or [Phosphor](https://phosphoricons.com). Its Theme default is Lucide in Octarine, whose app draws its icons with Lucide, Phosphor in Kronberg, whose flat round keys it suits, and Roam's BlueprintJS icons in every other theme; an icon theme you choose stays under every theme. Phosphor's weight follows the theme: light in Quattro and Things, regular in the others. Lucide replaces Feather, which is no longer maintained; a Feather choice from an earlier version shows Lucide. **Date icons** add a calendar icon before links to daily notes, in the style of the chosen icon theme. **Collapsed bullets** sets how a collapsed block's bullet stands out in every theme: with a ring around it (as in Quattro, Craft and Things) or by intensity, with open bullets fainter (as in Blueprint and Gruvbox).
 
 Every module is off until you switch it on, and a module that is off costs nothing. Every font Roam Studio offers works offline: it is embedded, comes with Roam (Inter, Fira Code) or is a font of your device, see [Fonts](#fonts).
 

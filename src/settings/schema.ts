@@ -126,6 +126,8 @@ const SF_MONO = '"SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mo
  */
 export const TEXT_FONTS: Option[] = [
   { value: "avenir", label: "Avenir Next, Nunito Sans", css: '"Avenir Next", "Nunito Sans", sans-serif', font: "Nunito Sans", device: true },
+  // The embedded faces are Latin; other scripts fall back to Inter, as in Kronberg, which uses this stack.
+  { value: "hanken-grotesk", label: "Hanken Grotesk", css: '"Hanken Grotesk", Inter, sans-serif', font: "Hanken Grotesk" },
   { value: "ia-quattro", label: "iA Writer Quattro S", css: '"iA Writer Quattro S", sans-serif', font: "iA Writer Quattro S" },
   { value: "ibarra", label: "Ibarra Real Nova", css: '"Ibarra Real Nova", serif', font: "Ibarra Real Nova" },
   // Inter needs no embedding: Roam ships it for its own UI.
@@ -361,7 +363,7 @@ export const GROUPS: Group[] = [
         choice(SETTING_OCTARINE_DARK_SCHEME, "Octarine dark theme", "Octarine's color theme in Dark.", OCTARINE_DARK_OPTIONS, { kind: "theme-option" }, {
           themeDefault: false, fallback: OCTARINE_SCHEMES.defaults.dark, visible: onlyOctarine,
         }),
-        choice(SETTING_ICON_THEME, "Icon theme", "Icons in the top bar, sidebars and menus. Theme default is the active theme's own: Lucide in Octarine, BlueprintJS's icons in every other theme.", ICON_THEMES, { kind: "icon-theme" }, { themeValue: themeIconTheme }),
+        choice(SETTING_ICON_THEME, "Icon theme", "Icons in the top bar, sidebars and menus. Theme default is the active theme's own: Lucide in Octarine, Phosphor in Kronberg, BlueprintJS's icons in every other theme.", ICON_THEMES, { kind: "icon-theme" }, { themeValue: themeIconTheme }),
       ],
     }],
   },

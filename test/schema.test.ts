@@ -63,7 +63,7 @@ describe("every option of the previous Roam Studio", () => {
   });
 
   it("offers the fonts of every theme too, in alphabetical order", () => {
-    expect(optionLabels("rs-font-main")).toEqual(["Avenir Next, Nunito Sans", "iA Writer Quattro S", "Ibarra Real Nova", "Inter", "Karla", "Lato", "Nunito Sans", "System font stack"]);
+    expect(optionLabels("rs-font-main")).toEqual(["Avenir Next, Nunito Sans", "Hanken Grotesk", "iA Writer Quattro S", "Ibarra Real Nova", "Inter", "Karla", "Lato", "Nunito Sans", "System font stack"]);
     expect(optionLabels("rs-font-heading")).toEqual(optionLabels("rs-font-main"));
     expect(optionLabels("rs-font-code")).toEqual(["Fira Code", "iA Writer Mono S", "Inconsolata", "Roboto Mono", "SF Mono, Monaco, Inconsolata", "System monospace stack"]);
     for (const key of ["rs-font-main", "rs-font-heading", "rs-font-code"]) {
@@ -115,13 +115,14 @@ describe("every option of the previous Roam Studio", () => {
     expect(settingByKey("rs-date-icon")?.control).toBe("switch");
   });
 
-  it("leaves the icon theme to the active theme while none is stored: Lucide in Octarine, BlueprintJS's icons elsewhere", () => {
+  it("leaves the icon theme to the active theme while none is stored: Lucide in Octarine, Phosphor in Kronberg, BlueprintJS's icons elsewhere", () => {
     const icons = choice("rs-icon-theme");
     expect(icons.themeDefault).toBe(true);
     expect(defaultValue(icons)).toBeNull();
     const under = (theme: string | null) => themeIconTheme((key) => (key === "rs-theme" ? theme : null));
     expect(under("Octarine")).toBe("lucide");
-    for (const theme of ["Quattro", "Craft", "Things", "Blueprint", "Gruvbox", "Minimal", "Bear", "Kronberg"]) expect(under(theme), theme).toBe("blueprint");
+    expect(under("Kronberg")).toBe("phosphor");
+    for (const theme of ["Quattro", "Craft", "Things", "Blueprint", "Gruvbox", "Minimal", "Bear"]) expect(under(theme), theme).toBe("blueprint");
     // A stored choice is not the default, whichever theme is active.
     expect(isDefault(icons, "blueprint")).toBe(false);
     expect(isDefault(icons, "lucide")).toBe(false);

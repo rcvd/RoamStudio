@@ -160,15 +160,14 @@ describe("theme selection", () => {
     expect(fonts).not.toContain("Roboto Mono");
   });
 
-  it("switches to Kronberg with one theme stylesheet, and loads only Roboto Mono", () => {
+  it("switches to Kronberg with one theme stylesheet, and loads only Hanken Grotesk and Roboto Mono", () => {
     current = load({ [SETTING_THEME]: "Quattro" });
     chooseTheme("Kronberg");
     expect(styles()).toHaveLength(1);
     expect(styleText()).toBe(kronberg);
     const fonts = document.getElementById("roamstudio-fonts")?.textContent ?? "";
-    expect(fonts).toContain('font-family: "Roboto Mono"');
-    expect(fonts).not.toContain("iA Writer");
-    expect(fonts).not.toContain("Nunito Sans");
+    const families = [...fonts.matchAll(/font-family: "([^"]+)";/g)].map((m) => m[1]).filter((f, i, all) => all.indexOf(f) === i);
+    expect(families).toEqual(["Roboto Mono", "Hanken Grotesk"]);
   });
 
   it("loads Bear's fonts after switching from Kronberg to Bear", () => {

@@ -139,6 +139,22 @@ describe("settings panel", () => {
     expect(icons().selectedOptions[0].textContent).toBe("Theme default: BlueprintJS (Roam's icons)");
   });
 
+  it("shows Kronberg's Phosphor as the icon theme's default, and a stored choice wins", () => {
+    current = load({ "rs-theme": "Kronberg" });
+    const sheets = () => [...document.querySelectorAll('style[id^="roamstudio-module-icons-"]')].map((e) => e.id);
+    const icons = () => q<HTMLSelectElement>("select", setting("rs-icon-theme"));
+    expect(sheets()).toEqual(["roamstudio-module-icons-phosphor-regular"]);
+    expect(icons().selectedOptions[0].textContent).toBe("Theme default: Phosphor");
+    expect(current.store.has("rs-icon-theme")).toBe(false);
+    change(q<HTMLSelectElement>("select", setting("rs-theme")), "Blueprint");
+    expect(sheets()).toEqual([]);
+    change(q<HTMLSelectElement>("select", setting("rs-theme")), "Kronberg");
+    expect(sheets()).toEqual(["roamstudio-module-icons-phosphor-regular"]);
+    change(icons(), "blueprint");
+    expect(sheets()).toEqual([]);
+    expect(current.store.get("rs-icon-theme")).toBe("blueprint");
+  });
+
   it("hides a link's underline color while its underline style is none", () => {
     current = load();
     click(header("links"));
@@ -185,13 +201,13 @@ describe("settings panel", () => {
   });
 
   it("loads the embedded fonts a font menu shows while it is open, and removes them when it closes", () => {
-    // Kronberg's own embedded font is Roboto Mono.
+    // Kronberg's own embedded fonts are Hanken Grotesk and Roboto Mono.
     current = load({ "rs-theme": "Kronberg", "rs-font-heading": "lato" });
     const page = document.getElementById("roamstudio-fonts")!.textContent;
-    expect(declaredFonts()).toEqual(["Lato", "Roboto Mono"]);
+    expect(declaredFonts()).toEqual(["Hanken Grotesk", "Lato", "Roboto Mono"]);
     click(header("typography"));
     click(header("code"));
-    expect(declaredFonts()).toEqual(["Lato", "Roboto Mono"]);
+    expect(declaredFonts()).toEqual(["Hanken Grotesk", "Lato", "Roboto Mono"]);
 
     // Open: the menu's other embedded families, each once, in a stylesheet inside the menu's popover.
     click(q(".roamstudio-font-button", setting("rs-font-main")));
@@ -200,23 +216,24 @@ describe("settings panel", () => {
     expect(declaredFonts()).toEqual([...new Set([...textFonts, "Roboto Mono"])].sort());
     const preview = q(".bp3-popover style.roamstudio-fonts-preview").textContent!;
     expect(preview).not.toContain('font-family: "Lato"');
+    expect(preview).not.toContain('font-family: "Hanken Grotesk"');
     expect(preview).not.toContain('font-family: "Roboto Mono"');
-    // One face per family, the regular upright one: all a name in the menu needs.
-    expect(preview.match(/@font-face/g)).toHaveLength(textFonts.length - 1);
+    // One face per family the page does not hold (it holds Lato and Hanken Grotesk), the regular upright one: all a name in the menu needs.
+    expect(preview.match(/@font-face/g)).toHaveLength(textFonts.length - 2);
     expect(preview).not.toMatch(/font-weight: (?!400;)|font-style: italic/);
     expect(document.getElementById("roamstudio-fonts")!.textContent).toBe(page);
 
     // Closed without a choice: only what the theme and the settings use.
     click(q(".roamstudio-font-button", setting("rs-font-main")));
     expect(document.querySelector(".roamstudio-fonts-preview")).toBeNull();
-    expect(declaredFonts()).toEqual(["Lato", "Roboto Mono"]);
+    expect(declaredFonts()).toEqual(["Hanken Grotesk", "Lato", "Roboto Mono"]);
 
     // The code menu loads the code fonts, and a choice leaves only the chosen one.
     click(q(".roamstudio-font-button", setting("rs-font-code")));
-    expect(declaredFonts()).toEqual([...new Set([...CODE_FONTS.flatMap((o) => o.font ?? []), "Lato", "Roboto Mono"])].sort());
+    expect(declaredFonts()).toEqual([...new Set([...CODE_FONTS.flatMap((o) => o.font ?? []), "Hanken Grotesk", "Lato", "Roboto Mono"])].sort());
     click(qa(".roamstudio-font-menu [role=menuitem]").find((i) => i.textContent === "Inconsolata")!);
     expect(document.querySelector(".roamstudio-fonts-preview")).toBeNull();
-    expect(declaredFonts()).toEqual(["Inconsolata", "Lato", "Roboto Mono"]);
+    expect(declaredFonts()).toEqual(["Hanken Grotesk", "Inconsolata", "Lato", "Roboto Mono"]);
   });
 
   it("adds no stylesheet for a font menu whose fonts the page holds already", () => {
@@ -237,7 +254,7 @@ describe("settings panel", () => {
     expect(q(".roamstudio-setting__description", setting("rs-font-main")).textContent).toContain("come from your device");
     click(q(".roamstudio-font-button", setting("rs-font-main")));
     const text = qa(".roamstudio-font-menu [role=menuitem]");
-    expect(text.map((i) => i.textContent)).toEqual(["Theme default", "Avenir Next, Nunito Sans", "iA Writer Quattro S", "Ibarra Real Nova", "Inter", "Karla", "Lato", "Nunito Sans", "System font stack"]);
+    expect(text.map((i) => i.textContent)).toEqual(["Theme default", "Avenir Next, Nunito Sans", "Hanken Grotesk", "iA Writer Quattro S", "Ibarra Real Nova", "Inter", "Karla", "Lato", "Nunito Sans", "System font stack"]);
     click(text.find((i) => i.textContent === "Karla")!);
     expect(settingsCss()).toContain("--rs-font-main: Karla, sans-serif;");
     expect(q(".roamstudio-font-button", setting("rs-font-main")).textContent).toBe("Karla");
@@ -248,9 +265,9 @@ describe("settings panel", () => {
     expect(textElement(code.find((i) => i.textContent === "Fira Code")!).style.fontFamily).toContain("Fira Code");
     click(code.find((i) => i.textContent === "SF Mono, Monaco, Inconsolata")!);
     expect(settingsCss()).toContain('--rs-font-code: "SF Mono", "Monaco", "Inconsolata"');
-    // Kronberg's own Roboto Mono, Octarine's Karla and the SF Mono choice's Inconsolata, and nothing else.
+    // Kronberg's own Hanken Grotesk and Roboto Mono, Octarine's Karla and the SF Mono choice's Inconsolata, and nothing else.
     const fonts = document.getElementById("roamstudio-fonts")?.textContent ?? "";
-    expect([...fonts.matchAll(/font-family: "([^"]+)";/g)].map((m) => m[1]).filter((f, i, all) => all.indexOf(f) === i)).toEqual(["Inconsolata", "Roboto Mono", "Karla"]);
+    expect([...fonts.matchAll(/font-family: "([^"]+)";/g)].map((m) => m[1]).filter((f, i, all) => all.indexOf(f) === i)).toEqual(["Inconsolata", "Roboto Mono", "Karla", "Hanken Grotesk"]);
   });
 
   it("switches modules from their group", () => {

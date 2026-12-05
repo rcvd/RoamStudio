@@ -87,6 +87,10 @@ describe("module loader", () => {
 
   it("uses the active theme's default icon set while no icon theme is stored", () => {
     expect(enabledModules(lookup({ "rs-theme": "Octarine" }))).toEqual(["icons-lucide"]);
+    // Kronberg's default is Phosphor, in the regular weight (the theme names no other).
+    expect(enabledModules(lookup({ "rs-theme": "Kronberg" }))).toEqual(["icons-phosphor-regular"]);
+    expect(enabledModules(lookup({ "rs-theme": "Kronberg", "rs-date-icon": true }))).toEqual(["icons-phosphor-regular", "date-icon-phosphor-regular"]);
+    expect(enabledModules(lookup({ "rs-theme": "Kronberg", "rs-icon-theme": "blueprint" }))).toEqual([]);
     expect(enabledModules(lookup({ "rs-theme": "Octarine", "rs-date-icon": true }))).toEqual(["icons-lucide", "date-icon-lucide"]);
     expect(enabledModules(lookup({ "rs-theme": "Octarine", "rs-icon-theme": "blueprint", "rs-date-icon": true }))).toEqual(["date-icon"]);
     expect(enabledModules(lookup({ "rs-theme": "Octarine", "rs-icon-theme": "phosphor" }))).toEqual(["icons-phosphor-regular"]);

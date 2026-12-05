@@ -5,7 +5,9 @@
   "craft": {},
   "everforest": {},
   "gruvbox": {},
-  "kronberg": {},
+  "kronberg": {
+    "default": "phosphor"
+  },
   "minimal": {},
   "octarine": {
     "default": "lucide"
