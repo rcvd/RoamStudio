@@ -57,11 +57,14 @@ Choose a theme in the extension's settings in Roam Depot:
 | Octarine | ![Octarine on Roam's help graph, light](screenshots/theme-octarine-light.png) | ![Octarine on Roam's help graph, dark](screenshots/theme-octarine-dark.png) |
 | Octarine, Rosepine Dawn and Dracula | ![Octarine's Rosepine Dawn theme, light](screenshots/theme-octarine-rosepine-dawn-light.png) | ![Octarine's Dracula theme, dark](screenshots/theme-octarine-dracula-dark.png) |
 | Kronberg | ![Kronberg on Roam's help graph, light](screenshots/theme-kronberg-light.png) | ![Kronberg on Roam's help graph, dark](screenshots/theme-kronberg-dark.png) |
+
+Some themes have settings of their own, in Theme & Appearance:
+
 - **Gruvbox style:** Gruvbox (the default) or Obsidian, shown while Gruvbox is the theme.
 - **Gruvbox contrast:** hard, medium (the default) or soft. It sets the main background and only applies to Gruvbox in the Gruvbox style; the Obsidian style has its own backgrounds, and a stored contrast applies again when you switch back.
 - **Everforest contrast:** hard, medium (the default) or soft. It sets Everforest's background tones and only applies to Everforest.
-- **Octarine light theme, Octarine dark theme**: Octarine's color themes for Light and Dark, shown while Octarine is the theme.
 - **Minimal light scheme, Minimal dark scheme, Minimal light contrast, Minimal dark contrast** (and **Colorful headings** under Headings): Minimal's options, shown while Minimal is the theme. A heading color you set yourself wins over the colorful one.
+- **Octarine light theme, Octarine dark theme:** Octarine's color themes for Light and Dark, shown while Octarine is the theme.
 
 These settings take effect at once, and the Auto, Dark and Light modes work the same for every theme.
 
