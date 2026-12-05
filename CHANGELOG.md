@@ -4,6 +4,38 @@
 
 - Every font a theme uses can be chosen with every other theme. **Font family** and **Heading font** also offer **Karla** (Octarine's font) and **Nunito Sans** on its own (Bear's; before, only behind Avenir Next). **Code font** also offers **Fira Code** (Roam's own code-block font, which Blueprint and the color-scheme themes show) and **SF Mono, Monaco, Inconsolata** (Things' code fonts: SF Mono or Monaco on devices that have them, else the embedded Inconsolata). The settings' descriptions say which choices depend on your device's fonts. No font was added to the extension: Karla, Nunito Sans and Inconsolata were already embedded for their themes, and Fira Code comes with Roam.
 
+## 2.3.0 — 2026-12-05
+
+- **Octarine** is a new theme, after the Octarine notes app, with all 36 of its color themes: **Octarine light theme** offers its 13 light themes and **Octarine dark theme** its 23 dark ones (Theme & Appearance, shown while Octarine is the theme). Karla for text, headings and the interface, Roboto Mono for code, 16px text at a 28px line height in an 808px column, bold headings with tight letter spacing, violet tags and page links with a dotted underline, blue underlined external links, Octarine's violet highlight and quotes on a gray panel. Where a theme's text, link, accent or button color is too faint to read at 4.5:1 in Roam, the theme uses a slightly darker or lighter shade of it.
+- **Kronberg** is a new theme, inspired by Dieter Rams' work for Braun: a warm off-white page with light gray sidebars in Light, warm charcoal in Dark, and color only where something happens. Page links have a thin signal-orange underline, done tasks and the focused bullet an orange box, highlights are pale yellow, tag and date chips a quiet gray. Inter for text, Roboto Mono for code, 15px text on a 24px rhythm.
+- The **Query Builder** plugin follows the theme, in every theme and in Light, Dark and Auto: the query editor, the results table, the Kanban, the Layout, Filters and Column Views popovers, the column filter, the results menu and the Share Data dialog. Before, its strips, cards and inline colors kept the plugin's own light grays in every mode.
+- In Quattro, Craft and Things, the buttons of Roam's window links and the Pomodoro timer show each state in its own color (this window, a suggested window, a running timer, a break), as in every other theme; the themes' general button rules had painted all states alike.
+- A disabled text input looks disabled in forced Light too (every theme); there it looked like an enabled one.
+- The date icon sits centered in the breadcrumbs of a block's references; it sat 2.5px above the text.
+- In Roam's settings (Data & Backups), the note that the browser does not support local file storage takes the theme's warning color (every theme); Roam's amber read 2.1:1 on dark dialogs.
+
+## 2.2.0 — 2026-12-04
+
+- Gruvbox has a second style. **Gruvbox style** (Theme & Appearance, shown while Gruvbox is the theme) switches it to **Obsidian**, the look of the Obsidian theme "Obsidian gruvbox": a hard-contrast page next to tinted sidebars and top bar, red, yellow and green headings, orange links, aqua tag pills, yellow bold and italic text and a yellow highlighter. Gruvbox keeps Blueprint's fonts, sizes and spacing, and your own settings still win. Where one of the style's colors is too faint to read at 4.5:1 in Roam, it uses a slightly darker or lighter shade of it. **Gruvbox contrast** applies only in the Gruvbox style; a stored contrast comes back when you switch back.
+- In Craft, Quattro and Things, the ↗ arrow also follows a bare URL, not only a `[text](url)` link.
+
+## 2.1.0 — 2026-11-29
+
+- **Catppuccin** is a new theme: the Catppuccin color scheme, Latte in Light and Mocha in Dark.
+- **Everforest** is a new theme: the Everforest color scheme, its Light and Dark variants. **Everforest contrast** (Theme & Appearance, shown while Everforest is the theme) sets its background tones: hard, medium or soft. Body text in Dark is a lighter shade of Everforest's beige, so it stays readable in Roam.
+- **Solarized** is a new theme: Solarized Light in Light, Solarized Dark in Dark. Body text uses Solarized's emphasized tone and muted text its body tone, one step stronger than in editors, so Roam's text stays readable.
+- **Minimal** is a new theme, after kepano's Minimal theme for Obsidian: the system font, a centered reading column of 40rem, gray sidebars, outlined tag pills, round checkboxes and a muted blue-gray accent. Like Minimal it offers six color schemes (Default, macOS, Flexoki, Notion, Atom and Ayu), chosen separately for Light and Dark, a background contrast per mode (Low contrast, All white or High contrast in Light; Low contrast or True black in Dark) and **Colorful headings**. These settings show while Minimal is the theme.
+- **Bear** is a new theme, after the Bear note app's default themes: Red Graphite in Light, Dark Graphite in Dark. Red links and bullets and a dark left sidebar in Light, blue in Dark, gray tag pills, Bear's green highlight, Nunito Sans for text and Roboto Mono for code, 15px text at line height 1.5 in a column of Bear's width.
+- In the five new themes, a color that would be too faint to read in Roam is replaced by a slightly darker or lighter shade of it: every element is at least as legible as in Blueprint.
+- **Line width** (Typography) limits the page and the daily notes to a centered column in every theme: narrow (34rem), medium (40rem), wide (50rem) or full. Minimal uses medium; every other theme the full width.
+- Faster in every theme: opening a dialog or the command palette, or moving the cursor into a block with many children, no longer makes the browser restyle everything below the element whose class changed (with a dialog, that was the whole page).
+- Roam's new window links (the bar, the buttons and the dialog for pages that are open in other windows), the agent chat's fork button and the desk's flying tile follow the theme, in Light and Dark.
+- Placeholders in Roam's inputs and the "Untitled" page title take the theme's placeholder color, and the agent run cards in the top bar have their background again; browsers had dropped the rules for both.
+- The Pomodoro timer is legible in every state and theme and has no background or frame: a running timer is red, a break and a finished timer green, icon and text alike. In Dark, its red had read as low as 1.4:1 on the timer's tint.
+- The top bar has a 1px line along its lower edge, like the edge the sidebars have along the page. Quattro, Craft and Minimal keep their own line.
+- In Quattro, Craft and Things, clicking a page title no longer makes it jump: the title keeps its line height and margins while it is edited.
+- The agent chat's headings keep Roam's size in forced Light too; there the heading size setting had enlarged them.
+
 ## 2.0.0 — 2026-11-28
 
 - Roam's logo at the bottom of the left sidebar takes the wordmark's color in every theme and mode. Its white image vanished on the light sidebars of Blueprint and Gruvbox, and in Quattro, Craft and Things it was a different gray than the wordmark.
