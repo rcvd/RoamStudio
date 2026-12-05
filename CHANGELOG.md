@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- In **Minimal**, Roam's controls look like Obsidian's with Minimal. Buttons are flat, without a ring or a gradient. Text fields have a flat line, an 8px radius and a gray focus ring instead of the accent glow; search fields are pills. Dropdowns look like buttons. Switches, checkboxes and radio buttons take Minimal's colors, and checkboxes are round like the task checkboxes in the text. The selected tab of the settings dialog is gray instead of accent-tinted. Neutral tags are outlined pills, keys and the command palette's shortcuts are flat. Plain toasts are near-black like Minimal's notices. Popovers and dialogs take Obsidian's soft shadows, and a dialog dims the page with Minimal's veil. Callouts are rounded, and block callouts lose the bar at their left. The date picker marks today in the accent and the open day in gray. Every color scheme and contrast level follows.
+
 ## 2.4.0 — 2026-12-05
 
 - In **Octarine**, the icon theme defaults to **Lucide**, the icon set the Octarine app uses. The icon theme's choice is now **Theme default** until you pick one: Lucide in Octarine, Roam's BlueprintJS icons in every other theme. An icon theme you choose, BlueprintJS included, stays under every theme.
