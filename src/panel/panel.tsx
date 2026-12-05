@@ -15,6 +15,7 @@ import { SETTING_OPEN_GROUPS } from "../constants";
 import { GROUPS, isDefault, type ChoiceSetting, type Group, type Option, type Setting } from "../settings/schema";
 import type { SettingsStore } from "../settings/store";
 import { ColorControl } from "./color";
+import { resetProbes } from "./probe";
 import { GroupSample } from "./sample";
 import { TransferRow } from "./transfer";
 
@@ -67,6 +68,13 @@ function useFullWidthRow(ref: React.RefObject<HTMLDivElement>) {
 
 export function SettingsPanel({ store }: { store: SettingsStore }) {
   useStoreVersion(store);
+  // A panel that opens reads the theme's colors anew: the page's own CSS (roam/css,
+  // another extension) may have changed while it was closed.
+  const opened = useRef(false);
+  if (!opened.current) {
+    opened.current = true;
+    resetProbes();
+  }
   const ref = useRef<HTMLDivElement>(null);
   useFullWidthRow(ref);
   const open = openGroups(store);

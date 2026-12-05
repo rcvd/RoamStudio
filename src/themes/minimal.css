@@ -1,4 +1,3 @@
-@charset "UTF-8";
 /*! Minimal theme for Obsidian, Copyright (c) 2020-2026 Stephan Ango (@kepano). Licensed under the MIT license: https://github.com/kepano/obsidian-minimal/blob/master/LICENSE. Values captured from Minimal 9.1.4 in Obsidian 1.15.1. */
 /* stylelint-disable @blueprintjs/no-color-literal */
 .rm-agent-chat-send-kbd {
@@ -762,7 +761,7 @@ textarea {
 
 /* No focus outlines. The style is important too: `outline-style: auto` draws the
    browser's focus ring even at width 0, and Gruvbox reproduces BlueprintJS's
-   `:focus { outline: … auto 2px }` after this rule. (Also fixes Safari.) */
+   `:focus { outline: ... auto 2px }` after this rule. (Also fixes Safari.) */
 *:focus {
   outline-width: 0 !important;
   outline-style: solid !important;
@@ -1106,7 +1105,7 @@ textarea.zr-text-input {
   font-style: normal;
   font-weight: 400;
   line-height: 23px;
-  content: "⏲";
+  content: "\23f2 ";
   color: currentColor;
   margin-right: 3px;
 }
@@ -1123,7 +1122,7 @@ textarea.zr-text-input {
   font-style: normal;
   font-weight: 400;
   line-height: 23px;
-  content: "✓";
+  content: "\2713 ";
   float: right;
   margin-left: 3px;
   color: currentColor;
@@ -2046,7 +2045,7 @@ textarea.roamstudio-import-dialog__text {
   max-height: 90lvh;
 }
 
-/* The :has() paths are anchored (`> span > span > …`), matching where Roam renders
+/* The :has() paths are anchored (`> span > span > ...`), matching where Roam renders
    the tweet's link (sub) and the loaded tweet, so each block checks one path instead of
    searching its whole subtree; on the block (a class subject) they run per block, not
    per span (blueprint/no-expensive-selectors). Measured while navigating blocks they
@@ -16193,7 +16192,7 @@ html.bp3-dark {
   color: #ffffff;
 }
 
-.bp3-dark .ͼ2 .cm-selectionBackground {
+.bp3-dark .\37c 2 .cm-selectionBackground {
   background-color: var(--minimal-dark-gray4);
 }
 
@@ -20471,7 +20470,7 @@ html.bp3-dark {
   :where(html:not(.bp3-light)) .roam-body .roam-app h1 {
     color: #ffffff;
   }
-  :where(html:not(.bp3-light)) .ͼ2 .cm-selectionBackground {
+  :where(html:not(.bp3-light)) .\37c 2 .cm-selectionBackground {
     background-color: var(--minimal-dark-gray4);
   }
   :where(html:not(.bp3-light)) .block-highlight-grey {

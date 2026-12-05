@@ -4,6 +4,8 @@ import extension from "../src/index";
 import { previewFonts } from "../src/components/fonts";
 import { CSS_CLASS_ICON } from "../src/constants";
 import { contrastWarnings } from "../src/panel/color";
+import { probedTokens } from "../src/panel/probe";
+import * as colorValue from "../src/settings/color-value";
 import { CODE_FONTS, TEXT_FONTS } from "../src/settings/schema";
 import { change, chooseTheme, click, group, header, load, q, qa, setting, settingsCss } from "./helpers";
 
@@ -329,6 +331,77 @@ describe("color picker", () => {
     expect(contrastWarnings({ light: "#9f1239", dark: "#fecdd3" }, background)).toEqual([]);
     current = load({ "rs-page-link-color": "yellow-500" });
     expect(settingsCss()).toContain("--rs-page-link-color: #eab308;");
+  });
+});
+
+describe("color picker cost", () => {
+  /** Counts the computed-style reads of probe elements; jsdom computes no theme CSS. */
+  function countProbeReads() {
+    const counter = { reads: 0 };
+    const real = window.getComputedStyle;
+    vi.spyOn(window, "getComputedStyle").mockImplementation((el: Element, pseudo?: string | null) => {
+      const style = real(el, pseudo);
+      const wrapper = el.closest(".roamstudio-probe > div");
+      if (!wrapper) return style;
+      counter.reads++;
+      return { ...style, getPropertyValue: () => (wrapper.classList.contains("bp3-dark") ? "rgb(32, 43, 51)" : "rgb(245, 248, 250)") } as CSSStyleDeclaration;
+    });
+    return counter;
+  }
+  const ONE_READING = probedTokens().length * 2;
+
+  it("reads the theme's colors once, however often the panel renders", () => {
+    const counter = countProbeReads();
+    // A customized color: there is a settings stylesheet, and a contrast warning to compute.
+    current = load({ "rs-page-link-color": "yellow-500", "rs-tag-color": "accent" });
+    for (const id of ["headings", "links", "tags", "dates"]) click(header(id));
+    expect(qa(".roamstudio-color")).toHaveLength(17);
+    // One reading of the theme's own values and one of the page's, for all 17 controls.
+    expect(counter.reads).toBe(2 * ONE_READING);
+    // Renders that change nothing the probes read: groups opened and closed.
+    click(header("blocks"));
+    click(header("typography"));
+    click(header("typography"));
+    expect(counter.reads).toBe(2 * ONE_READING);
+    // A module changes what the theme paints: both readings are taken once more.
+    click(q("input", setting("rs-module-done")));
+    click(header("blocks"));
+    expect(counter.reads).toBe(4 * ONE_READING);
+    // A color chosen: the page's values are read again, the theme's own are kept.
+    click(q(".roamstudio-color__button", setting("rs-h1-color")));
+    click(qa(".roamstudio-color-popover .roamstudio-swatch").find((s) => s.getAttribute("aria-label")?.startsWith("emerald 800"))!);
+    expect(counter.reads).toBe(5 * ONE_READING);
+  });
+
+  it("reads the theme's colors again after a theme change", () => {
+    const counter = countProbeReads();
+    current = load();
+    click(header("links"));
+    expect(counter.reads).toBe(ONE_READING);
+    chooseTheme("Gruvbox");
+    expect(counter.reads).toBe(2 * ONE_READING);
+    expect(document.querySelector(".roamstudio-probe")).toBeNull();
+  });
+
+  it("reads the theme's colors anew when the panel is opened again", () => {
+    const counter = countProbeReads();
+    current = load();
+    click(header("links"));
+    expect(counter.reads).toBe(ONE_READING);
+    current.unmount();
+    current.render();
+    expect(counter.reads).toBe(2 * ONE_READING);
+  });
+
+  it("builds a picker's swatches only while it is open", () => {
+    const built = vi.spyOn(colorValue, "colorPair");
+    current = load();
+    for (const id of ["headings", "links", "tags", "dates"]) click(header(id));
+    click(header("blocks"));
+    // 17 closed pickers, rendered several times: no swatch grid yet.
+    expect(built).not.toHaveBeenCalled();
+    click(q(".roamstudio-color__button", setting("rs-tag-color")));
+    expect(built).toHaveBeenCalledTimes(18 * 7);
   });
 });
 

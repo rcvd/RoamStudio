@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -14,13 +14,13 @@ const baseConfig = require("../webpack.config.js") as webpack.Configuration;
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 const fixtureCss = here("fixtures/tricky.css");
 
-function bundle(entry: string, outDir: string): Promise<void> {
+function bundle(entry: string, outDir: string, mode: "none" | "production" = "none"): Promise<void> {
   return new Promise((done, fail) => {
     webpack(
       {
         ...baseConfig,
         entry,
-        mode: "none",
+        mode,
         // CommonJS output so the test can load the bundle with require();
         // the module rules under test are the real ones.
         output: { filename: "bundle.js", path: outDir, library: { type: "commonjs2" } },
@@ -42,6 +42,27 @@ describe("compiled CSS is embedded unchanged", () => {
     const output = require(join(outDir, "bundle.js")) as { default: string };
     expect(output.default).toBe(readFileSync(fixtureCss, "utf8"));
   }, 30_000);
+
+  it("the minified bundle holds only ASCII and keeps every string's characters", async () => {
+    const outDir = mkdtempSync(join(tmpdir(), "rs-embed-"));
+    await bundle(here("fixtures/non-ascii-entry.ts"), outDir, "production");
+    const source = readFileSync(join(outDir, "bundle.js"), "utf8");
+    // eslint-disable-next-line no-control-regex
+    expect(source).not.toMatch(/[^\x00-\x7f]/);
+    const output = require(join(outDir, "bundle.js")) as { css: string; label: string };
+    expect(output.css).toBe(readFileSync(fixtureCss, "utf8"));
+    expect(output.label).toBe("Choose a file\u2026 1\u20133 Frapp\u00e9");
+  }, 30_000);
+
+  it("every compiled stylesheet the bundle embeds holds only ASCII", () => {
+    for (const dir of ["themes", "modules", "fonts"]) {
+      for (const name of readdirSync(here(`../src/${dir}`)).filter((file) => file.endsWith(".css"))) {
+        // eslint-disable-next-line no-control-regex
+        const other = readFileSync(here(`../src/${dir}/${name}`), "utf8").match(/[^\x00-\x7f]/);
+        expect(other && `${dir}/${name}: ${other[0]}`).toBeNull();
+      }
+    }
+  });
 
   it("onload injects the default theme's CSS (Quattro) exactly as compiled", () => {
     extension.onload({ extensionAPI: { settings: { get: () => null, set: () => undefined } } });

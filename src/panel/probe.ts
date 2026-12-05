@@ -5,6 +5,13 @@
  * `color-scheme`), and getComputedStyle reads the result. The color picker uses
  * this for the "Theme default" and "Theme accent" swatches and for the contrast
  * warning's background, so they show the theme's actual colors, not placeholders.
+ *
+ * Reading is the costly part. The theme's own value is read with the user's
+ * settings stylesheet switched off, and switching a stylesheet of `:root` custom
+ * properties off and on makes the browser restyle the whole document, twice. So a
+ * reading takes every token at once, in one container and under one switch, and is
+ * kept until the page's state changes: the panel renders on every store change and
+ * asks for several pairs per color control each time.
  */
 
 import { SETTINGS_STYLE_ID } from "../constants";
@@ -46,30 +53,87 @@ function target(root: Element): Element {
   return el;
 }
 
+/** One reading of every probe, and the state of the page it was taken in. */
+interface Reading {
+  state: string;
+  pairs: Map<string, Pair>;
+}
+
+/** The latest readings: the theme's own values, and what the page paints with the user's settings. */
+let themeReading: Reading | null = null;
+let pageReading: Reading | null = null;
+/** Counts what the extension changes outside `<html>`'s classes: the theme's stylesheet and the modules. */
+let epoch = 0;
+
+/**
+ * Drops the readings. The extension calls this when it changes what a theme paints
+ * (the theme, its options, the modules, the appearance); the classes on `<html>`,
+ * the system's color scheme and the settings stylesheet's text are compared on
+ * every reading anyway.
+ */
+export function resetProbes(): void {
+  epoch++;
+  themeReading = null;
+  pageReading = null;
+}
+
+/** What the theme's values depend on besides its stylesheet: the extension's classes on `<html>` and the system's scheme. */
+function pageState(): string {
+  const classes = [...document.documentElement.classList].filter((c) => c === "bp3-dark" || c === "bp3-light" || c.startsWith("roamstudio-"));
+  const dark = typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  return `${epoch}|${classes.join(" ")}|${dark ? "dark" : "light"}`;
+}
+
+/**
+ * Reads every probe in one container: one insertion, one style recalculation, and,
+ * with a settings stylesheet to switch off, one pair of switches for all of them.
+ */
+function readAll(settings: CSSStyleSheet | null): Map<string, Pair> {
+  const tokens = Object.keys(PROBES);
+  const host = document.createElement("div");
+  host.className = "roamstudio-probe";
+  host.setAttribute("aria-hidden", "true");
+  host.style.cssText = "position: absolute; visibility: hidden; pointer-events: none; left: -10000px; top: 0;";
+  // Each token has its own two wrappers, so no probe's markup is another's sibling.
+  host.innerHTML = tokens.map((token) => `<div class="bp3-light" style="color-scheme: light">${PROBES[token].html}</div><div class="bp3-dark" style="color-scheme: dark">${PROBES[token].html}</div>`).join("");
+  document.body.appendChild(host);
+  // The theme's own values: the user's settings stylesheet is switched off for the
+  // reading, which is synchronous, so the page never renders without it.
+  if (settings) settings.disabled = true;
+  try {
+    const pairs = new Map<string, Pair>();
+    tokens.forEach((token, i) => {
+      const read = (wrapper: Element) => getComputedStyle(target(wrapper)).getPropertyValue(PROBES[token].property).trim();
+      pairs.set(token, { light: read(host.children[2 * i]), dark: read(host.children[2 * i + 1]) });
+    });
+    return pairs;
+  } finally {
+    if (settings) settings.disabled = false;
+    host.remove();
+  }
+}
+
+/** The current reading, taken again only when the page's state changed. */
+function reading(ignoreSettings: boolean): Map<string, Pair> {
+  const style = document.getElementById(SETTINGS_STYLE_ID) as HTMLStyleElement | null;
+  const state = pageState();
+  // Without a settings stylesheet the page paints the theme's own values: one reading serves both.
+  if (ignoreSettings || !style?.sheet) {
+    if (themeReading?.state !== state) themeReading = { state, pairs: readAll(style?.sheet ?? null) };
+    return themeReading.pairs;
+  }
+  const withSettings = `${state}\n${style.textContent ?? ""}`;
+  if (pageReading?.state !== withSettings) pageReading = { state: withSettings, pairs: readAll(null) };
+  return pageReading.pairs;
+}
+
 /**
  * What the active theme (and the user's settings, unless `ignoreSettings`) paints
  * for a color token, in Light and in Dark, as computed `rgb()` strings.
  */
 export function probe(token: string, { ignoreSettings = false }: { ignoreSettings?: boolean } = {}): Pair | null {
-  const spec = PROBES[token];
-  if (!spec) return null;
-  const host = document.createElement("div");
-  host.className = "roamstudio-probe";
-  host.setAttribute("aria-hidden", "true");
-  host.style.cssText = "position: absolute; visibility: hidden; pointer-events: none; left: -10000px; top: 0;";
-  host.innerHTML = `<div class="bp3-light" style="color-scheme: light">${spec.html}</div><div class="bp3-dark" style="color-scheme: dark">${spec.html}</div>`;
-  document.body.appendChild(host);
-  // The theme's own value: the user's settings stylesheet is switched off for the
-  // reading, which is synchronous, so the page never renders without it.
-  const settings = ignoreSettings ? (document.getElementById(SETTINGS_STYLE_ID) as HTMLStyleElement | null)?.sheet : null;
-  if (settings) settings.disabled = true;
-  try {
-    const [light, dark] = [...host.children].map((w) => getComputedStyle(target(w)).getPropertyValue(spec.property).trim());
-    return { light, dark };
-  } finally {
-    if (settings) settings.disabled = false;
-    host.remove();
-  }
+  if (!PROBES[token]) return null;
+  return reading(ignoreSettings).get(token) ?? null;
 }
 
 /** Parses `rgb()`/`rgba()`/`#hex` into [r, g, b, a]. */

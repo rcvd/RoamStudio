@@ -80,6 +80,34 @@ function moveFocus(event: KeyboardEvent<HTMLDivElement>) {
   event.preventDefault();
 }
 
+/**
+ * The picker's swatches. A component of its own, so that they are built only while
+ * the popover is open: BlueprintJS mounts a popover's content when it opens, and the
+ * panel renders every color control on every store change.
+ */
+export function Swatches({ name, choice, onPick, onPreview }: { name: string; choice: ColorChoice | null; onPick: (c: ColorChoice | null) => void; onPreview: (c: ColorChoice | null) => void }) {
+  return (
+    <div className="roamstudio-swatches" onKeyDown={moveFocus} onMouseLeave={() => previewOnSamples(name, null)}>
+      <div className="roamstudio-swatches__row roamstudio-swatches__row--special">
+        <Swatch pair={pairOf(null, name)} label="Theme default" selected={choice === null} onPick={() => onPick(null)} onPreview={() => onPreview(null)} />
+        <span className="roamstudio-swatches__name">Theme default</span>
+        <Swatch pair={probe("accent")} label="Theme accent" selected={choice === ACCENT} onPick={() => onPick(ACCENT)} onPreview={() => onPreview(ACCENT)} />
+        <span className="roamstudio-swatches__name">Theme accent</span>
+      </div>
+      {FAMILIES.map((family) => (
+        <div className="roamstudio-swatches__row" key={family}>
+          <span className="roamstudio-swatches__family">{family}</span>
+          {PICKER_SHADES.map((shade) => {
+            const c = { family, shade };
+            const selected = choice !== null && choice !== ACCENT && choice.family === family && choice.shade === shade;
+            return <Swatch key={shade} pair={colorPair(c)} label={`${family} ${shade} (Dark: ${family} ${1000 - shade})`} selected={selected} onPick={() => onPick(c)} onPreview={() => onPreview(c)} />;
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function ColorControl({ setting, store }: { setting: ColorSetting; store: SettingsStore }) {
   const [open, setOpen] = useState(false);
   const name = token(setting);
@@ -104,27 +132,6 @@ export function ColorControl({ setting, store }: { setting: ColorSetting; store:
     setOpen(next);
   };
 
-  const content = (
-    <div className="roamstudio-swatches" onKeyDown={moveFocus} onMouseLeave={() => previewOnSamples(name, null)}>
-      <div className="roamstudio-swatches__row roamstudio-swatches__row--special">
-        <Swatch pair={pairOf(null, name)} label="Theme default" selected={choice === null} onPick={() => pick(null)} onPreview={() => preview(null)} />
-        <span className="roamstudio-swatches__name">Theme default</span>
-        <Swatch pair={probe("accent")} label="Theme accent" selected={choice === ACCENT} onPick={() => pick(ACCENT)} onPreview={() => preview(ACCENT)} />
-        <span className="roamstudio-swatches__name">Theme accent</span>
-      </div>
-      {FAMILIES.map((family) => (
-        <div className="roamstudio-swatches__row" key={family}>
-          <span className="roamstudio-swatches__family">{family}</span>
-          {PICKER_SHADES.map((shade) => {
-            const c = { family, shade };
-            const selected = choice !== null && choice !== ACCENT && choice.family === family && choice.shade === shade;
-            return <Swatch key={shade} pair={colorPair(c)} label={`${family} ${shade} (Dark: ${family} ${1000 - shade})`} selected={selected} onPick={() => pick(c)} onPreview={() => preview(c)} />;
-          })}
-        </div>
-      ))}
-    </div>
-  );
-
   return (
     <span className="roamstudio-color">
       {warnings.length > 0 && (
@@ -132,7 +139,7 @@ export function ColorControl({ setting, store }: { setting: ColorSetting; store:
           <Icon className="roamstudio-color__warning" icon="warning-sign" intent="warning" title={`Low contrast: ${warnings.join(", ")}`} />
         </Tooltip>
       )}
-      <Popover content={content} position="bottom-right" isOpen={open} onInteraction={interact} popoverClassName="roamstudio-color-popover">
+      <Popover content={<Swatches name={name} choice={choice} onPick={pick} onPreview={preview} />} position="bottom-right" isOpen={open} onInteraction={interact} popoverClassName="roamstudio-color-popover">
         <Button className="roamstudio-color__button" small rightIcon="caret-down" text={label} icon={<span className="roamstudio-swatch roamstudio-swatch--inline" aria-hidden="true"><span className="roamstudio-swatch__light" style={{ background: pair?.light }} /><span className="roamstudio-swatch__dark" style={{ background: pair?.dark }} /></span>} />
       </Popover>
     </span>

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The settings panel no longer stalls in the groups with color settings (Headings, Links, Tags, Dates). With a customized color, every change in the panel took most of a second on a large page, because the panel read the theme's own colors again for each color setting.
+- The extension needs about 35 MB less memory once it is loaded. Nothing looks different.
 - The font menus (**Font family**, **Heading font**, **Code font**) show every font's name in that font. Inside Roam every entry showed in the interface font: Roam and the themes set a font on every `div`, and the menu wraps each entry's text in one. Fonts that are embedded but not in use (Lato in Kronberg, say) show too: while a menu is open, the extension loads one regular face of each of them (about 220 KB at most), and removes them when the menu closes.
 - Every font a theme uses can be chosen with every other theme. **Font family** and **Heading font** also offer **Karla** (Octarine's font) and **Nunito Sans** on its own (Bear's; before, only behind Avenir Next). **Code font** also offers **Fira Code** (Roam's own code-block font, which Blueprint and the color-scheme themes show) and **SF Mono, Monaco, Inconsolata** (Things' code fonts: SF Mono or Monaco on devices that have them, else the embedded Inconsolata). The settings' descriptions say which choices depend on your device's fonts. No font was added to the extension: Karla, Nunito Sans and Inconsolata were already embedded for their themes, and Fira Code comes with Roam.
 

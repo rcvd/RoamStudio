@@ -37,6 +37,18 @@ module.exports = {
     outputModule: true,
   },
   mode: "production",
+  optimization: {
+    // The bundle holds only ASCII: the minifier writes any other character of the
+    // sources as an escape (`\u2026`). One character above U+00FF anywhere in the file
+    // makes the engine keep the whole source with two bytes per character, 19 MB
+    // more for this bundle (scripts/measure-bundle.mjs). The compiled CSS is ASCII
+    // already (scripts/ascii-css.mjs), so the embedded stylesheets stay byte for byte
+    // what is committed. `compress` is webpack's default for JavaScript, which this
+    // object replaces.
+    minimizeOptions: {
+      javascript: { compress: { passes: 2 }, format: { ascii_only: true } },
+    },
+  },
   // turns off warning about file size
   performance: {
     hints: false,
