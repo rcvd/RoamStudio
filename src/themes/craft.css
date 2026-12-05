@@ -40216,3 +40216,9 @@ span[style*="background-color: yellow"] {
   min-height: 30px;
   min-width: 30px;
 }
+
+.rm-file-card__overlay .bp3-button.bp3-minimal:not([class*=bp3-intent-]) .bp3-icon,
+.bp3-light .rm-file-card__overlay .bp3-button.bp3-minimal:not([class*=bp3-intent-]) .bp3-icon,
+.bp3-dark .rm-file-card__overlay .bp3-button.bp3-minimal:not([class*=bp3-intent-]) .bp3-icon {
+  color: #ffffff !important;
+}

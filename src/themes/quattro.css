@@ -40057,3 +40057,9 @@ code {
   color: light-dark(rgba(255, 255, 255, 0.85), rgba(26, 26, 26, 0.85));
   border-color: light-dark(rgba(255, 255, 255, 0.45), rgba(26, 26, 26, 0.45));
 }
+
+.rm-file-card__overlay .bp3-button.bp3-minimal:not([class*=bp3-intent-]) .bp3-icon,
+.bp3-light .rm-file-card__overlay .bp3-button.bp3-minimal:not([class*=bp3-intent-]) .bp3-icon,
+.bp3-dark .rm-file-card__overlay .bp3-button.bp3-minimal:not([class*=bp3-intent-]) .bp3-icon {
+  color: #ffffff !important;
+}
