@@ -36,6 +36,8 @@ Choose a theme in the extension's settings in Roam Depot:
 
   - **Bear**: after the Bear note app's default themes, Red Graphite in Light and Dark Graphite in Dark. Red links and bullets and a dark left sidebar in Light, blue in Dark, gray tag pills, Bear's green highlight, 15px text at line height 1.5 in a column of Bear's width. Its colors come from Bear 3.0.6's own theme files. Text and headings use Nunito Sans, since Bear's own typeface ships only inside Bear, and code Roboto Mono, as in Bear. Where Bear's red link color or its secondary gray is too faint to read at 4.5:1 in Roam, the theme uses a slightly darker shade.
 
+  - **Octarine**: after the Octarine notes app, with all 36 of its color themes. Karla for text, headings and the interface, Roboto Mono for code, 16px text at a 28px line height in an 808px column, bold headings with tight letter spacing, violet tags and page links with a dotted underline, blue underlined external links, Octarine's violet highlight and quotes on a gray panel. Like Octarine it lets you pick one of its 13 light themes (Light, Bright, Rose, Gruvbox Light, Ayu, Olive, Rosepine Dawn, Solarized, Synthwave Light, Vesper Light, Xcode Light, Catppuccin Latte, Forest Light) and one of its 23 dark themes (Dark, Dim, True Dark, Vesper, Vesper Dusk, Rosepine, Rosepine Moon, Gruvbox Dark, Ayu Dark, Monokai Pro and its Spectrum and Machine variants, Forest Dark, Xcode Dark, Midnight, Sunset and Dusk, Cyberpunk, Dracula, Synthwave, Catppuccin Mocha, Macchiato and Frappé). Its colors come from Octarine 0.60.1's own stylesheet. Where a theme's text, link, accent or button color is too faint to read at 4.5:1 in Roam, the theme uses a slightly darker or lighter shade of it.
+
   Quattro, Craft and Things reproduce the previous Roam Studio's themes. The fonts they bring (iA Writer, Roboto Mono, Inconsolata) are embedded, so they work offline.
 
 | | Light | Dark |
@@ -51,9 +53,12 @@ Choose a theme in the extension's settings in Roam Depot:
 | Minimal, Ayu | ![Minimal's Ayu scheme, light](screenshots/theme-minimal-ayu-light.png) | ![Minimal's Ayu scheme, dark](screenshots/theme-minimal-ayu-dark.png) |
 | Gruvbox, Obsidian style | ![Gruvbox's Obsidian style, light](screenshots/theme-gruvbox-obsidian-light.png) | ![Gruvbox's Obsidian style, dark](screenshots/theme-gruvbox-obsidian-dark.png) |
 | Bear | ![Bear on Roam's help graph, light](screenshots/theme-bear-light.png) | ![Bear on Roam's help graph, dark](screenshots/theme-bear-dark.png) |
+| Octarine | ![Octarine on Roam's help graph, light](screenshots/theme-octarine-light.png) | ![Octarine on Roam's help graph, dark](screenshots/theme-octarine-dark.png) |
+| Octarine, Rosepine Dawn and Dracula | ![Octarine's Rosepine Dawn theme, light](screenshots/theme-octarine-rosepine-dawn-light.png) | ![Octarine's Dracula theme, dark](screenshots/theme-octarine-dracula-dark.png) |
 - **Gruvbox style:** Gruvbox (the default) or Obsidian, shown while Gruvbox is the theme.
 - **Gruvbox contrast:** hard, medium (the default) or soft. It sets the main background and only applies to Gruvbox in the Gruvbox style; the Obsidian style has its own backgrounds, and a stored contrast applies again when you switch back.
 - **Everforest contrast:** hard, medium (the default) or soft. It sets Everforest's background tones and only applies to Everforest.
+- **Octarine light theme, Octarine dark theme**: Octarine's color themes for Light and Dark, shown while Octarine is the theme.
 - **Minimal light scheme, Minimal dark scheme, Minimal light contrast, Minimal dark contrast** (and **Colorful headings** under Headings): Minimal's options, shown while Minimal is the theme. A heading color you set yourself wins over the colorful one.
 
 These settings take effect at once, and the Auto, Dark and Light modes work the same for every theme.
@@ -61,6 +66,8 @@ These settings take effect at once, and the Auto, Dark and Light modes work the 
 Gruvbox is based on the [Gruvbox color scheme](https://github.com/morhetz/gruvbox) by Pavel Pertsev, MIT licensed. Its Obsidian style follows the Obsidian theme ["Obsidian gruvbox"](https://github.com/insanum/obsidian_gruvbox) by insanum (0.2.1, MIT licensed); its colors were captured from Obsidian 1.15.1 with the theme active, and Roam Studio is not affiliated with its author. Catppuccin is based on the [Catppuccin palette](https://github.com/catppuccin/palette) (v1.8.0), MIT licensed; where an official color is too faint to read as text in Roam, the theme uses a slightly darker or lighter shade of it. Everforest is based on the [Everforest color scheme](https://github.com/sainnhe/everforest) by sainnhe, MIT licensed, with the same treatment of faint colors. Solarized is based on [Solarized](https://ethanschoonover.com/solarized/) by Ethan Schoonover, MIT licensed, likewise.
 
 Minimal is based on the [Minimal theme for Obsidian](https://github.com/kepano/obsidian-minimal) by Stephan Ango (kepano), MIT licensed (Copyright © 2020-2026 Stephan Ango); its colors and sizes were captured from Minimal 9.1.4 in Obsidian 1.15.1. If you like it, consider [buying kepano a coffee](https://www.buymeacoffee.com/kepano).
+
+Octarine is inspired by [Octarine](https://octarine.app); Roam Studio's Octarine is not affiliated with or endorsed by Octarine's makers. The names of its color themes are Octarine's labels for its own themes. Its fonts, Karla and Roboto Mono, are under the SIL Open Font License, see `fonts/LICENSES/`.
 
 Bear is inspired by [Bear](https://bear.app) by Shiny Frog; Roam Studio's Bear is not affiliated with or endorsed by Shiny Frog, and "Bear" is their trademark. Its fonts, Nunito Sans and Roboto Mono, are under the SIL Open Font License, see `fonts/LICENSES/`.
 

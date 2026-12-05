@@ -13,6 +13,7 @@ import {
   CONTRASTS,
   CONTRAST_MEDIUM,
   MINIMAL_SCHEMES,
+  OCTARINE_SCHEMES,
   SETTING_APPEARANCE,
   SETTING_EVERFOREST_CONTRAST,
   SETTING_GRUVBOX_CONTRAST,
@@ -24,12 +25,15 @@ import {
   SETTING_MINIMAL_DARK_SCHEME,
   SETTING_MINIMAL_LIGHT_CONTRAST,
   SETTING_MINIMAL_LIGHT_SCHEME,
+  SETTING_OCTARINE_DARK_SCHEME,
+  SETTING_OCTARINE_LIGHT_SCHEME,
   SETTING_THEME,
   THEMES,
   THEME_DEFAULT,
   THEME_EVERFOREST,
   THEME_GRUVBOX,
   THEME_MINIMAL,
+  THEME_OCTARINE,
 } from "../constants";
 import { parseColorChoice } from "./color-value";
 
@@ -255,6 +259,11 @@ export const COLLAPSED_BULLETS: Option[] = [
 ];
 
 const onlyMinimal = (get: Lookup) => get(SETTING_THEME) === THEME_MINIMAL;
+const onlyOctarine = (get: Lookup) => get(SETTING_THEME) === THEME_OCTARINE;
+
+/** Octarine's light and dark themes, with Octarine's labels, in Octarine's order (themes/octarine-schemes.json). */
+export const OCTARINE_LIGHT_OPTIONS: Option[] = OCTARINE_SCHEMES.light;
+export const OCTARINE_DARK_OPTIONS: Option[] = OCTARINE_SCHEMES.dark;
 
 const MINIMAL_SCHEME_LABELS: Record<string, string> = { default: "Default", macos: "macOS", flexoki: "Flexoki", notion: "Notion", atom: "Atom", ayu: "Ayu" };
 /** Gruvbox's styles (openspec gruvbox-obsidian-style). */
@@ -307,6 +316,12 @@ export const GROUPS: Group[] = [
         }),
         choice(SETTING_MINIMAL_DARK_CONTRAST, "Minimal dark contrast", "Background contrast in Dark: Default, Low contrast or True black.", MINIMAL_DARK_CONTRAST_OPTIONS, { kind: "theme-option" }, {
           control: "segmented", themeDefault: false, fallback: "default", visible: onlyMinimal,
+        }),
+        choice(SETTING_OCTARINE_LIGHT_SCHEME, "Octarine light theme", "Octarine's color theme in Light.", OCTARINE_LIGHT_OPTIONS, { kind: "theme-option" }, {
+          themeDefault: false, fallback: OCTARINE_SCHEMES.defaults.light, visible: onlyOctarine,
+        }),
+        choice(SETTING_OCTARINE_DARK_SCHEME, "Octarine dark theme", "Octarine's color theme in Dark.", OCTARINE_DARK_OPTIONS, { kind: "theme-option" }, {
+          themeDefault: false, fallback: OCTARINE_SCHEMES.defaults.dark, visible: onlyOctarine,
         }),
         choice(SETTING_ICON_THEME, "Icon theme", "Icons in the top bar, sidebars and menus.", ICON_THEMES, { kind: "icon-theme" }, { themeDefault: false, fallback: "blueprint" }),
       ],

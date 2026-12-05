@@ -1,3 +1,4 @@
+import octarineSchemes from "./themes/octarine-schemes.json";
 export const SETTING_APPEARANCE = "rs-appearance";
 
 export const STYLE_ELEMENT_ID = "roamstudio-theme";
@@ -41,7 +42,8 @@ export const THEME_EVERFOREST = "Everforest";
 export const THEME_SOLARIZED = "Solarized";
 export const THEME_MINIMAL = "Minimal";
 export const THEME_BEAR = "Bear";
-export const THEMES = [THEME_QUATTRO, THEME_CRAFT, THEME_THINGS, THEME_BLUEPRINT, THEME_GRUVBOX, THEME_CATPPUCCIN, THEME_EVERFOREST, THEME_SOLARIZED, THEME_MINIMAL, THEME_BEAR] as const;
+export const THEME_OCTARINE = "Octarine";
+export const THEMES = [THEME_QUATTRO, THEME_CRAFT, THEME_THINGS, THEME_BLUEPRINT, THEME_GRUVBOX, THEME_CATPPUCCIN, THEME_EVERFOREST, THEME_SOLARIZED, THEME_MINIMAL, THEME_BEAR, THEME_OCTARINE] as const;
 /** The theme of a fresh install. */
 export const THEME_DEFAULT = THEME_QUATTRO;
 
@@ -72,6 +74,11 @@ export const MINIMAL_SCHEMES = ["default", "macos", "flexoki", "notion", "atom",
 export const MINIMAL_LIGHT_CONTRASTS = ["default", "tonal", "white", "contrast"] as const;
 export const MINIMAL_DARK_CONTRASTS = ["default", "tonal", "black"] as const;
 
+/** Octarine's light and dark theme (openspec octarine-theme): Octarine's own theme ids, from the generated list. */
+export const SETTING_OCTARINE_LIGHT_SCHEME = "rs-octarine-light-scheme";
+export const SETTING_OCTARINE_DARK_SCHEME = "rs-octarine-dark-scheme";
+export const OCTARINE_SCHEMES: { defaults: { light: string; dark: string }; light: { value: string; label: string }[]; dark: { value: string; label: string }[] } = octarineSchemes;
+
 /** A setting that sets a class on `<html>` while its theme is active. */
 export interface ThemeOption {
   key: string;
@@ -81,12 +88,17 @@ export interface ThemeOption {
   className: (value: string) => string | undefined;
 }
 
+const octarineClass = (mode: "light" | "dark") => (value: string) => (value === OCTARINE_SCHEMES.defaults[mode] ? undefined : `roamstudio-octarine-${mode}-${value}`);
 const minimalClass = (mode: "light" | "dark") => (value: string) => (value === "default" ? undefined : `roamstudio-minimal-${mode}-${value}`);
 
 /** The `<html>` class options per theme (Minimal, Gruvbox's style); contrast levels use CONTRAST_SETTINGS. */
 export const THEME_OPTIONS: Readonly<Record<string, readonly ThemeOption[]>> = {
   [THEME_GRUVBOX]: [
     { key: SETTING_GRUVBOX_STYLE, values: GRUVBOX_STYLES, className: (value) => (value === "obsidian" ? "roamstudio-gruvbox-obsidian" : undefined) },
+  ],
+  [THEME_OCTARINE]: [
+    { key: SETTING_OCTARINE_LIGHT_SCHEME, values: OCTARINE_SCHEMES.light.map((s) => s.value), className: octarineClass("light") },
+    { key: SETTING_OCTARINE_DARK_SCHEME, values: OCTARINE_SCHEMES.dark.map((s) => s.value), className: octarineClass("dark") },
   ],
   [THEME_MINIMAL]: [
     { key: SETTING_MINIMAL_LIGHT_SCHEME, values: MINIMAL_SCHEMES, className: minimalClass("light") },

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import extension from "../src/index";
-import { APPEARANCE_DARK, CSS_CLASS_EVERFOREST_HARD, CSS_CLASS_EVERFOREST_SOFT, CSS_CLASS_GRUVBOX_HARD, CSS_CLASS_GRUVBOX_SOFT, SETTING_APPEARANCE, SETTING_EVERFOREST_CONTRAST, SETTING_GRUVBOX_CONTRAST, SETTING_GRUVBOX_STYLE, SETTING_MINIMAL_COLORFUL_HEADINGS, SETTING_MINIMAL_DARK_CONTRAST, SETTING_MINIMAL_DARK_SCHEME, SETTING_MINIMAL_LIGHT_CONTRAST, SETTING_MINIMAL_LIGHT_SCHEME, SETTING_THEME, STYLE_ELEMENT_ID, THEMES } from "../src/constants";
+import { APPEARANCE_DARK, CSS_CLASS_EVERFOREST_HARD, CSS_CLASS_EVERFOREST_SOFT, CSS_CLASS_GRUVBOX_HARD, CSS_CLASS_GRUVBOX_SOFT, SETTING_APPEARANCE, SETTING_EVERFOREST_CONTRAST, SETTING_GRUVBOX_CONTRAST, SETTING_GRUVBOX_STYLE, SETTING_MINIMAL_COLORFUL_HEADINGS, SETTING_MINIMAL_DARK_CONTRAST, SETTING_MINIMAL_DARK_SCHEME, SETTING_MINIMAL_LIGHT_CONTRAST, SETTING_MINIMAL_LIGHT_SCHEME, SETTING_OCTARINE_DARK_SCHEME, SETTING_OCTARINE_LIGHT_SCHEME, SETTING_THEME, STYLE_ELEMENT_ID, THEMES } from "../src/constants";
 import type { ExtensionAPI } from "../src/types";
 import { chooseSegment, chooseTheme, load, q, qa, setting } from "./helpers";
 
@@ -14,6 +14,7 @@ const everforest = readFileSync(here("../src/themes/everforest.css"), "utf8");
 const solarized = readFileSync(here("../src/themes/solarized.css"), "utf8");
 const minimal = readFileSync(here("../src/themes/minimal.css"), "utf8");
 const bear = readFileSync(here("../src/themes/bear.css"), "utf8");
+const octarine = readFileSync(here("../src/themes/octarine.css"), "utf8");
 const gruvbox = readFileSync(here("../src/themes/gruvbox.css"), "utf8");
 const quattro = readFileSync(here("../src/themes/quattro.css"), "utf8");
 
@@ -51,7 +52,7 @@ describe("theme selection", () => {
   });
 
   it("lists the themes in panel order, Catppuccin, Everforest and Solarized after Gruvbox", () => {
-    expect([...THEMES]).toEqual(["Quattro", "Craft", "Things", "Blueprint", "Gruvbox", "Catppuccin", "Everforest", "Solarized", "Minimal", "Bear"]);
+    expect([...THEMES]).toEqual(["Quattro", "Craft", "Things", "Blueprint", "Gruvbox", "Catppuccin", "Everforest", "Solarized", "Minimal", "Bear", "Octarine"]);
   });
 
   it("switches to Catppuccin with exactly one theme stylesheet and no contrast class, whatever contrast is stored", () => {
@@ -201,6 +202,50 @@ describe("theme selection", () => {
     current = null;
     extension.onunload();
     expect([...document.documentElement.classList].filter((c) => c.startsWith("roamstudio-minimal-"))).toEqual([]);
+  });
+
+  it("switches to Octarine with one theme stylesheet, its fonts, and no scheme class for its defaults", () => {
+    current = load({ [SETTING_THEME]: "Bear" });
+    chooseTheme("Octarine");
+    expect(styles()).toHaveLength(1);
+    expect(styleText()).toBe(octarine);
+    const fonts = document.getElementById("roamstudio-fonts")?.textContent ?? "";
+    expect(fonts).toContain('font-family: "Karla"');
+    expect(fonts).toContain('font-family: "Roboto Mono"');
+    expect(fonts).not.toContain("Nunito Sans");
+    expect(current.store.has(SETTING_OCTARINE_LIGHT_SCHEME) || current.store.has(SETTING_OCTARINE_DARK_SCHEME)).toBe(false);
+    expect([...document.documentElement.classList].filter((c) => c.startsWith("roamstudio-octarine-"))).toEqual([]);
+  });
+
+  it("shows Octarine's light and dark theme only while Octarine is chosen, with Octarine's names and order", () => {
+    current = load();
+    expect(setting(SETTING_OCTARINE_DARK_SCHEME)).toBeNull();
+    chooseTheme("Octarine");
+    const light = qa("option", setting(SETTING_OCTARINE_LIGHT_SCHEME)).map((o) => o.textContent);
+    const dark = qa("option", setting(SETTING_OCTARINE_DARK_SCHEME)).map((o) => o.textContent);
+    expect(light).toHaveLength(13);
+    expect(dark).toHaveLength(23);
+    expect(light.slice(0, 3)).toEqual(["Light", "Bright", "Rose"]);
+    expect(dark.slice(0, 3)).toEqual(["Dark", "Dim", "True Dark"]);
+    expect(dark).toContain("Dracula");
+    chooseTheme("Quattro");
+    expect(setting(SETTING_OCTARINE_LIGHT_SCHEME)).toBeNull();
+  });
+
+  it("applies Octarine's stored themes as classes on <html>, and removes them for another theme", () => {
+    current = load({ [SETTING_THEME]: "Octarine", [SETTING_OCTARINE_LIGHT_SCHEME]: "rosepine-dawn", [SETTING_OCTARINE_DARK_SCHEME]: "dracula" });
+    expect(hasClass("roamstudio-octarine-light-rosepine-dawn") && hasClass("roamstudio-octarine-dark-dracula")).toBe(true);
+    chooseTheme("Quattro");
+    expect([...document.documentElement.classList].filter((c) => c.startsWith("roamstudio-octarine-"))).toEqual([]);
+    const fonts = document.getElementById("roamstudio-fonts")?.textContent ?? "";
+    expect(fonts).not.toContain("Karla");
+  });
+
+  it("reads an unknown stored Octarine theme as the default, without writing", () => {
+    current = load({ [SETTING_THEME]: "Octarine", [SETTING_OCTARINE_DARK_SCHEME]: "nord" });
+    expect([...document.documentElement.classList].filter((c) => c.startsWith("roamstudio-octarine-"))).toEqual([]);
+    expect((q("select", setting(SETTING_OCTARINE_DARK_SCHEME)) as HTMLSelectElement).value).toBe("default-dark");
+    expect(current.store.get(SETTING_OCTARINE_DARK_SCHEME)).toBe("nord");
   });
 
   it("stores no contrast when Everforest is chosen", () => {

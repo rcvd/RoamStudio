@@ -8,6 +8,7 @@ import iaWriterMonoS from "../fonts/ia-writer-mono-s.css";
 import iaWriterQuattroS from "../fonts/ia-writer-quattro-s.css";
 import ibarraRealNova from "../fonts/ibarra-real-nova.css";
 import inconsolata from "../fonts/inconsolata.css";
+import karla from "../fonts/karla.css";
 import lato from "../fonts/lato.css";
 import nunitoSans from "../fonts/nunito-sans.css";
 import robotoMono from "../fonts/roboto-mono.css";
@@ -23,6 +24,7 @@ export const FONT_CSS: Record<string, string> = {
   "Lato": lato,
   "Inconsolata": inconsolata,
   "Roboto Mono": robotoMono,
+  "Karla": karla,
 };
 
 /** The embedded families the font settings currently choose. */

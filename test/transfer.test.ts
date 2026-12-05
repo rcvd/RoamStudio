@@ -91,6 +91,14 @@ describe("Feather icon theme", () => {
     expect(exportDocument(store.lookup).settings).toEqual({ "rs-theme": "Minimal", "rs-minimal-colorful-headings": true });
   });
 
+  it("round-trips Octarine with a dark theme, and skips an unknown one", () => {
+    const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Octarine", "rs-octarine-dark-scheme": "dracula", "rs-octarine-light-scheme": "paper" } }));
+    expect(result.settings).toEqual({ "rs-theme": "Octarine", "rs-octarine-dark-scheme": "dracula" });
+    expect(result.skipped.map((s) => s.key)).toEqual(["rs-octarine-light-scheme"]);
+    const { store } = storeOf({ "rs-theme": "Octarine", "rs-octarine-dark-scheme": "dracula" });
+    expect(exportDocument(store.lookup).settings).toEqual({ "rs-theme": "Octarine", "rs-octarine-dark-scheme": "dracula" });
+  });
+
   it("round-trips Bear as a theme", () => {
     const result = read(JSON.stringify({ format: FORMAT, version: 1, settings: { "rs-theme": "Bear" } }));
     expect(result.settings).toEqual({ "rs-theme": "Bear" });

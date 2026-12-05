@@ -1,0 +1,154 @@
+{
+  "defaults": {
+    "light": "default-light",
+    "dark": "default-dark"
+  },
+  "light": [
+    {
+      "value": "default-light",
+      "label": "Light"
+    },
+    {
+      "value": "bright-light",
+      "label": "Bright"
+    },
+    {
+      "value": "rose",
+      "label": "Rose"
+    },
+    {
+      "value": "gruvbox-light",
+      "label": "Gruvbox Light"
+    },
+    {
+      "value": "ayu-light",
+      "label": "Ayu"
+    },
+    {
+      "value": "olive",
+      "label": "Olive"
+    },
+    {
+      "value": "rosepine-dawn",
+      "label": "Rosepine Dawn"
+    },
+    {
+      "value": "solarized",
+      "label": "Solarized"
+    },
+    {
+      "value": "synthwave-light",
+      "label": "Synthwave Light"
+    },
+    {
+      "value": "vesper-light",
+      "label": "Vesper Light"
+    },
+    {
+      "value": "xcode-light",
+      "label": "Xcode Light"
+    },
+    {
+      "value": "catppuccin-latte",
+      "label": "Catppuccin Latte"
+    },
+    {
+      "value": "forest-light",
+      "label": "Forest Light"
+    }
+  ],
+  "dark": [
+    {
+      "value": "default-dark",
+      "label": "Dark"
+    },
+    {
+      "value": "dim-dark",
+      "label": "Dim"
+    },
+    {
+      "value": "true-dark",
+      "label": "True Dark"
+    },
+    {
+      "value": "vesper",
+      "label": "Vesper"
+    },
+    {
+      "value": "vesper-dusk",
+      "label": "Vesper Dusk"
+    },
+    {
+      "value": "rosepine",
+      "label": "Rosepine"
+    },
+    {
+      "value": "rosepine-moon",
+      "label": "Rosepine Moon"
+    },
+    {
+      "value": "gruvbox-dark",
+      "label": "Gruvbox Dark"
+    },
+    {
+      "value": "ayu-dark",
+      "label": "Ayu Dark"
+    },
+    {
+      "value": "monokai-pro",
+      "label": "Monokai Pro"
+    },
+    {
+      "value": "monokai-pro-spectrum",
+      "label": "Monokai Pro Spectrum"
+    },
+    {
+      "value": "monokai-pro-machine",
+      "label": "Monokai Pro Machine"
+    },
+    {
+      "value": "forest-dark",
+      "label": "Forest Dark"
+    },
+    {
+      "value": "xcode-dark",
+      "label": "Xcode Dark"
+    },
+    {
+      "value": "xcode-midnight",
+      "label": "Xcode Midnight"
+    },
+    {
+      "value": "xcode-sunset",
+      "label": "Xcode Sunset"
+    },
+    {
+      "value": "xcode-dusk",
+      "label": "Xcode Dusk"
+    },
+    {
+      "value": "cyberpunk",
+      "label": "Cyberpunk"
+    },
+    {
+      "value": "dracula",
+      "label": "Dracula"
+    },
+    {
+      "value": "synthwave",
+      "label": "Synthwave"
+    },
+    {
+      "value": "catppuccin-mocha",
+      "label": "Catppuccin Mocha"
+    },
+    {
+      "value": "catppuccin-macchiato",
+      "label": "Catppuccin Macchiato"
+    },
+    {
+      "value": "catppuccin-frappe",
+      "label": "Catppuccin Frappé"
+    }
+  ]
+}
