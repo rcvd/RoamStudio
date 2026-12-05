@@ -1,6 +1,6 @@
 {
   "name": "roamstudio",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "Beautiful, customizable themes for Roam Research",
   "main": "extension.js",
   "scripts": {
