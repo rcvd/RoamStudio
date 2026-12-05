@@ -41791,6 +41791,244 @@ summary.rm-agent-chat-step-line:hover,
     background-color: var(--minimal-d-hover) !important;
   }
 }
+.bp3-menu-item.roamjs-item-dirty, .bp3-button.roamjs-item-dirty, .roamjs-item-dirty:is(.bp3-menu-item, .bp3-button) .bp3-icon[icon],
+.bp3-light .bp3-menu-item.roamjs-item-dirty, .bp3-light .bp3-button.roamjs-item-dirty, .bp3-light .roamjs-item-dirty:is(.bp3-menu-item, .bp3-button) .bp3-icon[icon],
+.bp3-dark .bp3-menu-item.roamjs-item-dirty, .bp3-dark .bp3-button.roamjs-item-dirty, .bp3-dark .roamjs-item-dirty:is(.bp3-menu-item, .bp3-button) .bp3-icon[icon] {
+  color: light-dark(var(--minimal-red-2), var(--minimal-red-5));
+}
+
+.roamjs-query-page :where([style*="background: rgba(238, 238, 238, 0.5)"]),
+.bp3-light .roamjs-query-page :where([style*="background: rgba(238, 238, 238, 0.5)"]),
+.bp3-dark .roamjs-query-page :where([style*="background: rgba(238, 238, 238, 0.5)"]) {
+  background-color: light-dark(color-mix(in srgb, var(--minimal-gray5) 15%, transparent), color-mix(in srgb, var(--minimal-gray1) 15%, transparent)) !important;
+}
+
+.roamjs-query-results-view [style*="cursor: ew-resize"],
+.bp3-light .roamjs-query-results-view [style*="cursor: ew-resize"],
+.bp3-dark .roamjs-query-results-view [style*="cursor: ew-resize"] {
+  background-color: var(--minimal-l-ui1) !important;
+}
+
+.bp3-dark .roamjs-query-results-view [style*="cursor: ew-resize"] {
+  background-color: var(--minimal-d-ui1) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .roamjs-query-results-view [style*="cursor: ew-resize"] {
+    background-color: var(--minimal-d-ui1) !important;
+  }
+}
+.roamjs-query-results-view .roamjs-kanban-column.bg-gray-100,
+.bp3-light .roamjs-query-results-view .roamjs-kanban-column.bg-gray-100,
+.bp3-dark .roamjs-query-results-view .roamjs-kanban-column.bg-gray-100 {
+  background-color: light-dark(color-mix(in srgb, var(--minimal-gray5) 15%, transparent), color-mix(in srgb, var(--minimal-gray1) 15%, transparent));
+}
+
+.roamjs-query-results-view .rounded-xl.bg-white,
+.bp3-light .roamjs-query-results-view .rounded-xl.bg-white,
+.bp3-dark .roamjs-query-results-view .rounded-xl.bg-white {
+  background-color: light-dark(#ffffff, var(--minimal-dark-gray4));
+}
+
+.roamjs-query-results-view .text-gray-800,
+.bp3-light .roamjs-query-results-view .text-gray-800,
+.bp3-dark .roamjs-query-results-view .text-gray-800 {
+  color: light-dark(var(--minimal-dark-gray1), var(--minimal-bg-light));
+}
+
+.roamjs-kanban-card .text-gray-400,
+.bp3-light .roamjs-kanban-card .text-gray-400,
+.bp3-dark .roamjs-kanban-card .text-gray-400 {
+  color: var(--minimal-l-tx2);
+}
+
+.bp3-dark .roamjs-kanban-card .text-gray-400 {
+  color: var(--minimal-d-tx2);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .roamjs-kanban-card .text-gray-400 {
+    color: var(--minimal-d-tx2);
+  }
+}
+.bp3-popover-content .grid-cols-3 > .border-gray-800.text-gray-800,
+.bp3-light .bp3-popover-content .grid-cols-3 > .border-gray-800.text-gray-800,
+.bp3-dark .bp3-popover-content .grid-cols-3 > .border-gray-800.text-gray-800 {
+  color: light-dark(var(--minimal-dark-gray1), var(--minimal-bg-light));
+  border-color: var(--minimal-l-ui1);
+}
+
+.bp3-dark .bp3-popover-content .grid-cols-3 > .border-gray-800.text-gray-800 {
+  border-color: var(--minimal-d-ui1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .bp3-popover-content .grid-cols-3 > .border-gray-800.text-gray-800 {
+    border-color: var(--minimal-d-ui1);
+  }
+}
+.bp3-popover-content .grid-cols-3 > .border-blue-800.text-blue-800,
+.bp3-light .bp3-popover-content .grid-cols-3 > .border-blue-800.text-blue-800,
+.bp3-dark .bp3-popover-content .grid-cols-3 > .border-blue-800.text-blue-800 {
+  color: light-dark(var(--minimal-accent-2), var(--minimal-accent-5));
+  border-color: light-dark(var(--minimal-accent-2), var(--minimal-accent-5));
+}
+
+.roamjs-query-column-views thead.bg-gray-50,
+.bp3-light .roamjs-query-column-views thead.bg-gray-50,
+.bp3-dark .roamjs-query-column-views thead.bg-gray-50 {
+  background-color: light-dark(color-mix(in srgb, var(--minimal-gray5) 15%, transparent), color-mix(in srgb, var(--minimal-gray1) 15%, transparent));
+}
+
+.roamjs-query-column-views thead th,
+.bp3-light .roamjs-query-column-views thead th,
+.bp3-dark .roamjs-query-column-views thead th {
+  color: light-dark(var(--minimal-dark-gray1), var(--minimal-bg-light)) !important;
+}
+
+.roamjs-query-column-views tbody.bg-white,
+.bp3-light .roamjs-query-column-views tbody.bg-white,
+.bp3-dark .roamjs-query-column-views tbody.bg-white {
+  background-color: var(--minimal-l-bg-secondary);
+}
+
+.bp3-dark .roamjs-query-column-views tbody.bg-white {
+  background-color: var(--minimal-d-bg-secondary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .roamjs-query-column-views tbody.bg-white {
+    background-color: var(--minimal-d-bg-secondary);
+  }
+}
+.roamjs-query-column-views tbody.divide-gray-200 > tr:not([hidden]),
+.bp3-light .roamjs-query-column-views tbody.divide-gray-200 > tr:not([hidden]),
+.bp3-dark .roamjs-query-column-views tbody.divide-gray-200 > tr:not([hidden]) {
+  border-color: var(--minimal-l-ui1);
+}
+
+.bp3-dark .roamjs-query-column-views tbody.divide-gray-200 > tr:not([hidden]) {
+  border-color: var(--minimal-d-ui1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .roamjs-query-column-views tbody.divide-gray-200 > tr:not([hidden]) {
+    border-color: var(--minimal-d-ui1);
+  }
+}
+.roamjs-query-page .text-red-700,
+.bp3-light .roamjs-query-page .text-red-700,
+.bp3-dark .roamjs-query-page .text-red-700 {
+  color: light-dark(var(--minimal-red-2), var(--minimal-red-5));
+}
+
+.roamjs-query-results-view .bp3-html-table tbody tr.roamjs-extra-row td,
+.bp3-light .roamjs-query-results-view .bp3-html-table tbody tr.roamjs-extra-row td,
+.bp3-dark .roamjs-query-results-view .bp3-html-table tbody tr.roamjs-extra-row td {
+  background-color: light-dark(color-mix(in srgb, var(--minimal-gray5) 15%, transparent), color-mix(in srgb, var(--minimal-gray1) 15%, transparent));
+}
+
+.roamjs-export-dialog-body .bp3-dialog .bp3-tab-list,
+.bp3-light .roamjs-export-dialog-body .bp3-dialog .bp3-tab-list,
+.bp3-dark .roamjs-export-dialog-body .bp3-dialog .bp3-tab-list {
+  border-bottom-color: var(--minimal-l-ui1);
+}
+
+.bp3-dark .roamjs-export-dialog-body .bp3-dialog .bp3-tab-list {
+  border-bottom-color: var(--minimal-d-ui1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .roamjs-export-dialog-body .bp3-dialog .bp3-tab-list {
+    border-bottom-color: var(--minimal-d-ui1);
+  }
+}
+.roamjs-export-dialog-body [style*="color: darkred"],
+.bp3-light .roamjs-export-dialog-body [style*="color: darkred"],
+.bp3-dark .roamjs-export-dialog-body [style*="color: darkred"] {
+  color: light-dark(var(--minimal-red-2), var(--minimal-red-5)) !important;
+}
+
+.bp3-popover-content [style*="color: rgb(167, 182, 194)"],
+.bp3-light .bp3-popover-content [style*="color: rgb(167, 182, 194)"],
+.bp3-dark .bp3-popover-content [style*="color: rgb(167, 182, 194)"] {
+  color: var(--minimal-l-tx2) !important;
+}
+
+.bp3-dark .bp3-popover-content [style*="color: rgb(167, 182, 194)"] {
+  color: var(--minimal-d-tx2) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .bp3-popover-content [style*="color: rgb(167, 182, 194)"] {
+    color: var(--minimal-d-tx2) !important;
+  }
+}
+.bp3-popover-content .rm-line[style*="border-color: rgb(41, 55, 66)"],
+.bp3-light .bp3-popover-content .rm-line[style*="border-color: rgb(41, 55, 66)"],
+.bp3-dark .bp3-popover-content .rm-line[style*="border-color: rgb(41, 55, 66)"] {
+  border-color: var(--minimal-l-ui1) !important;
+}
+
+.bp3-dark .bp3-popover-content .rm-line[style*="border-color: rgb(41, 55, 66)"] {
+  border-color: var(--minimal-d-ui1) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .bp3-popover-content .rm-line[style*="border-color: rgb(41, 55, 66)"] {
+    border-color: var(--minimal-d-ui1) !important;
+  }
+}
+.bp3-input:disabled, .bp3-input.bp3-disabled,
+.bp3-light .bp3-input:disabled, .bp3-light .bp3-input.bp3-disabled,
+.bp3-dark .bp3-input:disabled, .bp3-dark .bp3-input.bp3-disabled {
+  background-color: light-dark(color-mix(in srgb, var(--minimal-light-gray1) 50%, transparent), color-mix(in srgb, var(--minimal-dark-gray5) 50%, transparent));
+  box-shadow: none;
+  color: light-dark(color-mix(in srgb, var(--minimal-gray1) 60%, transparent), color-mix(in srgb, var(--minimal-gray4) 60%, transparent));
+}
+
+.roamjs-query-results-view .rounded-xl.bg-white.shadow-lg,
+.bp3-light .roamjs-query-results-view .rounded-xl.bg-white.shadow-lg,
+.bp3-dark .roamjs-query-results-view .rounded-xl.bg-white.shadow-lg {
+  box-shadow: 0 0 0 1px light-dark(rgba(15, 15, 15, 0.1), rgba(15, 15, 15, 0.2)), 0 2px 4px light-dark(rgba(15, 15, 15, 0.2), rgba(15, 15, 15, 0.4)), 0 8px 24px light-dark(rgba(15, 15, 15, 0.2), rgba(15, 15, 15, 0.4));
+}
+
+.roamjs-filter .bp3-icon-filter > svg,
+.bp3-light .roamjs-filter .bp3-icon-filter > svg,
+.bp3-dark .roamjs-filter .bp3-icon-filter > svg {
+  fill: var(--minimal-l-tx2);
+}
+
+.bp3-dark .roamjs-filter .bp3-icon-filter > svg {
+  fill: var(--minimal-d-tx2);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .roamjs-filter .bp3-icon-filter > svg {
+    fill: var(--minimal-d-tx2);
+  }
+}
+.roamjs-filter.roamjs-filter-active .bp3-icon-filter > svg,
+.bp3-light .roamjs-filter.roamjs-filter-active .bp3-icon-filter > svg,
+.bp3-dark .roamjs-filter.roamjs-filter-active .bp3-icon-filter > svg {
+  fill: light-dark(var(--minimal-red-2), var(--minimal-red-5));
+}
+
+.bp3-popover-content .flex-h-box button.bp3-button[style*="border-bottom-color: rgb(92, 112, 128)"],
+.bp3-light .bp3-popover-content .flex-h-box button.bp3-button[style*="border-bottom-color: rgb(92, 112, 128)"],
+.bp3-dark .bp3-popover-content .flex-h-box button.bp3-button[style*="border-bottom-color: rgb(92, 112, 128)"] {
+  border-bottom-color: var(--minimal-l-tx2) !important;
+}
+
+.bp3-dark .bp3-popover-content .flex-h-box button.bp3-button[style*="border-bottom-color: rgb(92, 112, 128)"] {
+  border-bottom-color: var(--minimal-d-tx2) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .bp3-popover-content .flex-h-box button.bp3-button[style*="border-bottom-color: rgb(92, 112, 128)"] {
+    border-bottom-color: var(--minimal-d-tx2) !important;
+  }
+}
 /* Theme rules (src/themes/minimal.json) */
 .rm-page-ref--tag,
 .bp3-light .rm-page-ref--tag,
