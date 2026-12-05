@@ -44687,3 +44687,24 @@ td > a.rm-page-ref,
     color: var(--octarine-d-text-primary);
   }
 }
+.roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
+.bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
+.bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row {
+  background-color: transparent;
+}
+
+.roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
+.bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
+.bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover {
+  background-color: var(--octarine-l-bg-hover);
+}
+
+.bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover {
+  background-color: var(--octarine-d-bg-hover);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover {
+    background-color: var(--octarine-d-bg-hover);
+  }
+}
