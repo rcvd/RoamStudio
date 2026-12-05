@@ -3,6 +3,7 @@
 ## Unreleased
 
 - In **Minimal**, Roam's controls look like Obsidian's with Minimal. Buttons are flat, without a ring or a gradient. Text fields have a flat line, an 8px radius and a gray focus ring instead of the accent glow; search fields are pills. Dropdowns look like buttons. Switches, checkboxes and radio buttons take Minimal's colors, and checkboxes are round like the task checkboxes in the text. The selected tab of the settings dialog is gray instead of accent-tinted. Neutral tags are outlined pills, keys and the command palette's shortcuts are flat. Plain toasts are near-black like Minimal's notices. Popovers and dialogs take Obsidian's soft shadows, and a dialog dims the page with Minimal's veil. Callouts are rounded, and block callouts lose the bar at their left. The date picker marks today in the accent and the open day in gray. Every color scheme and contrast level follows.
+- In **Octarine**, BlueprintJS's buttons, inputs, popovers, date picker and search results take the shapes of Octarine's own. They get 6px corners, 13px text and thin lines instead of shadows. Primary buttons show accent text on Octarine's accent tint, as Octarine's main buttons do. The top bar's calendar shows the days in the code font, today on the tint and a dot under each day with a daily note. Minimal primary buttons are no longer filled with the accent.
 
 ## 2.4.0 — 2026-12-05
 
