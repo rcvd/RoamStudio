@@ -29473,17 +29473,17 @@ a.rm-alias--page:hover, a.rm-alias--block:hover {
   background-color: light-dark(var(--everforest-light-gray3), var(--everforest-dark-gray5)) !important;
 }
 
-.rm-pomodoro.running,
-.bp3-light .rm-pomodoro.running,
-.bp3-dark .rm-pomodoro.running {
+.rm-pomodoro.running, .bp3-button.rm-pomodoro.running,
+.bp3-light .rm-pomodoro.running, .bp3-light .bp3-button.rm-pomodoro.running,
+.bp3-dark .rm-pomodoro.running, .bp3-dark .bp3-button.rm-pomodoro.running {
   background: transparent !important;
   border: none;
   color: light-dark(var(--everforest-red-2), var(--everforest-red-5)) !important;
 }
 
-.rm-pomodoro.break,
-.bp3-light .rm-pomodoro.break,
-.bp3-dark .rm-pomodoro.break {
+.rm-pomodoro.break, .bp3-button.rm-pomodoro.break,
+.bp3-light .rm-pomodoro.break, .bp3-light .bp3-button.rm-pomodoro.break,
+.bp3-dark .rm-pomodoro.break, .bp3-dark .bp3-button.rm-pomodoro.break {
   background: transparent !important;
   border: none;
   color: light-dark(var(--everforest-green-2), var(--everforest-green-5)) !important;
@@ -31342,10 +31342,10 @@ button.emoji-mart-anchor-selected svg, button.emoji-mart-anchor-selected img,
   background: light-dark(color-mix(in srgb, var(--everforest-blue-3) 15%, transparent), color-mix(in srgb, var(--everforest-blue-3) 25%, transparent));
 }
 
-.rm-window-link .rm-window-link__button--here .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button--here .bp3-icon,
-.bp3-light .rm-window-link .rm-window-link__button--here .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button--here .bp3-icon,
-.bp3-dark .rm-window-link .rm-window-link__button--here .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button--here .bp3-icon {
-  color: light-dark(var(--everforest-blue-2), var(--everforest-blue-5));
+.rm-window-link .rm-window-link__button--here .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--here .bp3-icon,
+.bp3-light .rm-window-link .rm-window-link__button--here .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--here .bp3-icon,
+.bp3-dark .rm-window-link .rm-window-link__button--here .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--here .bp3-icon {
+  color: light-dark(var(--everforest-blue-2), var(--everforest-blue-5)) !important;
 }
 
 .rm-window-link .rm-window-link__button--elsewhere, .rm-window-link .bp3-button.rm-window-link__button--elsewhere,
@@ -31354,22 +31354,22 @@ button.emoji-mart-anchor-selected svg, button.emoji-mart-anchor-selected img,
   box-shadow: inset 0 0 0 1px var(--everforest-gray3);
 }
 
-.rm-window-link .rm-window-link__button--elsewhere .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button--elsewhere .bp3-icon,
-.bp3-light .rm-window-link .rm-window-link__button--elsewhere .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button--elsewhere .bp3-icon,
-.bp3-dark .rm-window-link .rm-window-link__button--elsewhere .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button--elsewhere .bp3-icon {
-  color: light-dark(var(--everforest-dark-gray1), var(--everforest-bg-light));
+.rm-window-link .rm-window-link__button--elsewhere .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--elsewhere .bp3-icon,
+.bp3-light .rm-window-link .rm-window-link__button--elsewhere .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--elsewhere .bp3-icon,
+.bp3-dark .rm-window-link .rm-window-link__button--elsewhere .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--elsewhere .bp3-icon {
+  color: light-dark(var(--everforest-dark-gray1), var(--everforest-bg-light)) !important;
 }
 
-.rm-window-link .rm-window-link__button--suggested .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button--suggested .bp3-icon,
-.bp3-light .rm-window-link .rm-window-link__button--suggested .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button--suggested .bp3-icon,
-.bp3-dark .rm-window-link .rm-window-link__button--suggested .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button--suggested .bp3-icon {
-  color: light-dark(var(--everforest-gray1), var(--everforest-gray4));
+.rm-window-link .rm-window-link__button--suggested .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--suggested .bp3-icon,
+.bp3-light .rm-window-link .rm-window-link__button--suggested .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--suggested .bp3-icon,
+.bp3-dark .rm-window-link .rm-window-link__button--suggested .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--suggested .bp3-icon {
+  color: light-dark(var(--everforest-gray1), var(--everforest-gray4)) !important;
 }
 
-.rm-window-link .rm-window-link__button--suggested:hover .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button--suggested:hover .bp3-icon, .rm-window-link .rm-window-link__button--suggested:focus-visible .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button--suggested:focus-visible .bp3-icon,
-.bp3-light .rm-window-link .rm-window-link__button--suggested:hover .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button--suggested:hover .bp3-icon, .bp3-light .rm-window-link .rm-window-link__button--suggested:focus-visible .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button--suggested:focus-visible .bp3-icon,
-.bp3-dark .rm-window-link .rm-window-link__button--suggested:hover .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button--suggested:hover .bp3-icon, .bp3-dark .rm-window-link .rm-window-link__button--suggested:focus-visible .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button--suggested:focus-visible .bp3-icon {
-  color: light-dark(var(--everforest-dark-gray1), var(--everforest-bg-light));
+.rm-window-link .rm-window-link__button--suggested:hover .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--suggested:hover .bp3-icon, .rm-window-link .rm-window-link__button--suggested:focus-visible .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--suggested:focus-visible .bp3-icon,
+.bp3-light .rm-window-link .rm-window-link__button--suggested:hover .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--suggested:hover .bp3-icon, .bp3-light .rm-window-link .rm-window-link__button--suggested:focus-visible .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--suggested:focus-visible .bp3-icon,
+.bp3-dark .rm-window-link .rm-window-link__button--suggested:hover .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--suggested:hover .bp3-icon, .bp3-dark .rm-window-link .rm-window-link__button--suggested:focus-visible .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--suggested:focus-visible .bp3-icon {
+  color: light-dark(var(--everforest-dark-gray1), var(--everforest-bg-light)) !important;
 }
 
 .rm-window-link-list .rm-window-link-list__group, .rm-window-link-list .rm-window-link-list__group:first-child, .rm-window-link-list .rm-window-link-list__quiet,

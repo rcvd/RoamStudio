@@ -29265,17 +29265,17 @@ a.rm-alias--page:hover, a.rm-alias--block:hover {
   background-color: light-dark(var(--gruvbox-light-gray3), var(--gruvbox-dark-gray5)) !important;
 }
 
-.rm-pomodoro.running,
-.bp3-light .rm-pomodoro.running,
-.bp3-dark .rm-pomodoro.running {
+.rm-pomodoro.running, .bp3-button.rm-pomodoro.running,
+.bp3-light .rm-pomodoro.running, .bp3-light .bp3-button.rm-pomodoro.running,
+.bp3-dark .rm-pomodoro.running, .bp3-dark .bp3-button.rm-pomodoro.running {
   background: transparent !important;
   border: none;
   color: light-dark(#9d0006, #fb4934) !important;
 }
 
-.rm-pomodoro.break,
-.bp3-light .rm-pomodoro.break,
-.bp3-dark .rm-pomodoro.break {
+.rm-pomodoro.break, .bp3-button.rm-pomodoro.break,
+.bp3-light .rm-pomodoro.break, .bp3-light .bp3-button.rm-pomodoro.break,
+.bp3-dark .rm-pomodoro.break, .bp3-dark .bp3-button.rm-pomodoro.break {
   background: transparent !important;
   border: none;
   color: light-dark(#79740e, #b8bb26) !important;
@@ -31134,10 +31134,10 @@ button.emoji-mart-anchor-selected svg, button.emoji-mart-anchor-selected img,
   background: light-dark(rgba(69, 133, 136, 0.15), rgba(69, 133, 136, 0.25));
 }
 
-.rm-window-link .rm-window-link__button--here .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button--here .bp3-icon,
-.bp3-light .rm-window-link .rm-window-link__button--here .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button--here .bp3-icon,
-.bp3-dark .rm-window-link .rm-window-link__button--here .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button--here .bp3-icon {
-  color: light-dark(#076678, #83a598);
+.rm-window-link .rm-window-link__button--here .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--here .bp3-icon,
+.bp3-light .rm-window-link .rm-window-link__button--here .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--here .bp3-icon,
+.bp3-dark .rm-window-link .rm-window-link__button--here .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--here .bp3-icon {
+  color: light-dark(#076678, #83a598) !important;
 }
 
 .rm-window-link .rm-window-link__button--elsewhere, .rm-window-link .bp3-button.rm-window-link__button--elsewhere,
@@ -31146,22 +31146,22 @@ button.emoji-mart-anchor-selected svg, button.emoji-mart-anchor-selected img,
   box-shadow: inset 0 0 0 1px var(--gruvbox-gray3);
 }
 
-.rm-window-link .rm-window-link__button--elsewhere .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button--elsewhere .bp3-icon,
-.bp3-light .rm-window-link .rm-window-link__button--elsewhere .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button--elsewhere .bp3-icon,
-.bp3-dark .rm-window-link .rm-window-link__button--elsewhere .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button--elsewhere .bp3-icon {
-  color: light-dark(var(--gruvbox-dark-gray1), var(--gruvbox-bg-light));
+.rm-window-link .rm-window-link__button--elsewhere .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--elsewhere .bp3-icon,
+.bp3-light .rm-window-link .rm-window-link__button--elsewhere .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--elsewhere .bp3-icon,
+.bp3-dark .rm-window-link .rm-window-link__button--elsewhere .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--elsewhere .bp3-icon {
+  color: light-dark(var(--gruvbox-dark-gray1), var(--gruvbox-bg-light)) !important;
 }
 
-.rm-window-link .rm-window-link__button--suggested .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button--suggested .bp3-icon,
-.bp3-light .rm-window-link .rm-window-link__button--suggested .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button--suggested .bp3-icon,
-.bp3-dark .rm-window-link .rm-window-link__button--suggested .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button--suggested .bp3-icon {
-  color: light-dark(var(--gruvbox-gray1), var(--gruvbox-gray4));
+.rm-window-link .rm-window-link__button--suggested .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--suggested .bp3-icon,
+.bp3-light .rm-window-link .rm-window-link__button--suggested .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--suggested .bp3-icon,
+.bp3-dark .rm-window-link .rm-window-link__button--suggested .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--suggested .bp3-icon {
+  color: light-dark(var(--gruvbox-gray1), var(--gruvbox-gray4)) !important;
 }
 
-.rm-window-link .rm-window-link__button--suggested:hover .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button--suggested:hover .bp3-icon, .rm-window-link .rm-window-link__button--suggested:focus-visible .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button--suggested:focus-visible .bp3-icon,
-.bp3-light .rm-window-link .rm-window-link__button--suggested:hover .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button--suggested:hover .bp3-icon, .bp3-light .rm-window-link .rm-window-link__button--suggested:focus-visible .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button--suggested:focus-visible .bp3-icon,
-.bp3-dark .rm-window-link .rm-window-link__button--suggested:hover .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button--suggested:hover .bp3-icon, .bp3-dark .rm-window-link .rm-window-link__button--suggested:focus-visible .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button--suggested:focus-visible .bp3-icon {
-  color: light-dark(var(--gruvbox-dark-gray1), var(--gruvbox-bg-light));
+.rm-window-link .rm-window-link__button--suggested:hover .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--suggested:hover .bp3-icon, .rm-window-link .rm-window-link__button--suggested:focus-visible .bp3-icon, .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--suggested:focus-visible .bp3-icon,
+.bp3-light .rm-window-link .rm-window-link__button--suggested:hover .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--suggested:hover .bp3-icon, .bp3-light .rm-window-link .rm-window-link__button--suggested:focus-visible .bp3-icon, .bp3-light .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--suggested:focus-visible .bp3-icon,
+.bp3-dark .rm-window-link .rm-window-link__button--suggested:hover .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--suggested:hover .bp3-icon, .bp3-dark .rm-window-link .rm-window-link__button--suggested:focus-visible .bp3-icon, .bp3-dark .rm-window-link .bp3-button.rm-window-link__button.rm-window-link__button--suggested:focus-visible .bp3-icon {
+  color: light-dark(var(--gruvbox-dark-gray1), var(--gruvbox-bg-light)) !important;
 }
 
 .rm-window-link-list .rm-window-link-list__group, .rm-window-link-list .rm-window-link-list__group:first-child, .rm-window-link-list .rm-window-link-list__quiet,
