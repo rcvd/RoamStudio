@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 2.4.0 — 2026-12-05
+
+- In **Octarine**, the icon theme defaults to **Lucide**, the icon set the Octarine app uses. The icon theme's choice is now **Theme default** until you pick one: Lucide in Octarine, Roam's BlueprintJS icons in every other theme. An icon theme you choose, BlueprintJS included, stays under every theme.
 - The settings panel no longer stalls in the groups with color settings (Headings, Links, Tags, Dates). With a customized color, every change in the panel took most of a second on a large page, because the panel read the theme's own colors again for each color setting.
 - The extension needs about 55 MB less memory once it is loaded, and its download is a quarter smaller (1.9 MB instead of 2.6 MB). Nothing looks different.
 - The font menus (**Font family**, **Heading font**, **Code font**) show every font's name in that font. Inside Roam every entry showed in the interface font: Roam and the themes set a font on every `div`, and the menu wraps each entry's text in one. Fonts that are embedded but not in use (Lato in Kronberg, say) show too: while a menu is open, the extension loads one regular face of each of them (about 220 KB at most), and removes them when the menu closes.
@@ -38,7 +41,6 @@
 - The top bar has a 1px line along its lower edge, like the edge the sidebars have along the page. Quattro, Craft and Minimal keep their own line.
 - In Quattro, Craft and Things, clicking a page title no longer makes it jump: the title keeps its line height and margins while it is edited.
 - The agent chat's headings keep Roam's size in forced Light too; there the heading size setting had enlarged them.
-- In **Octarine**, the icon theme defaults to **Lucide**, the icon set the Octarine app uses. The icon theme's choice is now **Theme default** until you pick one: Lucide in Octarine, Roam's BlueprintJS icons in every other theme. An icon theme you choose, BlueprintJS included, stays under every theme.
 
 ## 2.0.0 — 2026-11-28
 
