@@ -67,10 +67,11 @@ export function Popover({ content, isOpen, onInteraction, children, popoverClass
 
 export const Menu = ({ children, className }: Props) => <ul className={`bp3-menu ${className ?? ""}`}>{children}</ul>;
 
+/** As BlueprintJS renders it: `style` goes on the link, and the text into a `div` of its own inside. */
 export const MenuItem = ({ text, onClick, style, active }: Props) => (
   <li>
     <a role="menuitem" className={`bp3-menu-item ${active ? "bp3-active" : ""}`} style={style as React.CSSProperties} onClick={onClick as React.MouseEventHandler}>
-      {text as ReactNode}
+      <div className="bp3-text-overflow-ellipsis bp3-fill">{text as ReactNode}</div>
     </a>
   </li>
 );

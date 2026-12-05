@@ -92,7 +92,7 @@ Every customization starts at **Theme default**: the active theme decides, and s
 
 ### Fonts
 
-**Font family** (Typography) and **Heading font** (Headings) offer the text fonts, **Code font** (Code) the monospaced ones. Every font a theme uses is on these lists, so you can choose it with any other theme: Octarine's Karla in Kronberg, say, or Quattro's iA Writer Mono S in Bear.
+**Font family** (Typography) and **Heading font** (Headings) offer the text fonts, **Code font** (Code) the monospaced ones. Every font a theme uses is on these lists, so you can choose it with any other theme: Octarine's Karla in Kronberg, say, or Quattro's iA Writer Mono S in Bear. Each menu shows a font's name in that font.
 
 | Text font | Theme that uses it | Where it comes from |
 |---|---|---|
@@ -114,7 +114,7 @@ Every customization starts at **Theme default**: the active theme decides, and s
 | SF Mono, Monaco, Inconsolata | Things | SF Mono or Monaco from your device (every Mac has Monaco); where both are missing, the embedded Inconsolata |
 | System monospace stack | Minimal; inline code in Blueprint, Gruvbox, Catppuccin, Everforest and Solarized | your device's monospaced font: Menlo on Apple devices, Consolas on Windows |
 
-Embedded fonts are part of the extension and load only while a theme or a setting uses them. Together with Inter and Fira Code, which Roam brings itself, they work offline and look the same on every device. The four choices that start with a font of your device (Avenir Next, SF Mono and Monaco, and the two system stacks) can look different from one device to the next; the settings' descriptions name them. Craft, Things and Minimal reach the system fonts through stacks of their own, so on some systems (Linux, and for Minimal's code font also Windows 11 and Safari) they pick another font than the two system stacks.
+Embedded fonts are part of the extension and load only while a theme or a setting uses them; an open font menu also loads one face of each font it shows, until it closes. Together with Inter and Fira Code, which Roam brings itself, they work offline and look the same on every device. The four choices that start with a font of your device (Avenir Next, SF Mono and Monaco, and the two system stacks) can look different from one device to the next; the settings' descriptions name them. Craft, Things and Minimal reach the system fonts through stacks of their own, so on some systems (Linux, and for Minimal's code font also Windows 11 and Safari) they pick another font than the two system stacks.
 
 The embedded fonts are under the SIL Open Font License 1.1; the license texts are in `fonts/LICENSES/`:
 

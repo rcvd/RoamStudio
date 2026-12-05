@@ -10,8 +10,9 @@
  */
 import React, { useEffect, useRef, useState } from "react";
 import { Button, ButtonGroup, Collapse, HTMLSelect, Menu, MenuItem, Popover, Switch, Tag } from "@blueprintjs/core";
+import { previewCss, previewFonts, storedFonts } from "../components/fonts";
 import { SETTING_OPEN_GROUPS } from "../constants";
-import { GROUPS, isDefault, type ChoiceSetting, type Group, type Setting } from "../settings/schema";
+import { GROUPS, isDefault, type ChoiceSetting, type Group, type Option, type Setting } from "../settings/schema";
 import type { SettingsStore } from "../settings/store";
 import { ColorControl } from "./color";
 import { GroupSample } from "./sample";
@@ -168,6 +169,34 @@ function Segmented({ setting, value, store }: { setting: ChoiceSetting; value: s
   );
 }
 
+/**
+ * A font option's name in that font. The element that holds the text carries the
+ * font itself: Roam's site.css and the theme set the UI font on every `div`, which
+ * stops inheritance, and BlueprintJS wraps a menu item's text in a `div`. A font on
+ * the item would never reach its text.
+ *
+ * `vertical-align: top` keeps every row as high as its line height. On the baseline
+ * of the `div`'s UI font, a font with another ascent makes the line up to 1px taller.
+ */
+const FontName = ({ option }: { option: Option }) => (
+  <span className="roamstudio-font-name" style={{ fontFamily: option.css, verticalAlign: "top" }}>
+    {option.label}
+  </span>
+);
+
+/**
+ * The @font-face rules a font menu needs beyond what the page holds anyway: the
+ * regular face of each embedded family among its options that neither the theme nor
+ * a font setting uses. It is part of the menu's popover, so the rules exist exactly
+ * as long as the menu does, its closing transition included. The families are fixed
+ * when the menu opens: rewriting the stylesheet after a choice would load the others
+ * again while the menu closes.
+ */
+function PreviewFonts({ setting, store }: { setting: ChoiceSetting; store: SettingsStore }) {
+  const [css] = useState(() => previewCss(previewFonts(setting.options, storedFonts(store))));
+  return css ? <style className="roamstudio-fonts-preview">{css}</style> : null;
+}
+
 /** A font choice: a menu whose items show each font in that font. */
 function FontMenu({ setting, value, store }: { setting: ChoiceSetting; value: string | null; store: SettingsStore }) {
   const [open, setOpen] = useState(false);
@@ -177,12 +206,15 @@ function FontMenu({ setting, value, store }: { setting: ChoiceSetting; value: st
     setOpen(false);
   };
   const menu = (
-    <Menu className="roamstudio-font-menu">
-      <MenuItem text={THEME_DEFAULT} active={!current} onClick={() => choose(null)} />
-      {setting.options.map((o) => (
-        <MenuItem key={o.value} text={o.label} style={{ fontFamily: o.css }} active={current?.value === o.value} onClick={() => choose(o.value)} />
-      ))}
-    </Menu>
+    <>
+      <Menu className="roamstudio-font-menu">
+        <MenuItem text={THEME_DEFAULT} active={!current} onClick={() => choose(null)} />
+        {setting.options.map((o) => (
+          <MenuItem key={o.value} text={<FontName option={o} />} active={current?.value === o.value} onClick={() => choose(o.value)} />
+        ))}
+      </Menu>
+      <PreviewFonts setting={setting} store={store} />
+    </>
   );
   return (
     <Popover content={menu} position="bottom-left" minimal isOpen={open} onInteraction={setOpen}>

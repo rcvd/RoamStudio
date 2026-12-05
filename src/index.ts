@@ -14,9 +14,9 @@
  * Exports `{ onload, onunload }` as a default module (Roam Depot convention).
  */
 import { createToggle, destroyToggle, setAppearance } from "./components/dm-toggle";
-import { applyFonts, removeFonts, requiredFonts } from "./components/fonts";
+import { applyFonts, removeFonts, storedFonts } from "./components/fonts";
 import { applyModules, removeModules } from "./components/modules";
-import { THEME_FONTS, applyStoredTheme, removeTheme, storedTheme } from "./components/theme";
+import { applyStoredTheme, removeTheme } from "./components/theme";
 import { CONTRAST_SETTINGS, SETTING_APPEARANCE, SETTING_COLLAPSED_BULLET, SETTING_ICON_THEME, SETTING_OPEN_GROUPS, SETTING_THEME, THEME_OPTION_KEYS } from "./constants";
 import { createSettingsPanel } from "./panel/register";
 import { applySettings, removeSettings } from "./settings/apply";
@@ -26,7 +26,7 @@ import type { OnloadArgs } from "./types";
 let unsubscribe: (() => void) | null = null;
 
 /** Loads the embedded fonts the theme and the font settings use. */
-const applyStoredFonts = (store: SettingsStore) => applyFonts(requiredFonts(THEME_FONTS[storedTheme(store)], store.lookup));
+const applyStoredFonts = (store: SettingsStore) => applyFonts(storedFonts(store));
 
 /** Applies what a changed setting affects. */
 function applyChange(store: SettingsStore, key: string) {

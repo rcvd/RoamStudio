@@ -1,8 +1,10 @@
 import { act } from "react-dom/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import extension from "../src/index";
+import { previewFonts } from "../src/components/fonts";
 import { CSS_CLASS_ICON } from "../src/constants";
 import { contrastWarnings } from "../src/panel/color";
+import { CODE_FONTS, TEXT_FONTS } from "../src/settings/schema";
 import { change, chooseTheme, click, group, header, load, q, qa, setting, settingsCss } from "./helpers";
 
 let current: ReturnType<typeof load> | null = null;
@@ -16,6 +18,30 @@ afterEach(() => {
   document.head.innerHTML = "";
   vi.restoreAllMocks();
 });
+
+/** The element that holds an element's text: the innermost one. */
+const textElement = (el: HTMLElement): HTMLElement => {
+  let node = el;
+  while (node.firstElementChild) node = node.firstElementChild as HTMLElement;
+  return node;
+};
+
+/** A font stack as the DOM serializes it. */
+const serialized = (fontFamily: string): string => {
+  const probe = document.createElement("span");
+  probe.style.fontFamily = fontFamily;
+  return probe.style.fontFamily;
+};
+
+/** The families of every @font-face rule on the page, whichever stylesheet declares them; one that is declared twice is listed twice. */
+const declaredFonts = (): string[] => {
+  const families: string[] = [];
+  for (const style of document.querySelectorAll("style")) {
+    const own = new Set([...(style.textContent ?? "").matchAll(/@font-face\s*\{[^}]*?font-family: "([^"]+)";/g)].map((m) => m[1]));
+    families.push(...own);
+  }
+  return families.sort();
+};
 
 describe("settings panel", () => {
   it("is one reactComponent row in a tab titled Roam Studio", () => {
@@ -114,16 +140,71 @@ describe("settings panel", () => {
     expect(current.store.get("rs-font-size")).toBe("l");
   });
 
-  it("previews each font in its own font", () => {
+  it("previews each font in its own font, also where a rule sets the font of every div", () => {
     current = load();
+    // Roam's site.css and the theme's stylesheet set the UI font on every div, which stops inheritance.
+    document.head.insertAdjacentHTML("beforeend", "<style>div { font-family: Inter, sans-serif; }</style>");
     click(header("typography"));
     click(q(".roamstudio-font-button", setting("rs-font-main")));
     const items = qa(".roamstudio-font-menu [role=menuitem]");
-    expect(items[0].textContent).toBe("Theme default");
-    expect(items.find((i) => i.textContent === "Lato")!.style.fontFamily).toContain("Lato");
+    expect(items.map((i) => i.textContent)).toEqual(["Theme default", ...TEXT_FONTS.map((o) => o.label)]);
+    expect(getComputedStyle(textElement(items[0])).fontFamily).toBe("Inter, sans-serif");
+    for (const option of TEXT_FONTS) {
+      // The element that holds the text carries the font itself, as an inline style.
+      const text = textElement(items.find((i) => i.textContent === option.label)!);
+      expect(text.style.fontFamily, option.label).toBe(serialized(option.css!));
+      expect(getComputedStyle(text).fontFamily, option.label).toBe(serialized(option.css!));
+    }
     click(items.find((i) => i.textContent === "Lato")!);
     expect(settingsCss()).toContain("--rs-font-main: Lato, sans-serif;");
     expect(document.getElementById("roamstudio-fonts")?.textContent).toContain('font-family: "Lato"');
+  });
+
+  it("loads the embedded fonts a font menu shows while it is open, and removes them when it closes", () => {
+    // Kronberg's own embedded font is Roboto Mono.
+    current = load({ "rs-theme": "Kronberg", "rs-font-heading": "lato" });
+    const page = document.getElementById("roamstudio-fonts")!.textContent;
+    expect(declaredFonts()).toEqual(["Lato", "Roboto Mono"]);
+    click(header("typography"));
+    click(header("code"));
+    expect(declaredFonts()).toEqual(["Lato", "Roboto Mono"]);
+
+    // Open: the menu's other embedded families, each once, in a stylesheet inside the menu's popover.
+    click(q(".roamstudio-font-button", setting("rs-font-main")));
+    const textFonts = [...new Set(TEXT_FONTS.flatMap((o) => o.font ?? []))];
+    expect(textFonts.length).toBeGreaterThan(2);
+    expect(declaredFonts()).toEqual([...new Set([...textFonts, "Roboto Mono"])].sort());
+    const preview = q(".bp3-popover style.roamstudio-fonts-preview").textContent!;
+    expect(preview).not.toContain('font-family: "Lato"');
+    expect(preview).not.toContain('font-family: "Roboto Mono"');
+    // One face per family, the regular upright one: all a name in the menu needs.
+    expect(preview.match(/@font-face/g)).toHaveLength(textFonts.length - 1);
+    expect(preview).not.toMatch(/font-weight: (?!400;)|font-style: italic/);
+    expect(document.getElementById("roamstudio-fonts")!.textContent).toBe(page);
+
+    // Closed without a choice: only what the theme and the settings use.
+    click(q(".roamstudio-font-button", setting("rs-font-main")));
+    expect(document.querySelector(".roamstudio-fonts-preview")).toBeNull();
+    expect(declaredFonts()).toEqual(["Lato", "Roboto Mono"]);
+
+    // The code menu loads the code fonts, and a choice leaves only the chosen one.
+    click(q(".roamstudio-font-button", setting("rs-font-code")));
+    expect(declaredFonts()).toEqual([...new Set([...CODE_FONTS.flatMap((o) => o.font ?? []), "Lato", "Roboto Mono"])].sort());
+    click(qa(".roamstudio-font-menu [role=menuitem]").find((i) => i.textContent === "Inconsolata")!);
+    expect(document.querySelector(".roamstudio-fonts-preview")).toBeNull();
+    expect(declaredFonts()).toEqual(["Inconsolata", "Lato", "Roboto Mono"]);
+  });
+
+  it("adds no stylesheet for a font menu whose fonts the page holds already", () => {
+    current = load({ "rs-theme": "Blueprint", "rs-font-main": "inter" });
+    click(header("typography"));
+    click(q(".roamstudio-font-button", setting("rs-font-main")));
+    expect(document.querySelector(".roamstudio-fonts-preview")).not.toBeNull();
+    current.unmount();
+    expect(document.querySelector(".roamstudio-fonts-preview")).toBeNull();
+    expect(previewFonts(TEXT_FONTS, TEXT_FONTS.flatMap((o) => o.font ?? []))).toEqual([]);
+    expect(previewFonts([{ value: "system", label: "System font stack", css: "sans-serif" }], [])).toEqual([]);
+    current.render();
   });
 
   it("offers another theme's fonts in the font menus, and loads the one chosen", () => {
@@ -140,7 +221,7 @@ describe("settings panel", () => {
     click(q(".roamstudio-font-button", setting("rs-font-code")));
     const code = qa(".roamstudio-font-menu [role=menuitem]");
     expect(code.map((i) => i.textContent)).toEqual(["Theme default", "Fira Code", "iA Writer Mono S", "Inconsolata", "Roboto Mono", "SF Mono, Monaco, Inconsolata", "System monospace stack"]);
-    expect(code.find((i) => i.textContent === "Fira Code")!.style.fontFamily).toContain("Fira Code");
+    expect(textElement(code.find((i) => i.textContent === "Fira Code")!).style.fontFamily).toContain("Fira Code");
     click(code.find((i) => i.textContent === "SF Mono, Monaco, Inconsolata")!);
     expect(settingsCss()).toContain('--rs-font-code: "SF Mono", "Monaco", "Inconsolata"');
     // Kronberg's own Roboto Mono, Octarine's Karla and the SF Mono choice's Inconsolata, and nothing else.

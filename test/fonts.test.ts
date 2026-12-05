@@ -3,7 +3,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import extension from "../src/index";
-import { FONT_CSS, applyFonts, requiredFonts, settingFonts } from "../src/components/fonts";
+import { FONT_CSS, applyFonts, previewCss, previewFonts, regularFace, requiredFonts, settingFonts } from "../src/components/fonts";
 import { THEME_FONTS } from "../src/components/theme";
 import { FONTS_STYLE_ID, THEMES } from "../src/constants";
 import { CODE_FONTS, ROAM_FONTS, SETTINGS, TEXT_FONTS, type ChoiceSetting, type Option } from "../src/settings/schema";
@@ -102,6 +102,27 @@ describe("embedded fonts", () => {
     extension.onload({ extensionAPI: api({ "rs-theme": "Kronberg", "rs-font-main": "karla", "rs-font-heading": "nunito-sans", "rs-font-code": "sf-mono" }) });
     for (const family of ["Karla", "Nunito Sans", "Inconsolata", "Roboto Mono"]) expect(fontsText()).toContain(`font-family: "${family}";`);
     expect(fontsText()).not.toContain("iA Writer");
+  });
+
+  it("give a font menu one regular upright face of each family the page does not hold", () => {
+    for (const [family, css] of Object.entries(FONT_CSS)) {
+      const face = regularFace(family);
+      expect(face.match(/@font-face/g), family).toHaveLength(1);
+      expect(css, family).toContain(face);
+      expect(face, family).toContain(`font-family: "${family}";`);
+      expect(face, family).toMatch(/font-weight: 400;/);
+      expect(face, family).toMatch(/font-style: normal;/);
+      expect(face, family).toMatch(/src:\s*url\("data:font\/woff2;base64,[A-Za-z0-9+/=]+"\)/);
+    }
+    // The text fonts' embedded families without those the theme and the settings load; never a code font.
+    expect(previewFonts(TEXT_FONTS, ["Lato", "Roboto Mono"])).toEqual(["iA Writer Quattro S", "Nunito Sans", "Ibarra Real Nova", "Karla"]);
+    expect(previewFonts(CODE_FONTS, [])).toEqual(["iA Writer Mono S", "Inconsolata", "Roboto Mono"]);
+    expect(previewFonts(TEXT_FONTS, Object.keys(FONT_CSS))).toEqual([]);
+    const css = previewCss(previewFonts(TEXT_FONTS, []));
+    expect(css.match(/@font-face/g)).toHaveLength(5);
+    // A menu's preview is a fraction of its families: under 250 KB, where the families are over 900 KB.
+    expect(css.length).toBeLessThan(250_000);
+    expect(previewCss([])).toBe("");
   });
 });
 
