@@ -17,7 +17,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["webpack.config.js"],
+    files: ["webpack.config.js", "build/**/*.js"],
     languageOptions: { sourceType: "commonjs", globals: globals.node },
   },
 );

@@ -1,0 +1,7 @@
+The compiled themes of this directory (*.css), as one module.
+
+Importing this file gives `lines`, every distinct line of the themes once, and
+`themes`, each theme as the numbers of its lines: plugin/build/theme-table.js packs
+them when the bundle is built (and when the tests run), and
+src/components/theme-table.ts puts the selected theme together again. The text of
+this file is not read.

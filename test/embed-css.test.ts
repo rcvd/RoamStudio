@@ -54,6 +54,21 @@ describe("compiled CSS is embedded unchanged", () => {
     expect(output.label).toBe("Choose a file\u2026 1\u20133 Frapp\u00e9");
   }, 30_000);
 
+  it("the built bundle puts every theme together exactly as compiled", async () => {
+    // The real loader and the minifier: what Roam Depot builds.
+    const outDir = mkdtempSync(join(tmpdir(), "rs-embed-"));
+    await bundle(here("fixtures/themes-entry.ts"), outDir, "production");
+    const built = require(join(outDir, "bundle.js")) as { packedThemes: () => string[]; themeCss: (name: string) => string };
+    const names = readdirSync(here("../src/themes")).filter((file) => file.endsWith(".css")).map((file) => file.slice(0, -4));
+    expect(built.packedThemes().sort()).toEqual(names.sort());
+    for (const name of names) {
+      // Compared as a boolean: a failure must not print two stylesheets of 1.4 MB.
+      expect(built.themeCss(name) === readFileSync(here(`../src/themes/${name}.css`), "utf8"), name).toBe(true);
+    }
+    // The table, not twelve stylesheets: Quattro alone is 1.3 MB.
+    expect(readFileSync(join(outDir, "bundle.js")).length).toBeLessThan(6_000_000);
+  }, 60_000);
+
   it("every compiled stylesheet the bundle embeds holds only ASCII", () => {
     for (const dir of ["themes", "modules", "fonts"]) {
       for (const name of readdirSync(here(`../src/${dir}`)).filter((file) => file.endsWith(".css"))) {

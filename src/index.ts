@@ -2,9 +2,10 @@
  * Roam Studio — Roam Research theme extension entry point.
  *
  * The compiled themes (`themes/<name>.css`, produced by `npx gulp css`) are bundled
- * as strings by webpack; the selected one is injected as a `<style>` element (see
- * components/theme.ts). The user's customizations are token declarations in a
- * second element (settings/apply.ts).
+ * as one table of their distinct lines (build/theme-table.js); the selected one is
+ * put together from it and injected as a `<style>` element (components/theme.ts,
+ * components/theme-table.ts). The user's customizations are token declarations in
+ * a second element (settings/apply.ts).
  *
  * Every setting is read through the settings store (settings/store.ts). Nothing is
  * written on load: a setting that is not stored is at its default, so a fresh

@@ -1,3 +1,5 @@
+const path = require("node:path");
+
 module.exports = {
   entry: "./src/index.ts",
   module: {
@@ -8,9 +10,16 @@ module.exports = {
         exclude: /node_modules/,
       },
       {
-        // The compiled theme is embedded as a string, byte for byte.
+        // A compiled stylesheet (a module, a font) is embedded as a string, byte for byte.
         test: /\.css$/,
         type: "asset/source",
+      },
+      {
+        // The compiled themes are embedded as one table of their distinct lines,
+        // from which the selected theme is put together again (build/theme-table.js).
+        test: /\.table$/,
+        type: "javascript/auto",
+        use: path.resolve(__dirname, "build/theme-table-loader.js"),
       },
     ],
   },

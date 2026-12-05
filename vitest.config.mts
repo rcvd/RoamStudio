@@ -1,6 +1,9 @@
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { defineConfig, type Plugin } from "vitest/config";
+import themeTableBuild from "./build/theme-table.js";
+
+const { moduleSource } = themeTableBuild as { moduleSource: (dir: string) => string };
 
 const PREFIX = "\0css-source:";
 const SUFFIX = ".source.js";
@@ -26,8 +29,30 @@ function cssAsSource(): Plugin {
   };
 }
 
+const TABLE_PREFIX = "\0theme-table:";
+
+/**
+ * Mirrors the webpack loader for `themes.table` (build/theme-table-loader.js): the
+ * import resolves to the module that build/theme-table.js writes, so the tests put
+ * the themes together from the same table as the bundle.
+ */
+function themeTable(): Plugin {
+  return {
+    name: "theme-table",
+    enforce: "pre",
+    resolveId(source, importer) {
+      if (!source.endsWith(".table") || !importer) return null;
+      return TABLE_PREFIX + resolve(dirname(importer), source) + SUFFIX;
+    },
+    load(id) {
+      if (!id.startsWith(TABLE_PREFIX)) return null;
+      return moduleSource(dirname(id.slice(TABLE_PREFIX.length, -SUFFIX.length)));
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [cssAsSource()],
+  plugins: [cssAsSource(), themeTable()],
   resolve: {
     // Roam provides BlueprintJS at runtime; tests use a plain-HTML stand-in.
     alias: { "@blueprintjs/core": resolve(import.meta.dirname, "test/stubs/blueprint.tsx") },

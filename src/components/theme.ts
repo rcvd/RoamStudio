@@ -8,19 +8,8 @@
  * gets the other stylesheet's text, and the contrast is a class on `<html>`. The
  * appearance mode (Auto/Dark/Light, see dm-toggle) is not touched.
  */
-import bearCss from "../themes/bear.css";
-import blueprintCss from "../themes/blueprint.css";
-import catppuccinCss from "../themes/catppuccin.css";
-import craftCss from "../themes/craft.css";
-import everforestCss from "../themes/everforest.css";
-import gruvboxCss from "../themes/gruvbox.css";
-import kronbergCss from "../themes/kronberg.css";
-import quattroCss from "../themes/quattro.css";
-import minimalCss from "../themes/minimal.css";
-import octarineCss from "../themes/octarine.css";
-import solarizedCss from "../themes/solarized.css";
-import thingsCss from "../themes/things.css";
 import themeFonts from "../themes/fonts.json";
+import { themeCss } from "./theme-table";
 import {
   CONTRAST_MEDIUM,
   CONTRAST_ONLY_WITH,
@@ -28,47 +17,23 @@ import {
   type CONTRASTS,
   SETTING_THEME,
   STYLE_ELEMENT_ID,
-  THEME_BEAR,
-  THEME_BLUEPRINT,
-  THEME_CATPPUCCIN,
-  THEME_CRAFT,
-  THEME_EVERFOREST,
-  THEME_GRUVBOX,
-  THEME_KRONBERG,
-  THEME_QUATTRO,
-  THEME_MINIMAL,
-  THEME_OCTARINE,
-  THEME_SOLARIZED,
   THEME_OPTIONS,
-  THEME_THINGS,
-  type THEMES,
+  THEMES,
 } from "../constants";
 import type { SettingsStore } from "../settings/store";
 
 export type Theme = (typeof THEMES)[number];
 export type Contrast = (typeof CONTRASTS)[number];
 
-const STYLESHEETS: Record<Theme, string> = {
-  [THEME_QUATTRO]: quattroCss,
-  [THEME_CRAFT]: craftCss,
-  [THEME_THINGS]: thingsCss,
-  [THEME_BLUEPRINT]: blueprintCss,
-  [THEME_GRUVBOX]: gruvboxCss,
-  [THEME_CATPPUCCIN]: catppuccinCss,
-  [THEME_EVERFOREST]: everforestCss,
-  [THEME_SOLARIZED]: solarizedCss,
-  [THEME_MINIMAL]: minimalCss,
-  [THEME_BEAR]: bearCss,
-  [THEME_OCTARINE]: octarineCss,
-  [THEME_KRONBERG]: kronbergCss,
-};
+/** A theme's compiled stylesheet: `themes/<theme in lower case>.css`, from the bundle's table of lines. */
+export const stylesheet = (theme: Theme): string => themeCss(theme.toLowerCase());
 
 /**
  * The embedded fonts each theme uses (components/fonts.ts), from the theme files'
  * `fonts` (themes/fonts.json, written by `npm run generate`); Inter comes with Roam.
  */
 export const THEME_FONTS = Object.fromEntries(
-  (Object.keys(STYLESHEETS) as Theme[]).map((theme) => [theme, (themeFonts as Record<string, string[]>)[theme.toLowerCase()] ?? []]),
+  THEMES.map((theme) => [theme, (themeFonts as Record<string, string[]>)[theme.toLowerCase()] ?? []]),
 ) as unknown as Record<Theme, readonly string[]>;
 
 /** The contrast class for a theme and level: `roamstudio-<theme>-hard` or `-soft`; none for medium or a theme without levels. */
@@ -115,7 +80,9 @@ export function applyTheme(theme: Theme, contrast: Contrast, options: readonly s
     // styles come after it.
     document.head.appendChild(style);
   }
-  const css = STYLESHEETS[theme];
+  // Put together on every call (a few milliseconds) and compared, so a change of
+  // the contrast or an option leaves the element's text, and the page's styles, alone.
+  const css = stylesheet(theme);
   if (style.textContent !== css) style.textContent = css;
 
   clearContrastClasses();
