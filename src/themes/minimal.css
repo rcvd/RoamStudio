@@ -874,9 +874,9 @@ iframe {
   display: none;
 }
 
-/* Adjust the height of the top row */
+/* The top row is as tall as the top bar beside it (_topbar.scss) */
 .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row {
-  height: 3rem;
+  height: var(--rs-topbar-height, 3rem);
 }
 
 /* Adjust the height of the daily notes */
@@ -1433,6 +1433,19 @@ textarea.zr-text-input {
   margin: 8px 8px 4px 8px;
 }
 
+/* The top row (its close button) is as tall as the top bar beside it (_topbar.scss) and
+   starts at the top, so its button sits on one line with the top bar's and the sidebar's
+   content starts at the top bar's bottom edge. Roam gives the sidebar a 4px top padding
+   and the row 4px of its own around a 24px button. */
+#right-sidebar {
+  padding-top: 0;
+}
+
+#right-sidebar > .rm-sidebar-nav {
+  box-sizing: border-box;
+  height: var(--rs-topbar-height, 3rem);
+}
+
 /* Hide the window header caret by default */
 .window-headers .rm-caret {
   opacity: 0;
@@ -1943,12 +1956,15 @@ textarea.roamstudio-import-dialog__text {
   padding: 10px;
 }
 
+/* The top bar's height is a token: the top rows of both sidebars take it too
+   (_left-sidebar.scss, _right-sidebar.scss), so their buttons sit on one line with the
+   top bar's and their bottom edges meet its line. */
 .rm-topbar {
-  height: 3rem;
+  height: var(--rs-topbar-height, 3rem);
 }
 
 .rm-topbar .rm-files-dropzone {
-  height: 3rem;
+  height: var(--rs-topbar-height, 3rem);
 }
 
 .rm-block__see {
