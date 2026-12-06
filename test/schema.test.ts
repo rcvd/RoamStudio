@@ -63,7 +63,7 @@ describe("every option of the previous Roam Studio", () => {
   });
 
   it("offers the fonts of every theme too, in alphabetical order", () => {
-    expect(optionLabels("rs-font-main")).toEqual(["Avenir Next, Nunito Sans", "Hanken Grotesk", "iA Writer Quattro S", "Ibarra Real Nova", "Inter", "Karla", "Lato", "Nunito Sans", "System font stack"]);
+    expect(optionLabels("rs-font-main")).toEqual(["Anthropic Sans, Inter", "Anthropic Serif, Source Serif 4", "Avenir Next, Nunito Sans", "Hanken Grotesk", "iA Writer Quattro S", "Ibarra Real Nova", "Inter", "Karla", "Lato", "Nunito Sans", "Source Serif 4", "System font stack"]);
     expect(optionLabels("rs-font-heading")).toEqual(optionLabels("rs-font-main"));
     expect(optionLabels("rs-font-code")).toEqual(["Fira Code", "iA Writer Mono S", "Inconsolata", "Roboto Mono", "SF Mono, Monaco, Inconsolata", "System monospace stack"]);
     for (const key of ["rs-font-main", "rs-font-heading", "rs-font-code"]) {

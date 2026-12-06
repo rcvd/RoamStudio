@@ -19,6 +19,7 @@ import karla from "../fonts/karla.css";
 import lato from "../fonts/lato.css";
 import nunitoSans from "../fonts/nunito-sans.css";
 import robotoMono from "../fonts/roboto-mono.css";
+import sourceSerif4 from "../fonts/source-serif-4.css";
 import { FONTS_STYLE_ID } from "../constants";
 import { SETTINGS, type Lookup, type Option } from "../settings/schema";
 import type { SettingsStore } from "../settings/store";
@@ -35,6 +36,7 @@ export const FONT_CSS: Record<string, string> = {
   "Roboto Mono": robotoMono,
   "Karla": karla,
   "Hanken Grotesk": hankenGrotesk,
+  "Source Serif 4": sourceSerif4,
 };
 
 /** The embedded families the font settings currently choose. */

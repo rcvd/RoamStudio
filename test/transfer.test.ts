@@ -113,6 +113,14 @@ describe("Feather icon theme", () => {
     expect(exportDocument(store.lookup).settings).toEqual({ "rs-theme": "Kronberg" });
   });
 
+  it("round-trips Claudette with serif page text", () => {
+    const settings = { "rs-theme": "Claudette", "rs-font-main": "anthropic-serif" };
+    const result = read(JSON.stringify({ format: FORMAT, version: 1, settings }));
+    expect(result.settings).toEqual(settings);
+    const { store } = storeOf(settings);
+    expect(exportDocument(store.lookup).settings).toEqual(settings);
+  });
+
   it("round-trips fonts of other themes, and skips a text font as code font", () => {
     const settings = { "rs-theme": "Kronberg", "rs-font-main": "karla", "rs-font-heading": "nunito-sans", "rs-font-code": "sf-mono" };
     const result = read(JSON.stringify({ format: FORMAT, version: 1, settings }));

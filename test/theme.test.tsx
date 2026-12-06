@@ -16,6 +16,7 @@ const minimal = readFileSync(here("../src/themes/minimal.css"), "utf8");
 const bear = readFileSync(here("../src/themes/bear.css"), "utf8");
 const octarine = readFileSync(here("../src/themes/octarine.css"), "utf8");
 const kronberg = readFileSync(here("../src/themes/kronberg.css"), "utf8");
+const claudette = readFileSync(here("../src/themes/claudette.css"), "utf8");
 const gruvbox = readFileSync(here("../src/themes/gruvbox.css"), "utf8");
 const quattro = readFileSync(here("../src/themes/quattro.css"), "utf8");
 
@@ -53,7 +54,7 @@ describe("theme selection", () => {
   });
 
   it("lists the themes in panel order, Catppuccin, Everforest and Solarized after Gruvbox", () => {
-    expect([...THEMES]).toEqual(["Quattro", "Craft", "Things", "Blueprint", "Gruvbox", "Catppuccin", "Everforest", "Solarized", "Minimal", "Bear", "Octarine", "Kronberg"]);
+    expect([...THEMES]).toEqual(["Quattro", "Craft", "Things", "Blueprint", "Gruvbox", "Catppuccin", "Everforest", "Solarized", "Minimal", "Bear", "Octarine", "Kronberg", "Claudette"]);
   });
 
   it("switches to Catppuccin with exactly one theme stylesheet and no contrast class, whatever contrast is stored", () => {
@@ -168,6 +169,16 @@ describe("theme selection", () => {
     const fonts = document.getElementById("roamstudio-fonts")?.textContent ?? "";
     const families = [...fonts.matchAll(/font-family: "([^"]+)";/g)].map((m) => m[1]).filter((f, i, all) => all.indexOf(f) === i);
     expect(families).toEqual(["Roboto Mono", "Hanken Grotesk"]);
+  });
+
+  it("switches to Claudette with one theme stylesheet, and loads only Source Serif 4 and Inconsolata", () => {
+    current = load({ [SETTING_THEME]: "Quattro" });
+    chooseTheme("Claudette");
+    expect(styles()).toHaveLength(1);
+    expect(styleText()).toBe(claudette);
+    const fonts = document.getElementById("roamstudio-fonts")?.textContent ?? "";
+    const families = [...fonts.matchAll(/font-family: "([^"]+)";/g)].map((m) => m[1]).filter((f, i, all) => all.indexOf(f) === i);
+    expect(families.sort()).toEqual(["Inconsolata", "Source Serif 4"]);
   });
 
   it("loads Bear's fonts after switching from Kronberg to Bear", () => {

@@ -115,13 +115,13 @@ describe("embedded fonts", () => {
       expect(face, family).toMatch(/src:\s*url\("data:font\/woff2;base64,[A-Za-z0-9+/=]+"\)/);
     }
     // The text fonts' embedded families without those the theme and the settings load; never a code font.
-    expect(previewFonts(TEXT_FONTS, ["Lato", "Roboto Mono"])).toEqual(["iA Writer Quattro S", "Nunito Sans", "Ibarra Real Nova", "Karla", "Hanken Grotesk"]);
+    expect(previewFonts(TEXT_FONTS, ["Lato", "Roboto Mono"])).toEqual(["iA Writer Quattro S", "Nunito Sans", "Ibarra Real Nova", "Karla", "Hanken Grotesk", "Source Serif 4"]);
     expect(previewFonts(CODE_FONTS, [])).toEqual(["iA Writer Mono S", "Inconsolata", "Roboto Mono"]);
     expect(previewFonts(TEXT_FONTS, Object.keys(FONT_CSS))).toEqual([]);
     const css = previewCss(previewFonts(TEXT_FONTS, []));
-    expect(css.match(/@font-face/g)).toHaveLength(6);
-    // A menu's preview is a fraction of its families: under 250 KB, where the families are over 900 KB.
-    expect(css.length).toBeLessThan(250_000);
+    expect(css.match(/@font-face/g)).toHaveLength(7);
+    // A menu's preview is a fraction of its families: under 300 KB, where the families are over 1 MB.
+    expect(css.length).toBeLessThan(300_000);
     expect(previewCss([])).toBe("");
   });
 });
@@ -139,7 +139,7 @@ describe("font choices", () => {
 
   it("offer every font a theme embeds, as a text font or as a code font", () => {
     const embedded = new Set(THEMES.flatMap((theme) => THEME_FONTS[theme]));
-    expect([...embedded].sort()).toEqual(["Hanken Grotesk", "Inconsolata", "Karla", "Nunito Sans", "Roboto Mono", "iA Writer Mono S", "iA Writer Quattro S"]);
+    expect([...embedded].sort()).toEqual(["Hanken Grotesk", "Inconsolata", "Karla", "Nunito Sans", "Roboto Mono", "Source Serif 4", "iA Writer Mono S", "iA Writer Quattro S"]);
     for (const family of embedded) expect([...TEXT_FONTS, ...CODE_FONTS].some((o) => o.font === family && lead(o.css!) === family.toLowerCase()), family).toBe(true);
   });
 

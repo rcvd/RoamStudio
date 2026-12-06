@@ -38,6 +38,7 @@ Choose a theme in the extension's settings in Roam Depot:
 
   - **Octarine**: after the Octarine notes app, with all 36 of its color themes. Karla for text, headings and the interface, Roboto Mono for code, 16px text at a 28px line height in an 808px column, bold headings with tight letter spacing, violet tags and page links with a dotted underline, blue underlined external links, Octarine's violet highlight and quotes on a gray panel. Lucide icons, as in Octarine, unless you choose another icon theme. Like Octarine it lets you pick one of its 13 light themes (Light, Bright, Rose, Gruvbox Light, Ayu, Olive, Rosepine Dawn, Solarized, Synthwave Light, Vesper Light, Xcode Light, Catppuccin Latte, Forest Light) and one of its 23 dark themes (Dark, Dim, True Dark, Vesper, Vesper Dusk, Rosepine, Rosepine Moon, Gruvbox Dark, Ayu Dark, Monokai Pro and its Spectrum and Machine variants, Forest Dark, Xcode Dark, Midnight, Sunset and Dusk, Cyberpunk, Dracula, Synthwave, Catppuccin Mocha, Macchiato and Frappé). Its colors come from Octarine 0.60.1's own stylesheet. Where a theme's text, link, accent or button color is too faint to read at 4.5:1 in Roam, the theme uses a slightly darker or lighter shade of it. Buttons, inputs, popovers, menus, dialogs, tabs, switches, checkboxes, tags, callouts, the date picker and the search results take Octarine's shapes: 6px corners and thin lines instead of shadows, primary buttons in accent text on Octarine's accent tint, and a calendar in the code font that marks today with the tint and days with a note with a dot.
   - **Kronberg**: inspired by Dieter Rams' work for Braun, "less, but better". A warm off-white page with light gray sidebars in Light, warm charcoal in Dark, and color only where something happens: page links in body text with a thin signal-orange underline, an orange box for done tasks and for the focused bullet, a pale yellow highlighter, quiet gray tag and date chips. Hanken Grotesk for text, headings and the interface, Roboto Mono for code, 15px text on a 24px rhythm, and small tracked uppercase captions. Its controls recall Braun's: what you press is a flat round key (buttons, switches, the days of the date picker), what you read or write in is rectangular with a fine line (fields, menus, dialogs). The primary button is the one yellow key with a dark legend; a key that is on, and the selected day, is the dark key; orange means checked, on or focused. Phosphor icons, unless you choose another icon theme.
+  - **Claudette**: inspired by Claude. Claude's warm palette, as on claude.com: an ivory page and a sand left sidebar in Light, `#262624` and `#1f1e1d` in Dark, near-black ink, white menus, dialogs and fields (in Dark `#30302e`). Text and the interface in Anthropic Sans, page titles and headings in Anthropic Serif, as Claude sets its replies; both are Anthropic's own fonts and show only where your device has them, otherwise Inter and the embedded Source Serif 4. 16px text on a 24px line, a 28px serif title and serif headings in Claude's weight. Links in Claude's accent blue with a soft underline; clay, Claude's terracotta, for tags, the focused bullet and done tasks; Claude's yellow highlighter. Buttons, fields and menu rows have Claude's 8px corners, menus, popovers and dialogs its 14px corners and soft shadow; the primary button is Claude's clay send button with white text, and switches, checked boxes and focus rings take Claude's blue. For serif page text, set **Font family** to Anthropic Serif, Source Serif 4.
 
   Quattro, Craft and Things reproduce the previous Roam Studio's themes; Things also follows the Things app wherever the app has a counterpart (Things is a trademark of Cultured Code, and the theme is not affiliated with it). The fonts they bring (iA Writer, Roboto Mono, Inconsolata) are embedded, so they work offline. Every theme's fonts can be chosen with any other theme, see [Fonts](#fonts).
 
@@ -57,6 +58,7 @@ Choose a theme in the extension's settings in Roam Depot:
 | Octarine | ![Octarine on Roam's help graph, light](screenshots/theme-octarine-light.png) | ![Octarine on Roam's help graph, dark](screenshots/theme-octarine-dark.png) |
 | Octarine, Rosepine Dawn and Dracula | ![Octarine's Rosepine Dawn theme, light](screenshots/theme-octarine-rosepine-dawn-light.png) | ![Octarine's Dracula theme, dark](screenshots/theme-octarine-dracula-dark.png) |
 | Kronberg | ![Kronberg on Roam's help graph, light](screenshots/theme-kronberg-light.png) | ![Kronberg on Roam's help graph, dark](screenshots/theme-kronberg-dark.png) |
+| Claudette | ![Claudette on Roam's help graph, light](screenshots/theme-claudette-light.png) | ![Claudette on Roam's help graph, dark](screenshots/theme-claudette-dark.png) |
 
 Some themes have settings of their own, in Theme & Appearance:
 
@@ -78,6 +80,8 @@ Bear is inspired by [Bear](https://bear.app) by Shiny Frog; Roam Studio's Bear i
 
 Kronberg is inspired by Dieter Rams' product design for Braun (the SK 4, T3 and ET 66) and Vitsœ (the 606 shelving system), and named after Kronberg im Taunus, Braun's home. Its colors were chosen for the theme, not sampled from the products. Roam Studio's Kronberg is not affiliated with or endorsed by Braun, Vitsœ or Dieter Rams. It uses the embedded Hanken Grotesk and Roboto Mono (SIL Open Font License, see `fonts/LICENSES/`).
 
+Claudette is inspired by [Claude](https://claude.ai) by Anthropic; Roam Studio's Claudette is not affiliated with or endorsed by Anthropic, and "Claude" and "Anthropic" are Anthropic's trademarks. Its colors are Claude's warm palette, read from the Claude app's stylesheet (Claude 7.37095.0), which claude.com's design tokens repeat; its shapes follow the Claude app's design system. It contains no Anthropic logo, icon or font: Anthropic Sans and Anthropic Serif are used only if they are installed on your device. It embeds Source Serif 4 (SIL Open Font License, see `fonts/LICENSES/`).
+
 The Lucide icon theme uses icons by [Lucide](https://lucide.dev) (ISC license; icons derived from Feather, MIT license), see `icons/LICENSE-lucide.txt`. The Phosphor icon theme uses icons by [Phosphor Icons](https://phosphoricons.com) (MIT license), see `icons/LICENSE-phosphor.txt`.
 
 ## Settings
@@ -96,14 +100,17 @@ Every customization starts at **Theme default**: the active theme decides, and s
 
 | Text font | Theme that uses it | Where it comes from |
 |---|---|---|
+| Anthropic Sans, Inter | Claudette | Anthropic Sans from your device (it is Anthropic's own font and ships with no system); where it is missing, Inter, which comes with Roam |
+| Anthropic Serif, Source Serif 4 | headings in Claudette | Anthropic Serif from your device (Anthropic's own font); where it is missing, the embedded Source Serif 4 |
 | Avenir Next, Nunito Sans | | Avenir Next from your device (Apple devices have it); where it is missing, the embedded Nunito Sans |
 | Hanken Grotesk | Kronberg | embedded |
 | iA Writer Quattro S | Quattro | embedded |
-| Ibarra Real Nova | | embedded; the one serif |
+| Ibarra Real Nova | | embedded; a serif |
 | Inter | Blueprint, Gruvbox, Catppuccin, Everforest, Solarized | comes with Roam |
 | Karla | Octarine | embedded |
 | Lato | | embedded |
 | Nunito Sans | Bear | embedded |
+| Source Serif 4 | | embedded; a serif |
 | System font stack | Minimal; Craft and Things on Apple devices (elsewhere they show Inter) | your device's interface font: San Francisco on Apple devices, Segoe UI on Windows, Roboto on Android |
 
 | Code font | Theme that uses it | Where it comes from |
@@ -112,10 +119,10 @@ Every customization starts at **Theme default**: the active theme decides, and s
 | iA Writer Mono S | Quattro | embedded |
 | Inconsolata | | embedded |
 | Roboto Mono | Craft, Bear, Octarine, Kronberg | embedded |
-| SF Mono, Monaco, Inconsolata | Things | SF Mono or Monaco from your device (every Mac has Monaco); where both are missing, the embedded Inconsolata |
+| SF Mono, Monaco, Inconsolata | Things, Claudette | SF Mono or Monaco from your device (every Mac has Monaco); where both are missing, the embedded Inconsolata |
 | System monospace stack | Minimal; inline code in Blueprint, Gruvbox, Catppuccin, Everforest and Solarized | your device's monospaced font: Menlo on Apple devices, Consolas on Windows |
 
-Embedded fonts are part of the extension and load only while a theme or a setting uses them; an open font menu also loads one face of each font it shows, until it closes. Together with Inter and Fira Code, which Roam brings itself, they work offline and look the same on every device. The four choices that start with a font of your device (Avenir Next, SF Mono and Monaco, and the two system stacks) can look different from one device to the next; the settings' descriptions name them. Craft, Things and Minimal reach the system fonts through stacks of their own, so on some systems (Linux, and for Minimal's code font also Windows 11 and Safari) they pick another font than the two system stacks.
+Embedded fonts are part of the extension and load only while a theme or a setting uses them; an open font menu also loads one face of each font it shows, until it closes. Together with Inter and Fira Code, which Roam brings itself, they work offline and look the same on every device. The six choices that start with a font of your device (Anthropic Sans, Anthropic Serif, Avenir Next, SF Mono and Monaco, and the two system stacks) can look different from one device to the next; the settings' descriptions name them. Craft, Things and Minimal reach the system fonts through stacks of their own, so on some systems (Linux, and for Minimal's code font also Windows 11 and Safari) they pick another font than the two system stacks.
 
 The embedded fonts are under the SIL Open Font License 1.1; the license texts are in `fonts/LICENSES/`:
 
@@ -125,6 +132,7 @@ The embedded fonts are under the SIL Open Font License 1.1; the license texts ar
 - **Lato**: © 2010–2014 tyPoland Łukasz Dziedzic.
 - **Karla**: © 2019 The Karla Project Authors.
 - **Hanken Grotesk**: © 2021 The Hanken Grotesk Project Authors.
+- **Source Serif 4**: © 2014–2023 Adobe, with Reserved Font Name "Source".
 - **Inconsolata**: © 2006 The Inconsolata Project Authors.
 - **Roboto Mono**: © 2015 The Roboto Mono Project Authors.
 

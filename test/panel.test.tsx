@@ -254,7 +254,7 @@ describe("settings panel", () => {
     expect(q(".roamstudio-setting__description", setting("rs-font-main")).textContent).toContain("come from your device");
     click(q(".roamstudio-font-button", setting("rs-font-main")));
     const text = qa(".roamstudio-font-menu [role=menuitem]");
-    expect(text.map((i) => i.textContent)).toEqual(["Theme default", "Avenir Next, Nunito Sans", "Hanken Grotesk", "iA Writer Quattro S", "Ibarra Real Nova", "Inter", "Karla", "Lato", "Nunito Sans", "System font stack"]);
+    expect(text.map((i) => i.textContent)).toEqual(["Theme default", "Anthropic Sans, Inter", "Anthropic Serif, Source Serif 4", "Avenir Next, Nunito Sans", "Hanken Grotesk", "iA Writer Quattro S", "Ibarra Real Nova", "Inter", "Karla", "Lato", "Nunito Sans", "Source Serif 4", "System font stack"]);
     click(text.find((i) => i.textContent === "Karla")!);
     expect(settingsCss()).toContain("--rs-font-main: Karla, sans-serif;");
     expect(q(".roamstudio-font-button", setting("rs-font-main")).textContent).toBe("Karla");

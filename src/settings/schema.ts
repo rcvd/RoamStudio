@@ -125,6 +125,10 @@ const SF_MONO = '"SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mo
  * - the user's device (`device`), with a stack that falls back where a font is missing.
  */
 export const TEXT_FONTS: Option[] = [
+  // Claudette's fonts: Anthropic's own families where the device has them (they are proprietary and
+  // never embedded), else Inter, which Roam ships, and the embedded Source Serif 4.
+  { value: "anthropic-sans", label: "Anthropic Sans, Inter", css: '"Anthropic Sans", Inter, sans-serif', device: true },
+  { value: "anthropic-serif", label: "Anthropic Serif, Source Serif 4", css: '"Anthropic Serif", "Source Serif 4", serif', font: "Source Serif 4", device: true },
   { value: "avenir", label: "Avenir Next, Nunito Sans", css: '"Avenir Next", "Nunito Sans", sans-serif', font: "Nunito Sans", device: true },
   // The embedded faces are Latin; other scripts fall back to Inter, as in Kronberg, which uses this stack.
   { value: "hanken-grotesk", label: "Hanken Grotesk", css: '"Hanken Grotesk", Inter, sans-serif', font: "Hanken Grotesk" },
@@ -135,6 +139,7 @@ export const TEXT_FONTS: Option[] = [
   { value: "karla", label: "Karla", css: "Karla, sans-serif", font: "Karla" },
   { value: "lato", label: "Lato", css: "Lato, sans-serif", font: "Lato" },
   { value: "nunito-sans", label: "Nunito Sans", css: '"Nunito Sans", sans-serif', font: "Nunito Sans" },
+  { value: "source-serif-4", label: "Source Serif 4", css: '"Source Serif 4", serif', font: "Source Serif 4" },
   { value: "system", label: "System font stack", css: SYSTEM_SANS, device: true },
 ];
 
@@ -152,7 +157,7 @@ export const CODE_FONTS: Option[] = [
 export const ROAM_FONTS: readonly string[] = ["Inter", "Fira Code"];
 
 // What the font settings' descriptions say about the options that depend on the device (`device`).
-const TEXT_FONTS_NOTE = "Avenir Next and the system font stack come from your device; without Avenir Next, Nunito Sans shows.";
+const TEXT_FONTS_NOTE = "Anthropic Sans, Anthropic Serif, Avenir Next and the system font stack come from your device; without them, Inter, Source Serif 4 and Nunito Sans show.";
 const CODE_FONTS_NOTE = "SF Mono, Monaco and the system monospace stack come from your device; without SF Mono and Monaco, Inconsolata shows.";
 
 const PX_SIZES: Option[] = [

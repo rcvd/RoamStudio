@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- New theme **Claudette**, inspired by Claude: Claude's warm palette from the Claude website (an ivory page and a sand sidebar in Light, warm dark grays in Dark), text and the interface in Anthropic Sans and headings in Anthropic Serif where your device has them, otherwise Inter and Source Serif 4. Links in Claude's blue, tags, done tasks and the focused bullet in clay, the primary button as Claude's clay send button, and buttons, fields, menus and dialogs with Claude's rounded corners and soft shadows.
+- New font choices for **Font family** and **Heading font** under every theme: **Anthropic Sans, Inter**, **Anthropic Serif, Source Serif 4** (for serif page text, as in Claude's replies) and **Source Serif 4** (embedded).
+
 ## 2.6.1 — 2026-12-06
 
 - The top row of the left sidebar, with the graph name and its menu, now reads as part of the sidebar in every theme: it takes the sidebar's background and no longer lights up when hovered. In **Kronberg** it was the page color on the gray sidebar; in **Octarine** and **Things** the whole row turned gray (in Things white) on hover. In **Craft** and **Quattro**, whose top row has a line below it, row and top bar are now one band: the row takes the top bar's background and the same line at the same height. With **Remove top bar borders** on, the row is part of the sidebar there too.
