@@ -910,8 +910,9 @@ iframe {
   margin-top: 0;
 }
 
+/* Roam's line between two days stays (site.css draws it); roam-rules.json gives it the
+   menu-divider role, so it is as subtle as the theme's other dividers. */
 .rm-article-wrapper .roam-log-container .roam-log-page {
-  border-top: none;
   /* The log container is a flex column, where the auto margins that center a page under the
      line width (roam-rules.json, .roam-log-page) would also shrink it to its content: an empty
      daily note became narrow and indented. The full width keeps every page as wide as the
@@ -29900,6 +29901,12 @@ html.bp3-dark {
 .bp3-light .rm-rtl .rm-multibar:hover, .bp3-light .rm-g.rm-not-focused.rm-block--closed > .rm-block__self .rm-block-separator,
 .bp3-dark .rm-rtl .rm-multibar:hover, .bp3-dark .rm-g.rm-not-focused.rm-block--closed > .rm-block__self .rm-block-separator {
   border-left-color: light-dark(var(--solarized-gray1), var(--solarized-gray4));
+}
+
+.rm-article-wrapper .roam-log-container .roam-log-page,
+.bp3-light .rm-article-wrapper .roam-log-container .roam-log-page,
+.bp3-dark .rm-article-wrapper .roam-log-container .roam-log-page {
+  border-top-color: light-dark(rgba(0, 43, 54, 0.15), rgba(253, 246, 227, 0.15));
 }
 
 .rm-block--comment-card, .rm-block--expression, .rm-or-select .rm-option, .rm-auth-providers .rm-auth-provider, .rm-sidecar-unavailable, .rm-histogram-table td .flex-v-box .table-edited-by-view, .slider .flex-v-box .table-edited-by-view, .edited-by-view, .bblack, #right-sidebar .rm-sidebar-card .rm-sidebar-card-controls, .rm-article-wrapper .roam-log-container .roam-log-page:first-child,
