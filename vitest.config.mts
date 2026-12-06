@@ -61,5 +61,9 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     include: ["test/**/*.test.ts", "test/**/*.test.tsx"],
+    // `npm run check` runs Vitest next to the other checks, and jsdom parses each theme
+    // stylesheet a test injects (about 0.3 s each), so a test can take several seconds on
+    // a busy machine. The timeout only catches a test that hangs.
+    testTimeout: 30_000,
   },
 });
