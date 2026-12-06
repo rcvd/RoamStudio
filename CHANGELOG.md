@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.8.0 — 2026-12-06
+
 - A link that already has a line under it no longer gets a second one when you hover it. In **Claudette**, **Kronberg** and **Octarine** hovered page links, aliases, dates and external links showed a text underline above their own line, and in **Minimal** hovered tags did. In every theme except **Craft**, **Quattro** and **Things**, a link inside a block reference got an underline above the block reference's dotted line. In **Octarine**, external links showed two lines whenever an external-link **Underline** was set.
 - New settings in **Links**, section **Hover**: **Hover underline** sets what hovering a link, tag or date draws when it has no underline of its own: an underline (Roam's) or nothing. Craft, Quattro and Things draw nothing by default, as before. **Hover underline color** colors a hovered link's line, its own underline or the hover underline, so a link with an underline can show that it is hovered.
 
