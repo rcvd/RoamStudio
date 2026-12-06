@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.8.1 — 2026-12-06
+
 - The top row of the right sidebar, with its close button, is now as tall as the top bar in every theme, so its button sits on one line with the top bar's buttons and the sidebar's content starts at the top bar's lower edge. Before, the row was 32px tall and its button sat up to 5px higher. The left sidebar's top row already matched the top bar; all three now follow the text size together.
 
 ## 2.8.0 — 2026-12-06
