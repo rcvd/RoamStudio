@@ -26625,13 +26625,13 @@ pre,
 .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
 .bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
 .bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover {
-  background-color: light-dark(#ffffff, #262626);
+  background-color: transparent;
 }
 
 .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
 .bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
 .bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row {
-  background-color: light-dark(#ffffff, #262626);
+  background-color: transparent;
   border-bottom: none;
 }
 
@@ -35845,10 +35845,11 @@ code {
   line-height: 24px;
 }
 
-.roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
-.bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
-.bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row {
-  border-bottom: 1px solid light-dark(#d4d4d4, #000000);
+.roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row, .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
+.bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row, .bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
+.bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row, .bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover {
+  border-bottom: 1px solid light-dark(#dedede, #2a2a2a);
+  background-color: light-dark(#ffffff, #1e1e1e);
 }
 
 .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row {

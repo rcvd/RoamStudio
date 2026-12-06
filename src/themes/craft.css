@@ -26602,13 +26602,13 @@ pre,
 .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
 .bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
 .bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover {
-  background-color: light-dark(#ffffff, #262626);
+  background-color: transparent;
 }
 
 .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
 .bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
 .bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row {
-  background-color: light-dark(#ffffff, #262626);
+  background-color: transparent;
   border-bottom: none;
 }
 
@@ -35580,11 +35580,11 @@ code {
   line-height: 24px;
 }
 
-.roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
-.bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
-.bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row {
-  border-bottom: 1px solid light-dark(#e9e9e9, #292929);
-  background-color: light-dark(#f6f6f6, #1e1e1e);
+.roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row, .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
+.bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row, .bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
+.bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row, .bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover {
+  border-bottom: 1px solid light-dark(#f1f1f1, #333333);
+  background-color: light-dark(#ffffff, #222222);
 }
 
 .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row {

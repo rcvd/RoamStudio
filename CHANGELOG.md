@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The top row of the left sidebar, with the graph name and its menu, now reads as part of the sidebar in every theme: it takes the sidebar's background and no longer lights up when hovered. In **Kronberg** it was the page color on the gray sidebar; in **Octarine** and **Things** the whole row turned gray (in Things white) on hover. In **Craft** and **Quattro**, whose top row has a line below it, row and top bar are now one band: the row takes the top bar's background and the same line at the same height. With **Remove top bar borders** on, the row is part of the sidebar there too.
+
 ## 2.6.0 — 2026-12-05
 
 - In **Octarine**, switches, checkboxes, tags and callouts follow Octarine too. A switch is an outlined pill, tinted with Octarine's accent and showing an accent knob when on. Checkboxes and radios have a thin line on gray, with a 4px radius for checkboxes, and turn the accent color when checked. Tags are accent-tinted pills with a 4px radius. Callouts get a 4px line on the left, in their color.

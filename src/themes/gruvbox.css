@@ -26637,13 +26637,13 @@ pre,
 .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
 .bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
 .bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover {
-  background-color: light-dark(#fbf1c7, var(--gruvbox-dark-gray4));
+  background-color: transparent;
 }
 
 .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
 .bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
 .bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row {
-  background-color: light-dark(#fbf1c7, var(--gruvbox-dark-gray4));
+  background-color: transparent;
   border-bottom: none;
 }
 
@@ -36171,12 +36171,6 @@ html.bp3-light.roamstudio-gruvbox-obsidian .roam-body .roam-app .roam-sidebar-co
 html.bp3-dark.roamstudio-gruvbox-obsidian .roam-body .roam-app .roam-sidebar-container {
   background-color: light-dark(#ebdbb2, #1d2021);
   color: light-dark(#282828, #fbf1c7);
-}
-
-html.roamstudio-gruvbox-obsidian .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
-html.bp3-light.roamstudio-gruvbox-obsidian .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
-html.bp3-dark.roamstudio-gruvbox-obsidian .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row {
-  background-color: light-dark(#ebdbb2, #1d2021);
 }
 
 html.roamstudio-gruvbox-obsidian .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .log-button,

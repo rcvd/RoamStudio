@@ -26735,13 +26735,13 @@ pre,
 .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
 .bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
 .bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover {
-  background-color: light-dark(#ffffff, var(--bear-dark-gray4));
+  background-color: transparent;
 }
 
 .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
 .bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
 .bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row {
-  background-color: light-dark(#ffffff, var(--bear-dark-gray4));
+  background-color: transparent;
   border-bottom: none;
 }
 
@@ -35770,12 +35770,6 @@ summary.rm-agent-chat-step-line:hover,
 .bp3-light .block-highlight-blue .rm-page-ref--link, .bp3-light .block-highlight-blue .rm-alias, .bp3-light .block-highlight-blue .rm-block__input a,
 .bp3-dark .block-highlight-blue .rm-page-ref--link, .bp3-dark .block-highlight-blue .rm-alias, .bp3-dark .block-highlight-blue .rm-block__input a {
   color: light-dark(#ad1728, #dfe0e0);
-}
-
-.roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row, .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
-.bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row, .bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
-.bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row, .bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover {
-  background-color: transparent;
 }
 
 .bp3-button, .bp3-light .bp3-button {

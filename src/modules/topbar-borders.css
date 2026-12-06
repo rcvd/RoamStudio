@@ -6,3 +6,9 @@
   border-bottom: none !important;
   box-shadow: none !important;
 }
+
+/* Without its line the left sidebar's top row is part of the sidebar again: a theme that
+   paints it as one band with the top bar (Craft, Quattro) does so only because of the line. */
+.roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row {
+  background-color: transparent !important;
+}

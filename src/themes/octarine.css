@@ -29357,13 +29357,13 @@ pre,
 .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
 .bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
 .bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover {
-  background-color: light-dark(#ffffff, var(--octarine-dark-gray4));
+  background-color: transparent;
 }
 
 .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
 .bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
 .bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row {
-  background-color: light-dark(#ffffff, var(--octarine-dark-gray4));
+  background-color: transparent;
   border-bottom: none;
 }
 
@@ -45853,26 +45853,5 @@ td > a.rm-page-ref,
 @media (prefers-color-scheme: dark) {
   :where(html:not(.bp3-light)) td > a.rm-page-ref {
     color: var(--octarine-d-text-primary);
-  }
-}
-.roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
-.bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row,
-.bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row {
-  background-color: transparent;
-}
-
-.roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
-.bp3-light .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover,
-.bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover {
-  background-color: var(--octarine-l-bg-hover);
-}
-
-.bp3-dark .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover {
-  background-color: var(--octarine-d-bg-hover);
-}
-
-@media (prefers-color-scheme: dark) {
-  :where(html:not(.bp3-light)) .roam-body .roam-app .roam-sidebar-container .roam-sidebar-content .top-row:hover {
-    background-color: var(--octarine-d-bg-hover);
   }
 }
