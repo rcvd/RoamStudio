@@ -24970,8 +24970,8 @@ html:root.has-blueprint-extension .full-results-chat-assistant-message, html:roo
 .bp3-tooltip .bp3-popover-content,
 .bp3-light .bp3-tooltip .bp3-popover-content,
 .bp3-dark .bp3-tooltip .bp3-popover-content {
-  background-color: light-dark(#45475a, #e6e9ef) !important;
   color: light-dark(var(--catppuccin-bg-light), #45475a) !important;
+  background-color: light-dark(#45475a, #e6e9ef) !important;
 }
 
 .bp3-tooltip .bp3-popover-arrow::before,

@@ -26061,9 +26061,18 @@ html:root.has-blueprint-extension .full-results-chat-assistant-message, html:roo
 .bp3-popover .bp3-popover-arrow-fill, .bp3-popover2 .bp3-popover2-arrow-fill,
 .bp3-light .bp3-popover .bp3-popover-arrow-fill, .bp3-light .bp3-popover2 .bp3-popover2-arrow-fill,
 .bp3-dark .bp3-popover .bp3-popover-arrow-fill, .bp3-dark .bp3-popover2 .bp3-popover2-arrow-fill {
-  fill: light-dark(#ffffff, var(--minimal-dark-gray4));
+  fill: var(--minimal-l-bg-secondary);
 }
 
+.bp3-dark .bp3-popover .bp3-popover-arrow-fill, .bp3-dark .bp3-popover2 .bp3-popover2-arrow-fill {
+  fill: var(--minimal-d-bg-secondary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(html:not(.bp3-light)) .bp3-popover .bp3-popover-arrow-fill, :where(html:not(.bp3-light)) .bp3-popover2 .bp3-popover2-arrow-fill {
+    fill: var(--minimal-d-bg-secondary);
+  }
+}
 .bp3-popover .bp3-popover-content, .bp3-popover2 .bp3-popover2-content,
 .bp3-light .bp3-popover .bp3-popover-content, .bp3-light .bp3-popover2 .bp3-popover2-content,
 .bp3-dark .bp3-popover .bp3-popover-content, .bp3-dark .bp3-popover2 .bp3-popover2-content {
@@ -26322,8 +26331,8 @@ html:root.has-blueprint-extension .full-results-chat-assistant-message, html:roo
 .bp3-tooltip .bp3-popover-content,
 .bp3-light .bp3-tooltip .bp3-popover-content,
 .bp3-dark .bp3-tooltip .bp3-popover-content {
-  background-color: light-dark(var(--minimal-dark-gray5), var(--minimal-light-gray3)) !important;
   color: light-dark(var(--minimal-bg-light), var(--minimal-dark-gray5)) !important;
+  background-color: light-dark(var(--minimal-dark-gray5), var(--minimal-light-gray3)) !important;
 }
 
 .bp3-tooltip .bp3-popover-arrow::before,

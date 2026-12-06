@@ -24886,8 +24886,8 @@ html:root.has-blueprint-extension .full-results-chat-assistant-message, html:roo
 .bp3-tooltip .bp3-popover-content,
 .bp3-light .bp3-tooltip .bp3-popover-content,
 .bp3-dark .bp3-tooltip .bp3-popover-content {
-  background-color: light-dark(var(--gruvbox-dark-gray5), var(--gruvbox-light-gray3)) !important;
   color: light-dark(var(--gruvbox-bg-light), var(--gruvbox-dark-gray5)) !important;
+  background-color: light-dark(var(--gruvbox-dark-gray5), var(--gruvbox-light-gray3)) !important;
 }
 
 .bp3-tooltip .bp3-popover-arrow::before,
@@ -35722,6 +35722,24 @@ html.roamstudio-gruvbox-obsidian {
 }
 
 /* Variant rules (src/themes/gruvbox.json) */
+html.roamstudio-gruvbox-obsidian .bp3-popover .bp3-popover-arrow-fill, html.roamstudio-gruvbox-obsidian .bp3-popover2 .bp3-popover2-arrow-fill,
+html.bp3-light.roamstudio-gruvbox-obsidian .bp3-popover .bp3-popover-arrow-fill, html.bp3-light.roamstudio-gruvbox-obsidian .bp3-popover2 .bp3-popover2-arrow-fill,
+html.bp3-dark.roamstudio-gruvbox-obsidian .bp3-popover .bp3-popover-arrow-fill, html.bp3-dark.roamstudio-gruvbox-obsidian .bp3-popover2 .bp3-popover2-arrow-fill {
+  fill: light-dark(#ebdbb2, #1d2021);
+}
+
+html.roamstudio-gruvbox-obsidian .bp3-tooltip .bp3-popover-content,
+html.bp3-light.roamstudio-gruvbox-obsidian .bp3-tooltip .bp3-popover-content,
+html.bp3-dark.roamstudio-gruvbox-obsidian .bp3-tooltip .bp3-popover-content {
+  background-color: light-dark(#504945, #ebdbb2) !important;
+}
+
+html.roamstudio-gruvbox-obsidian .bp3-tooltip .bp3-popover-arrow-fill,
+html.bp3-light.roamstudio-gruvbox-obsidian .bp3-tooltip .bp3-popover-arrow-fill,
+html.bp3-dark.roamstudio-gruvbox-obsidian .bp3-tooltip .bp3-popover-arrow-fill {
+  fill: light-dark(#504945, #ebdbb2);
+}
+
 html.roamstudio-gruvbox-obsidian .rm-extensions-settings .bp3-popover-content .bp3-menu,
 html.bp3-light.roamstudio-gruvbox-obsidian .rm-extensions-settings .bp3-popover-content .bp3-menu,
 html.bp3-dark.roamstudio-gruvbox-obsidian .rm-extensions-settings .bp3-popover-content .bp3-menu {
@@ -35911,6 +35929,12 @@ html.roamstudio-gruvbox-obsidian .rm-diagram .rm-simple-color-picker .rm-simple-
 html.bp3-light.roamstudio-gruvbox-obsidian .rm-diagram .rm-simple-color-picker .rm-simple-color-picker-item, html.bp3-light.roamstudio-gruvbox-obsidian .rm-pdf-color-picker .rm-pdf-color-picker-item,
 html.bp3-dark.roamstudio-gruvbox-obsidian .rm-diagram .rm-simple-color-picker .rm-simple-color-picker-item, html.bp3-dark.roamstudio-gruvbox-obsidian .rm-pdf-color-picker .rm-pdf-color-picker-item {
   border-color: light-dark(#ebdbb2, #1d2021);
+}
+
+html.roamstudio-gruvbox-obsidian .rm-video-markers__label,
+html.bp3-light.roamstudio-gruvbox-obsidian .rm-video-markers__label,
+html.bp3-dark.roamstudio-gruvbox-obsidian .rm-video-markers__label {
+  background-color: light-dark(#504945, #ebdbb2);
 }
 
 html.roamstudio-gruvbox-obsidian .rm-image-zoom-controls, html.roamstudio-gruvbox-obsidian .rm-desk__keys,
@@ -36300,12 +36324,6 @@ html.bp3-dark.roamstudio-gruvbox-obsidian .block-highlight-blue {
     background-color: #0d1011;
   }
 }
-html.roamstudio-gruvbox-obsidian .bp3-tooltip .bp3-popover-content,
-html.bp3-light.roamstudio-gruvbox-obsidian .bp3-tooltip .bp3-popover-content,
-html.bp3-dark.roamstudio-gruvbox-obsidian .bp3-tooltip .bp3-popover-content {
-  background-color: light-dark(#504945, #ebdbb2) !important;
-}
-
 html.bp3-dark.roamstudio-gruvbox-obsidian .block-highlight-blue .block-highlight-blue {
   background-color: transparent;
 }

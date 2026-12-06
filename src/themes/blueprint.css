@@ -9036,8 +9036,8 @@ html:root.bp3-light {
 .bp3-tooltip .bp3-popover-content,
 .bp3-light .bp3-tooltip .bp3-popover-content,
 .bp3-dark .bp3-tooltip .bp3-popover-content {
-  background-color: light-dark(#394b59, #e1e8ed) !important;
   color: light-dark(rgb(245, 248, 250), #394b59) !important;
+  background-color: light-dark(#394b59, #e1e8ed) !important;
 }
 
 .bp3-tooltip .bp3-popover-arrow::before,

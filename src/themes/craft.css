@@ -24590,7 +24590,7 @@ html:root.has-blueprint-extension .full-results-chat-assistant-message, html:roo
 .bp3-popover .bp3-popover-arrow-fill, .bp3-popover2 .bp3-popover2-arrow-fill,
 .bp3-light .bp3-popover .bp3-popover-arrow-fill, .bp3-light .bp3-popover2 .bp3-popover2-arrow-fill,
 .bp3-dark .bp3-popover .bp3-popover-arrow-fill, .bp3-dark .bp3-popover2 .bp3-popover2-arrow-fill {
-  fill: light-dark(#ffffff, #262626);
+  fill: light-dark(#ffffff, #191919);
 }
 
 .bp3-popover .bp3-popover-content, .bp3-popover2 .bp3-popover2-content,
@@ -24851,8 +24851,8 @@ html:root.has-blueprint-extension .full-results-chat-assistant-message, html:roo
 .bp3-tooltip .bp3-popover-content,
 .bp3-light .bp3-tooltip .bp3-popover-content,
 .bp3-dark .bp3-tooltip .bp3-popover-content {
-  background-color: light-dark(#414141, #eaeaea) !important;
   color: light-dark(var(--craft-bg-light), #414141) !important;
+  background-color: light-dark(#414141, #eaeaea) !important;
 }
 
 .bp3-tooltip .bp3-popover-arrow::before,
@@ -39704,7 +39704,7 @@ span[style*="background-color: yellow"] {
 .bp3-popover .bp3-popover-arrow-border,
 .bp3-light .bp3-popover .bp3-popover-arrow-border,
 .bp3-dark .bp3-popover .bp3-popover-arrow-border {
-  fill: light-dark(transparent, #2d2d2d);
+  fill: transparent;
 }
 
 .bp3-popover .bp3-popover-arrow-border {
@@ -39714,7 +39714,7 @@ span[style*="background-color: yellow"] {
 .bp3-popover .bp3-popover-arrow-fill,
 .bp3-light .bp3-popover .bp3-popover-arrow-fill,
 .bp3-dark .bp3-popover .bp3-popover-arrow-fill {
-  fill: light-dark(transparent, #141414);
+  fill: transparent;
 }
 
 .rm-extensions-marketplace .rm-extension-small .rm-extension-small__name,

@@ -24708,7 +24708,7 @@ html:root.has-blueprint-extension .full-results-chat-assistant-message, html:roo
 .bp3-popover .bp3-popover-arrow-fill, .bp3-popover2 .bp3-popover2-arrow-fill,
 .bp3-light .bp3-popover .bp3-popover-arrow-fill, .bp3-light .bp3-popover2 .bp3-popover2-arrow-fill,
 .bp3-dark .bp3-popover .bp3-popover-arrow-fill, .bp3-dark .bp3-popover2 .bp3-popover2-arrow-fill {
-  fill: light-dark(#ffffff, var(--bear-dark-gray4));
+  fill: light-dark(#ffffff, #2e2f30);
 }
 
 .bp3-popover .bp3-popover-content, .bp3-popover2 .bp3-popover2-content,
@@ -24969,8 +24969,8 @@ html:root.has-blueprint-extension .full-results-chat-assistant-message, html:roo
 .bp3-tooltip .bp3-popover-content,
 .bp3-light .bp3-tooltip .bp3-popover-content,
 .bp3-dark .bp3-tooltip .bp3-popover-content {
-  background-color: light-dark(var(--bear-dark-gray5), var(--bear-light-gray3)) !important;
   color: light-dark(var(--bear-bg-light), var(--bear-dark-gray5)) !important;
+  background-color: light-dark(var(--bear-dark-gray5), var(--bear-light-gray3)) !important;
 }
 
 .bp3-tooltip .bp3-popover-arrow::before,
@@ -26126,7 +26126,7 @@ button.emoji-mart-search-icon,
 .rm-extensions-settings .bp3-popover-content .bp3-menu,
 .bp3-light .rm-extensions-settings .bp3-popover-content .bp3-menu,
 .bp3-dark .rm-extensions-settings .bp3-popover-content .bp3-menu {
-  background-color: light-dark(#ffffff, #1d1e1f);
+  background-color: light-dark(#ffffff, #2e2f30);
 }
 
 .rm-extensions-marketplace .rm-extensions-marketplace-search__results::-webkit-scrollbar-thumb,
@@ -28489,7 +28489,7 @@ a.rm-alias--page:hover, a.rm-alias--block:hover {
 .zr-popover .bp3-datepicker,
 .bp3-light .zr-popover .bp3-datepicker,
 .bp3-dark .zr-popover .bp3-datepicker {
-  background-color: light-dark(#ffffff, #1d1e1f);
+  background-color: light-dark(#ffffff, #2e2f30);
   color: light-dark(var(--bear-dark-gray1), var(--bear-bg-light));
 }
 
@@ -28502,7 +28502,7 @@ a.rm-alias--page:hover, a.rm-alias--block:hover {
 .zr-popover .bp3-menu,
 .bp3-light .zr-popover .bp3-menu,
 .bp3-dark .zr-popover .bp3-menu {
-  background-color: light-dark(#ffffff, #1d1e1f);
+  background-color: light-dark(#ffffff, #2e2f30);
   color: light-dark(var(--bear-dark-gray1), var(--bear-bg-light));
 }
 
@@ -28519,7 +28519,7 @@ a.rm-alias--page:hover, a.rm-alias--block:hover {
   border-right: none;
   border-bottom: none;
   border-left: none;
-  background-color: light-dark(#ffffff, #1d1e1f);
+  background-color: light-dark(#ffffff, #2e2f30);
   box-shadow: 0 0 0 1px light-dark(rgba(29, 30, 31, 0.1), #525354), 0 6px 20px light-dark(rgba(29, 30, 31, 0.14), rgba(29, 30, 31, 0.45));
   color: light-dark(var(--bear-dark-gray1), var(--bear-bg-light));
 }
@@ -28527,7 +28527,7 @@ a.rm-alias--page:hover, a.rm-alias--block:hover {
 .zr-popover.bp3-popover2 .bp3-popover2-arrow-fill,
 .bp3-light .zr-popover.bp3-popover2 .bp3-popover2-arrow-fill,
 .bp3-dark .zr-popover.bp3-popover2 .bp3-popover2-arrow-fill {
-  fill: light-dark(#ffffff, #1d1e1f);
+  fill: light-dark(#ffffff, #2e2f30);
 }
 
 .bp3-dialog[class*=zr-auxiliary-dialog--],
@@ -28677,7 +28677,7 @@ a.rm-alias--page:hover, a.rm-alias--block:hover {
 .zr-popover.bp3-popover .bp3-popover-content, .zr-popover.bp3-popover2 .bp3-popover2-content,
 .bp3-light .zr-popover.bp3-popover .bp3-popover-content, .bp3-light .zr-popover.bp3-popover2 .bp3-popover2-content,
 .bp3-dark .zr-popover.bp3-popover .bp3-popover-content, .bp3-dark .zr-popover.bp3-popover2 .bp3-popover2-content {
-  background-color: light-dark(#ffffff, #1d1e1f);
+  background-color: light-dark(#ffffff, #2e2f30);
 }
 
 .zr-popover.bp3-popover .bp3-popover-content, .zr-popover.bp3-popover2 .bp3-popover2-content,
@@ -29934,7 +29934,7 @@ html.bp3-dark {
 .rm-sidecar__keys,
 .bp3-light .rm-sidecar__keys,
 .bp3-dark .rm-sidecar__keys {
-  background: light-dark(#ffffff, #1d1e1f);
+  background: light-dark(#ffffff, #2e2f30);
   color: light-dark(var(--bear-gray1), var(--bear-gray4));
 }
 
@@ -30048,7 +30048,7 @@ html.bp3-dark {
 .bp3-popover-content,
 .bp3-light .bp3-popover-content,
 .bp3-dark .bp3-popover-content {
-  background-color: light-dark(#ffffff, #1d1e1f) !important;
+  background-color: light-dark(#ffffff, #2e2f30) !important;
   color: light-dark(var(--bear-dark-gray1), var(--bear-bg-light)) !important;
 }
 
@@ -30586,7 +30586,7 @@ button.emoji-mart-anchor-selected svg, button.emoji-mart-anchor-selected img,
 .rm-autocomplete__results .rm-autocomplete__preview,
 .bp3-light .rm-autocomplete__results .rm-autocomplete__preview,
 .bp3-dark .rm-autocomplete__results .rm-autocomplete__preview {
-  background-color: light-dark(#ffffff, #1d1e1f);
+  background-color: light-dark(#ffffff, #2e2f30);
 }
 
 .rm-command-palette__menu,
@@ -30630,13 +30630,13 @@ button.emoji-mart-anchor-selected svg, button.emoji-mart-anchor-selected img,
 .rm-settings .bp3-popover .bp3-popover-content, .rm-settings-popover .bp3-popover-content, .rm-extensions-settings .bp3-popover-content,
 .bp3-light .rm-settings .bp3-popover .bp3-popover-content, .bp3-light .rm-settings-popover .bp3-popover-content, .bp3-light .rm-extensions-settings .bp3-popover-content,
 .bp3-dark .rm-settings .bp3-popover .bp3-popover-content, .bp3-dark .rm-settings-popover .bp3-popover-content, .bp3-dark .rm-extensions-settings .bp3-popover-content {
-  background: light-dark(#ffffff, #1d1e1f);
+  background: light-dark(#ffffff, #2e2f30);
 }
 
 .rm-settings .bp3-menu, .rm-settings-popover .bp3-menu, .rm-extension-marketplace__sort-menu,
 .bp3-light .rm-settings .bp3-menu, .bp3-light .rm-settings-popover .bp3-menu, .bp3-light .rm-extension-marketplace__sort-menu,
 .bp3-dark .rm-settings .bp3-menu, .bp3-dark .rm-settings-popover .bp3-menu, .bp3-dark .rm-extension-marketplace__sort-menu {
-  background: light-dark(#ffffff, #1d1e1f);
+  background: light-dark(#ffffff, #2e2f30);
   color: light-dark(var(--bear-dark-gray1), var(--bear-bg-light));
 }
 
@@ -30753,7 +30753,7 @@ button.emoji-mart-anchor-selected svg, button.emoji-mart-anchor-selected img,
 .rm-diagram .rm-simple-color-picker .rm-simple-color-picker-item, .rm-pdf-color-picker .rm-pdf-color-picker-item,
 .bp3-light .rm-diagram .rm-simple-color-picker .rm-simple-color-picker-item, .bp3-light .rm-pdf-color-picker .rm-pdf-color-picker-item,
 .bp3-dark .rm-diagram .rm-simple-color-picker .rm-simple-color-picker-item, .bp3-dark .rm-pdf-color-picker .rm-pdf-color-picker-item {
-  border-color: light-dark(#ffffff, #1d1e1f);
+  border-color: light-dark(#ffffff, #2e2f30);
 }
 
 .rm-diagram .react-flow__nodesselection-rect, .rm-diagram .react-flow__node-selection-rect,
@@ -30883,7 +30883,7 @@ button.emoji-mart-anchor-selected svg, button.emoji-mart-anchor-selected img,
 .rm-image-zoom-controls, .rm-desk__keys,
 .bp3-light .rm-image-zoom-controls, .bp3-light .rm-desk__keys,
 .bp3-dark .rm-image-zoom-controls, .bp3-dark .rm-desk__keys {
-  background: light-dark(#ffffff, #1d1e1f);
+  background: light-dark(#ffffff, #2e2f30);
 }
 
 .rm-desk__header,
@@ -31735,7 +31735,7 @@ summary.rm-agent-chat-step-line:hover,
 .rm-agent-sync-popover .bp3-popover-arrow-fill,
 .bp3-light .rm-agent-sync-popover .bp3-popover-arrow-fill,
 .bp3-dark .rm-agent-sync-popover .bp3-popover-arrow-fill {
-  fill: light-dark(#ffffff, #1d1e1f);
+  fill: light-dark(#ffffff, #2e2f30);
 }
 
 .rm-agent-chat-tab.is-selected::after,
@@ -32324,7 +32324,7 @@ summary.rm-agent-chat-step-line:hover,
 :root .full-results-dropdown-menu,
 :root.bp3-light .full-results-dropdown-menu,
 :root.bp3-dark .full-results-dropdown-menu {
-  background: light-dark(#ffffff, #1d1e1f);
+  background: light-dark(#ffffff, #2e2f30);
   border-color: light-dark(rgba(29, 30, 31, 0.15), rgba(255, 255, 255, 0.15));
   box-shadow: 0 0 0 1px light-dark(rgba(29, 30, 31, 0.1), #525354), 0 6px 20px light-dark(rgba(29, 30, 31, 0.14), rgba(29, 30, 31, 0.45));
 }
@@ -33273,7 +33273,7 @@ summary.rm-agent-chat-step-line:hover,
 :root .chat-tools-menu-section-header,
 :root.bp3-light .chat-tools-menu-section-header,
 :root.bp3-dark .chat-tools-menu-section-header {
-  background-color: light-dark(#ffffff, #1d1e1f);
+  background-color: light-dark(#ffffff, #2e2f30);
   border-top-color: light-dark(rgba(29, 30, 31, 0.15), rgba(255, 255, 255, 0.15));
 }
 
@@ -33316,7 +33316,7 @@ summary.rm-agent-chat-step-line:hover,
 :root .chat-tools-menu-header,
 :root.bp3-light .chat-tools-menu-header,
 :root.bp3-dark .chat-tools-menu-header {
-  background-color: light-dark(#ffffff, #1d1e1f);
+  background-color: light-dark(#ffffff, #2e2f30);
   border-bottom-color: light-dark(rgba(29, 30, 31, 0.15), rgba(255, 255, 255, 0.15));
 }
 
@@ -35006,7 +35006,7 @@ summary.rm-agent-chat-step-line:hover,
 :root .query-manager-dropdown optgroup,
 :root.bp3-light .query-manager-dropdown optgroup,
 :root.bp3-dark .query-manager-dropdown optgroup {
-  background: light-dark(#ffffff, #1d1e1f);
+  background: light-dark(#ffffff, #2e2f30);
 }
 
 :root .query-manager-selector-actions,
@@ -35406,7 +35406,7 @@ summary.rm-agent-chat-step-line:hover,
 :root .expansion-dropdown-menu,
 :root.bp3-light .expansion-dropdown-menu,
 :root.bp3-dark .expansion-dropdown-menu {
-  background-color: light-dark(#ffffff, #1d1e1f);
+  background-color: light-dark(#ffffff, #2e2f30);
 }
 
 :root .section-title, :root .reference-title,
@@ -35567,7 +35567,7 @@ summary.rm-agent-chat-step-line:hover,
 .roamjs-query-column-views tbody.bg-white,
 .bp3-light .roamjs-query-column-views tbody.bg-white,
 .bp3-dark .roamjs-query-column-views tbody.bg-white {
-  background-color: light-dark(#ffffff, #1d1e1f);
+  background-color: light-dark(#ffffff, #2e2f30);
 }
 
 .roamjs-query-column-views tbody.divide-gray-200 > tr:not([hidden]),

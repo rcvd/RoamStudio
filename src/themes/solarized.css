@@ -24948,8 +24948,8 @@ html:root.has-blueprint-extension .full-results-chat-assistant-message, html:roo
 .bp3-tooltip .bp3-popover-content,
 .bp3-light .bp3-tooltip .bp3-popover-content,
 .bp3-dark .bp3-tooltip .bp3-popover-content {
-  background-color: light-dark(var(--solarized-dark-gray5), var(--solarized-light-gray3)) !important;
   color: light-dark(var(--solarized-bg-light), var(--solarized-dark-gray5)) !important;
+  background-color: light-dark(var(--solarized-dark-gray5), var(--solarized-light-gray3)) !important;
 }
 
 .bp3-tooltip .bp3-popover-arrow::before,
