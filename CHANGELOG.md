@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.7.1 — 2026-12-06
+
 - The small arrow of a tooltip or popover now has the color of its box in every theme. In **Claudette** the dark tooltips had a white arrow in Dark, and in **Minimal**, **Octarine** and the **Obsidian** style of **Gruvbox** popover arrows were a shade lighter or darker than the popover. In **Craft**, tooltips and popovers in Dark no longer show a dark arrow; as in Light, they have none.
 - In **Bear**'s Dark mode, every popover is now one step lighter than the page, as menus already were: the date picker, settings popovers, Query Builder's popovers and the autocomplete preview, which were the page color. Menus, popovers and their arrows now agree.
 
