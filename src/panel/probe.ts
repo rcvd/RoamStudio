@@ -36,6 +36,8 @@ const PROBES: Record<string, { html: string; property: string }> = {
   "tag-underline-color": { html: '<span class="rm-page-ref rm-page-ref--tag">x</span>', property: "border-bottom-color" },
   "date-color": { html: '<span data-link-uid="11-22-2026"><span class="rm-page-ref rm-page-ref--link">x</span></span>', property: "color" },
   "date-background": { html: '<span data-link-uid="11-22-2026"><span class="rm-page-ref rm-page-ref--link">x</span></span>', property: "background-color" },
+  // Unset, a hovered link keeps its own underline color: the page link's stands for it.
+  "link-hover-underline-color": { html: '<span class="rm-page-ref rm-page-ref--link" style="border-bottom-color: var(--rs-link-hover-underline-color, var(--rs-page-link-underline-color, currentcolor))">x</span>', property: "border-bottom-color" },
   "date-underline-color": { html: '<span data-link-uid="11-22-2026"><span class="rm-page-ref rm-page-ref--link">x</span></span>', property: "border-bottom-color" },
   "h1-color": { html: '<div class="rm-heading-level-1"><div class="rm-block__self"><div class="rm-block__input">x</div></div></div>', property: "color" },
   "h2-color": { html: '<div class="rm-heading-level-2"><div class="rm-block__self"><div class="rm-block__input">x</div></div></div>', property: "color" },

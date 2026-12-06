@@ -94,6 +94,10 @@ Every customization starts at **Theme default**: the active theme decides, and s
 
 **Line width** (Typography) limits the page and the daily notes to a centered column: narrow (34rem), medium (40rem), wide (50rem) or full. By default, Minimal uses medium, Bear and Octarine use a column of their app's width (533px and 808px), and every other theme uses the full width.
 
+### Links on hover
+
+A link shows at most one line under it, also while you hover it: a link, tag or date with an underline of its own (from the theme or from its **Underline** setting) keeps that line, and so do links inside a block reference, under which the block reference's line runs. **Hover underline** (Links, section Hover) sets what hovering draws under a link without a line of its own: an underline, as Roam does, or nothing, as Craft, Quattro and Things do by default. **Hover underline color** colors a hovered link's line, its own or the hover underline; Theme default keeps each link's underline color.
+
 ### Fonts
 
 **Font family** (Typography) and **Heading font** (Headings) offer the text fonts, **Code font** (Code) the monospaced ones. Every font a theme uses is on these lists, so you can choose it with any other theme: Octarine's Karla in Kronberg, say, or Quattro's iA Writer Mono S in Bear. Each menu shows a font's name in that font.

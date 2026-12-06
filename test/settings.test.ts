@@ -121,9 +121,14 @@ describe("settings applier", () => {
   it("turns off Roam's hover underline for a link kind that has an underline of its own", () => {
     const css = settingsCss(lookup({ "rs-external-link-underline": "thin", "rs-tag-underline": "none", "rs-date-underline": "dotted" }));
     expect(css).toContain("--rs-x-external-link-hover-line: none;");
-    expect(css).toContain("--rs-x-tag-hover-line: underline;");
+    expect(css).toContain("--rs-x-tag-hover-line: var(--rs-link-hover-line, underline);");
     expect(css).toContain("--rs-x-date-hover-line: none;");
     expect(css).not.toContain("--rs-x-page-link-hover-line");
+  });
+
+  it("turns off the hover underline of links inside a block reference while the block reference has a line", () => {
+    expect(settingsCss(lookup({ "rs-block-ref-underline": "thin" }))).toContain("--rs-x-block-ref-hover-line: none;");
+    expect(settingsCss(lookup({ "rs-block-ref-underline": "none" }))).toContain("--rs-x-block-ref-hover-line: var(--rs-link-hover-line, underline);");
   });
 
   it.each([

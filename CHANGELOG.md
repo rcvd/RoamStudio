@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- A link that already has a line under it no longer gets a second one when you hover it. In **Claudette**, **Kronberg** and **Octarine** hovered page links, aliases, dates and external links showed a text underline above their own line, and in **Minimal** hovered tags did. In every theme except **Craft**, **Quattro** and **Things**, a link inside a block reference got an underline above the block reference's dotted line. In **Octarine**, external links showed two lines whenever an external-link **Underline** was set.
+- New settings in **Links**, section **Hover**: **Hover underline** sets what hovering a link, tag or date draws when it has no underline of its own: an underline (Roam's) or nothing. Craft, Quattro and Things draw nothing by default, as before. **Hover underline color** colors a hovered link's line, its own underline or the hover underline, so a link with an underline can show that it is hovered.
+
 ## 2.7.2 — 2026-12-06
 
 - The **Graph Overview** now draws in every theme's colors. In **Bear**, **Catppuccin**, **Claudette**, **Everforest**, **Gruvbox**, **Kronberg**, **Minimal**, **Octarine** and **Solarized**, all or some of its nodes and edges were black, also on a dark background, and in **Craft**, **Quattro** and **Things** the page names were black in Dark (in **Things** also in Light). A selected node now stands out in every theme and mode: it takes the theme's accent at its strongest (in Light a deeper shade than before, at least 3:1 against the background, also in **Gruvbox**, **Quattro** and **Things**), and its neighbors take the color of their highlighted links, in Dark too, so they stand apart from the faded rest. In Dark, the page names take the hue of the background instead of its opposite (light teal rather than pink in **Solarized**). Reload Roam after changing the theme or the mode while the Graph Overview is open: Roam reads its colors when it builds the graph.

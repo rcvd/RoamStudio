@@ -13,12 +13,19 @@ const SECTIONS_SETTINGS = () => GROUPS.flatMap((g) => g.sections.flatMap((s) => 
 // tests with UPDATE_FIXTURES=1 to rewrite the .css files.
 const dir = resolve(dirname(fileURLToPath(import.meta.url)), "../../scripts/fixtures/settings");
 
+// underline-<value>: every link kind's underline set to one value, the settings the link-line
+// check (`npm run measure -- link-lines`) applies in turn.
+// hover-…: the hover settings on top: link-hover-underline-color with and without a line of
+// the link's own (with link-hover-line underline, which Craft, Quattro and Things turn off),
+// and link-hover-line none.
+const UNDERLINE_FIXTURES = [...["none", "dotted", "thin", "medium", "fat"].map((v) => `underline-${v}`), "hover-color-thin", "hover-color-none", "hover-none"];
+
 describe("settings fixtures for the measure tools", () => {
   // things-original: the original Things theme's text size, line spacing and full-width page, under which
   // check-templates.mjs compares Things with its original (src/themes/things.json "originalSettings").
   // quattro-original: the original Quattro's line spacing, under which Quattro is compared with the original theme
   // (its default follows iA Writer's line height; openspec quattro-ia-writer).
-  for (const name of ["custom-colors", "every-token", "things-original", "quattro-original"]) {
+  for (const name of ["custom-colors", "every-token", "things-original", "quattro-original", ...UNDERLINE_FIXTURES]) {
     it(`${name}.css is the applier's output for ${name}.json`, () => {
       const values = JSON.parse(readFileSync(resolve(dir, `${name}.json`), "utf8")) as Record<string, unknown>;
       const store = new SettingsStore({ settings: { get: (key) => values[key] ?? null, set: () => undefined } });
@@ -54,6 +61,8 @@ describe("settings fixtures for the measure tools", () => {
       const token = tokens[name.slice(5)];
       expect(token, `${name} is not a token`).toBeDefined();
       for (const v of [token.value, token.light, token.dark]) if (v) expect(value, `${name} equals Blueprint's ${v}`).not.toBe(v);
+      // The hover underline has two values: Blueprint draws one, Quattro, Craft and Things the other.
+      if (name === "--rs-link-hover-line") continue;
       for (const css of themes) {
         const own = themeValue(css, name);
         if (own) expect(value, `${name} equals a theme's ${own}`).not.toBe(own);

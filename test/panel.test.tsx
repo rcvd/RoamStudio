@@ -66,7 +66,7 @@ describe("settings panel", () => {
     expect(header("links").tagName).toBe("BUTTON");
     click(header("links"));
     expect(q(".roamstudio-group__body", group("links"))).not.toBeNull();
-    expect(qa(".roamstudio-section__title", group("links")).map((h) => h.textContent)).toEqual(["Page links", "External links", "Reference links", "Block references"]);
+    expect(qa(".roamstudio-section__title", group("links")).map((h) => h.textContent)).toEqual(["Page links", "External links", "Reference links", "Block references", "Hover"]);
     click(header("links"));
     expect(q(".roamstudio-group__body", group("links"))).toBeNull();
   });
@@ -394,8 +394,8 @@ describe("color picker cost", () => {
     // A customized color: there is a settings stylesheet, and a contrast warning to compute.
     current = load({ "rs-page-link-color": "yellow-500", "rs-tag-color": "accent" });
     for (const id of ["headings", "links", "tags", "dates"]) click(header(id));
-    expect(qa(".roamstudio-color")).toHaveLength(17);
-    // One reading of the theme's own values and one of the page's, for all 17 controls.
+    expect(qa(".roamstudio-color")).toHaveLength(18);
+    // One reading of the theme's own values and one of the page's, for all 18 controls.
     expect(counter.reads).toBe(2 * ONE_READING);
     // Renders that change nothing the probes read: groups opened and closed.
     click(header("blocks"));

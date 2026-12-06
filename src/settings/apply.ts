@@ -25,15 +25,21 @@ export function tokenValues(setting: Setting, value: unknown): [string, string][
  * Links whose underline setting draws their own line (a border). Roam underlines a hovered
  * link's text as well, which would show two lines; for these the settings stylesheet sets a
  * local variable that the rule file's hover rules read (`--rs-x-<prefix>-hover-line`).
+ * `block-ref` is the hover line of links inside a block reference, under which the block
+ * reference's line runs. Themes set the same variables for their underline tokens
+ * (HOVER_LINE_KINDS in scripts/theme-schema.mjs).
  */
-const HOVER_LINES = ["page-link", "external-link", "alias", "tag", "date"];
+export const HOVER_LINES = ["page-link", "external-link", "alias", "tag", "date", "block-ref"];
 
-/** `none` while a link kind has an underline of its own, `underline` when set to none. */
+/** What a link kind without a line of its own draws on hover: the Hover underline setting, or Roam's underline. */
+export const NO_LINE_HOVER = "var(--rs-link-hover-line, underline)";
+
+/** `none` while a link kind has an underline of its own, the hover underline when set to none. */
 export function hoverLineValues(get: Lookup): [string, string][] {
   return HOVER_LINES.flatMap((prefix) => {
     const value = get(`rs-${prefix}-underline`);
     if (value === null || value === undefined) return [];
-    return [[`x-${prefix}-hover-line`, value === "none" ? "underline" : "none"]];
+    return [[`x-${prefix}-hover-line`, value === "none" ? NO_LINE_HOVER : "none"]];
   });
 }
 

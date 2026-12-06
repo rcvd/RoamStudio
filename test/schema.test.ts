@@ -38,7 +38,7 @@ describe("settings schema", () => {
     expect(labelsIn("Headings")).toEqual(["Heading font", "Heading spacing", "Advanced heading spacing", "Colorful headings", "Heading 1 size", "Heading 1 color", "Heading 2 size", "Heading 2 color", "Heading 3 size", "Heading 3 color"]);
     expect(labelsIn("Code")).toEqual(["Code font", "Code font size", "Hide line numbers"]);
     expect(GROUPS.find((g) => g.id === "links")!.sections.map((s) => [s.title, s.settings.map((x) => x.label)])).toEqual(
-      ["Page links", "External links", "Reference links", "Block references"].map((t) => [t, ["Color", "Underline", "Underline color", "Weight"]]),
+      [...["Page links", "External links", "Reference links", "Block references"].map((t) => [t, ["Color", "Underline", "Underline color", "Weight"]]), ["Hover", ["Hover underline", "Hover underline color"]]],
     );
     expect(labelsIn("Tags")).toEqual(["Color", "Background", "Padding", "Underline", "Underline color", "Font size", "Corner radius"]);
     expect(labelsIn("Dates")).toEqual(["Color", "Background", "Padding", "Underline", "Underline color", "Font size", "Corner radius", "Date icons", "No line break within dates"]);

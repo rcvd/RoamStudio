@@ -204,6 +204,12 @@ export const UNDERLINES: Option[] = [
   { value: "fat", label: "fat (3px)", css: "3px solid" },
 ];
 
+/** What hovering a link without a line of its own draws (token link-hover-line). */
+export const HOVER_UNDERLINES: Option[] = [
+  { value: "underline", label: "underline", css: "underline" },
+  { value: "none", label: "none", css: "none" },
+];
+
 const WEIGHTS: Option[] = [
   { value: "normal", label: "normal", css: "400" },
   { value: "bold", label: "bold", css: "700" },
@@ -421,6 +427,13 @@ export const GROUPS: Group[] = [
       linkSection("external-link", "External links", "external links and URLs"),
       linkSection("alias", "Reference links", "aliases to pages and blocks"),
       linkSection("block-ref", "Block references", "block references"),
+      {
+        title: "Hover",
+        settings: [
+          choice("rs-link-hover-line", "Hover underline", "What hovering a link, tag or date draws when it has no underline of its own: an underline, or nothing. A link with its own underline never gets a second line.", HOVER_UNDERLINES, tokens("link-hover-line")),
+          color("rs-link-hover-underline-color", "Hover underline color", "Color of a hovered link's line: its own underline, or the hover underline. Theme default keeps each link's underline color.", "link-hover-underline-color"),
+        ],
+      },
     ],
   },
   {
