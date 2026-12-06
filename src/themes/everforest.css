@@ -588,16 +588,61 @@ em-emoji-picker {
   display: none;
 }
 
+@property --graph-overview-default-node-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --graph-overview-selected-node-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --graph-overview-selected-neighbors-node-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --graph-overview-unselected-node-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --graph-overview-explore-node-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --graph-overview-default-edge-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --graph-overview-selected-edge-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --graph-overview-unselected-edge-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --graph-overview-label-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
 .bp3-light #rm-canvas-container,
 #rm-canvas-container {
   background-color: var(--everforest-bg-light);
   --graph-overview-label-font: Inter;
   --graph-overview-label-color: var(--everforest-dark-gray1);
   --graph-overview-default-node-color: var(--everforest-gray4);
-  --graph-overview-selected-node-color: var(--everforest-blue-4);
+  --graph-overview-selected-node-color: var(--everforest-blue-2);
   --graph-overview-selected-neighbors-node-color: var(--everforest-blue-5);
   --graph-overview-unselected-node-color: var(--everforest-gray5);
-  --graph-overview-explore-node-color: var(--everforest-blue-4);
+  --graph-overview-explore-node-color: var(--everforest-blue-2);
   --graph-overview-default-edge-color: var(--everforest-light-gray1);
   --graph-overview-selected-edge-color: var(--everforest-blue-5);
   --graph-overview-unselected-edge-color: var(--everforest-light-gray2);
@@ -609,7 +654,7 @@ em-emoji-picker {
     --graph-overview-label-color: var(--everforest-bg-dark);
     --graph-overview-default-node-color: var(--everforest-gray2);
     --graph-overview-selected-node-color: var(--everforest-blue-5);
-    --graph-overview-selected-neighbors-node-color: var(--everforest-blue-3);
+    --graph-overview-selected-neighbors-node-color: var(--everforest-blue-4);
     --graph-overview-unselected-node-color: var(--everforest-dark-gray5);
     --graph-overview-explore-node-color: var(--everforest-blue-5);
     --graph-overview-default-edge-color: var(--everforest-gray1);
@@ -617,7 +662,7 @@ em-emoji-picker {
     --graph-overview-unselected-edge-color: var(--everforest-dark-gray5);
   }
   html:not(.bp3-light) #rm-canvas-container .sigma-labels {
-    filter: invert(1);
+    filter: invert(1) hue-rotate(180deg);
   }
 }
 .bp3-dark #rm-canvas-container {
@@ -625,7 +670,7 @@ em-emoji-picker {
   --graph-overview-label-color: var(--everforest-bg-dark);
   --graph-overview-default-node-color: var(--everforest-gray2);
   --graph-overview-selected-node-color: var(--everforest-blue-5);
-  --graph-overview-selected-neighbors-node-color: var(--everforest-blue-3);
+  --graph-overview-selected-neighbors-node-color: var(--everforest-blue-4);
   --graph-overview-unselected-node-color: var(--everforest-dark-gray5);
   --graph-overview-explore-node-color: var(--everforest-blue-5);
   --graph-overview-default-edge-color: var(--everforest-gray1);
@@ -634,7 +679,7 @@ em-emoji-picker {
 }
 
 .bp3-dark #rm-canvas-container .sigma-labels {
-  filter: invert(1);
+  filter: invert(1) hue-rotate(180deg);
 }
 
 /* Setting menu in graph dropdown */

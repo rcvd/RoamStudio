@@ -588,16 +588,61 @@ em-emoji-picker {
   display: none;
 }
 
+@property --graph-overview-default-node-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --graph-overview-selected-node-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --graph-overview-selected-neighbors-node-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --graph-overview-unselected-node-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --graph-overview-explore-node-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --graph-overview-default-edge-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --graph-overview-selected-edge-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --graph-overview-unselected-edge-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --graph-overview-label-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
 .bp3-light #rm-canvas-container,
 #rm-canvas-container {
   background-color: var(--craft-bg-light);
   --graph-overview-label-font: Inter;
   --graph-overview-label-color: #202224;
   --graph-overview-default-node-color: #ababab;
-  --graph-overview-selected-node-color: #0087ff;
+  --graph-overview-selected-node-color: #0070d6;
   --graph-overview-selected-neighbors-node-color: #2ec8ff;
   --graph-overview-unselected-node-color: #b6b6b6;
-  --graph-overview-explore-node-color: #0087ff;
+  --graph-overview-explore-node-color: #0070d6;
   --graph-overview-default-edge-color: #cdcdcd;
   --graph-overview-selected-edge-color: #2ec8ff;
   --graph-overview-unselected-edge-color: #e9e9e9;
@@ -609,7 +654,7 @@ em-emoji-picker {
     --graph-overview-label-color: var(--craft-bg-dark);
     --graph-overview-default-node-color: #757575;
     --graph-overview-selected-node-color: #2ec8ff;
-    --graph-overview-selected-neighbors-node-color: #0070d6;
+    --graph-overview-selected-neighbors-node-color: #0087ff;
     --graph-overview-unselected-node-color: #414141;
     --graph-overview-explore-node-color: #2ec8ff;
     --graph-overview-default-edge-color: #494b4d;
@@ -617,7 +662,7 @@ em-emoji-picker {
     --graph-overview-unselected-edge-color: #414141;
   }
   html:not(.bp3-light) #rm-canvas-container .sigma-labels {
-    filter: invert(1);
+    filter: invert(1) hue-rotate(180deg);
   }
 }
 .bp3-dark #rm-canvas-container {
@@ -625,7 +670,7 @@ em-emoji-picker {
   --graph-overview-label-color: var(--craft-bg-dark);
   --graph-overview-default-node-color: #757575;
   --graph-overview-selected-node-color: #2ec8ff;
-  --graph-overview-selected-neighbors-node-color: #0070d6;
+  --graph-overview-selected-neighbors-node-color: #0087ff;
   --graph-overview-unselected-node-color: #414141;
   --graph-overview-explore-node-color: #2ec8ff;
   --graph-overview-default-edge-color: #494b4d;
@@ -634,7 +679,7 @@ em-emoji-picker {
 }
 
 .bp3-dark #rm-canvas-container .sigma-labels {
-  filter: invert(1);
+  filter: invert(1) hue-rotate(180deg);
 }
 
 /* Setting menu in graph dropdown */
