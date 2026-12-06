@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.7.0 — 2026-12-06
+
 - New theme **Claudette**, inspired by Claude: Claude's warm palette from the Claude website (an ivory page and a sand sidebar in Light, warm dark grays in Dark), text and the interface in Anthropic Sans and headings in Anthropic Serif where your device has them, otherwise Inter and Source Serif 4. Links in Claude's blue, tags, done tasks and the focused bullet in clay, the primary button as Claude's clay send button, and buttons, fields, menus and dialogs with Claude's rounded corners and soft shadows.
 - New font choices for **Font family** and **Heading font** under every theme: **Anthropic Sans, Inter**, **Anthropic Serif, Source Serif 4** (for serif page text, as in Claude's replies) and **Source Serif 4** (embedded).
 
