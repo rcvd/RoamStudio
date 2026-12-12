@@ -4,6 +4,7 @@
 
 - With **Appearance** set to **Dark**, every theme shows the borders **Auto** shows on a dark system. Before, Dark removed them from the **Live AI** plugin's buttons (the controls of its results and chat window, the scope buttons of "Ask your graph"), its text field for confirming a tool, and its code blocks, from the bottom line of the agent chat's history search, and from the link in the callout Roam shows in Chrome.
 - With the **Lucide** or **Phosphor** icon theme, the back button in the top bar of Roam's desktop app shows the icon theme's arrow, like the forward button next to it. It kept BlueprintJS's arrow.
+- A heading's bullet sits on the middle of the heading again, in every theme. It sat below it, by about 6px for **Heading 1** (9px in **Minimal**), 4px for Heading 2 and 2.5px for Heading 3, whether the block was expanded or collapsed.
 
 ## 2.8.2 — 2026-12-09
 

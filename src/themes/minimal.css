@@ -721,9 +721,14 @@ em-emoji-picker {
   margin-bottom: calc(1rem * var(--rs-heading-spacing, 1));
 }
 
+/* A heading's controls are one heading line tall (the input's line height) and center the
+   bullet in it. Roam pads them at the top instead (site.css,
+   `.rm-heading-level-1 > .rm-block-main > .rm-block__controls { padding-top: 12px }`, less
+   for levels 2 and 3), which moved the centered bullet below the heading's middle. */
 .rm-heading-level-1 > .rm-block__self > .rm-block__controls {
   min-height: round(1.5 * var(--rs-h1-size, 28px), 1px);
   margin: 4px 0;
+  padding-top: 0;
 }
 
 .rm-heading-level-1 > .rm-block__self .rm-block__input {
@@ -738,6 +743,7 @@ em-emoji-picker {
 .rm-heading-level-2 > .rm-block__self > .rm-block__controls {
   min-height: round(1.5 * var(--rs-h2-size, 22px), 1px);
   margin: 4px 0;
+  padding-top: 0;
 }
 
 .rm-heading-level-2 > .rm-block__self .rm-block__input {
@@ -752,6 +758,7 @@ em-emoji-picker {
 .rm-heading-level-3 > .rm-block__self > .rm-block__controls {
   min-height: round(1.5 * var(--rs-h3-size, 18px), 1px);
   margin: 4px 0;
+  padding-top: 0;
 }
 
 .rm-heading-level-3 > .rm-block__self .rm-block__input {
