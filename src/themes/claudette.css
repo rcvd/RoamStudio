@@ -23249,15 +23249,11 @@ html:root.has-blueprint-extension .full-results-chat-assistant-message, html:roo
   background-color: transparent;
 }
 
-.bp3-button,
-.bp3-dark .bp3-button {
+.bp3-button {
   border-top: none;
   border-right: none;
   border-bottom: none;
   border-left: none;
-}
-
-.bp3-button {
   border-radius: 3px;
   font-size: 14px;
 }
@@ -26007,31 +26003,31 @@ button.emoji-mart-search-icon {
 
 a:focus,
 .bp3-dark a:focus {
-  border-bottom: none;
   color: light-dark(var(--claudette-blue-2), var(--claudette-blue-5));
 }
 
 a:focus {
+  border-bottom: none;
   text-decoration: none;
 }
 
 a:hover,
 .bp3-dark a:hover {
-  border-bottom: none;
   color: light-dark(var(--claudette-blue-2), var(--claudette-blue-5));
 }
 
 a:hover {
+  border-bottom: none;
   text-decoration: underline;
 }
 
 a,
 .bp3-dark a {
-  border-bottom: none;
   color: light-dark(var(--claudette-blue-2), var(--claudette-blue-5));
 }
 
 a {
+  border-bottom: none;
   text-decoration: none;
 }
 
@@ -26089,15 +26085,15 @@ input:focus,
 input,
 .bp3-dark input {
   background-color: light-dark(#ffffff, rgba(0, 0, 0, 0.3));
-  border-top: none;
-  border-right: none;
-  border-bottom: none;
-  border-left: none;
   box-shadow: 0 0 0 0 color-mix(in srgb, var(--claudette-blue-3) 0%, transparent), 0 0 0 0 color-mix(in srgb, var(--claudette-blue-3) 0%, transparent), inset 0 0 0 1px rgba(0, 0, 0, 0.15), inset 0 1px 1px rgba(0, 0, 0, 0.2);
   color: light-dark(var(--claudette-dark-gray1), var(--claudette-bg-light));
 }
 
 input {
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  border-left: none;
   border-radius: 3px;
   font-size: 1rem;
   font-weight: 400;
@@ -26120,15 +26116,15 @@ pre code,
 pre,
 .bp3-dark pre {
   background-color: light-dark(rgba(255, 255, 255, 0.7), rgba(0, 0, 0, 0.3));
-  border-top: none;
-  border-right: none;
-  border-bottom: none;
-  border-left: none;
   box-shadow: inset 0 0 0 1px light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.4));
   color: light-dark(var(--claudette-dark-gray1), var(--claudette-bg-light));
 }
 
 pre {
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  border-left: none;
   border-radius: 3px;
   font-size: 0.9rem;
 }

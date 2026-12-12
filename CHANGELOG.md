@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- With **Appearance** set to **Dark**, every theme shows the borders **Auto** shows on a dark system. Before, Dark removed them from the **Live AI** plugin's buttons (the controls of its results and chat window, the scope buttons of "Ask your graph"), its text field for confirming a tool, and its code blocks, from the bottom line of the agent chat's history search, and from the link in the callout Roam shows in Chrome.
+
 ## 2.8.2 — 2026-12-09
 
 - With **Appearance** set to **Light**, every theme shows the sizes, corner radii, weights and spacing **Auto** shows on a light system. Before, Light gave some elements Blueprint's values instead of the theme's, most of them under **Quattro**, **Craft** and **Things**: under Quattro, for example, text fields and menu items had 3px corners instead of 5 or 6px, and text fields 15px text instead of 13.5px. Under every theme a block's reference count and some fields were larger, and the agent chat's code blocks had 3px corners instead of 6px. Under Quattro, Craft and Things, BlueprintJS's code elements (in the Zotero plugin's settings, say) also take the colors Auto shows. In Light on a dark system, the spacers in the graph view's control panel and the PDF toolbar and the SmartBlocks menu's images are no longer inverted.

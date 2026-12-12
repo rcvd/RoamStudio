@@ -23243,15 +23243,11 @@ html:root.has-blueprint-extension .full-results-chat-assistant-message, html:roo
   background-color: transparent;
 }
 
-.bp3-button,
-.bp3-dark .bp3-button {
+.bp3-button {
   border-top: none;
   border-right: none;
   border-bottom: none;
   border-left: none;
-}
-
-.bp3-button {
   border-radius: 3px;
   font-size: 14px;
 }
@@ -26001,31 +25997,31 @@ button.emoji-mart-search-icon {
 
 a:focus,
 .bp3-dark a:focus {
-  border-bottom: none;
   color: light-dark(var(--kronberg-signal-2), var(--kronberg-signal-5));
 }
 
 a:focus {
+  border-bottom: none;
   text-decoration: none;
 }
 
 a:hover,
 .bp3-dark a:hover {
-  border-bottom: none;
   color: light-dark(var(--kronberg-signal-2), var(--kronberg-signal-5));
 }
 
 a:hover {
+  border-bottom: none;
   text-decoration: underline;
 }
 
 a,
 .bp3-dark a {
-  border-bottom: none;
   color: light-dark(var(--kronberg-signal-2), var(--kronberg-signal-5));
 }
 
 a {
+  border-bottom: none;
   text-decoration: none;
 }
 
@@ -26083,15 +26079,15 @@ input:focus,
 input,
 .bp3-dark input {
   background-color: light-dark(#f5f3ef, rgba(30, 29, 27, 0.3));
-  border-top: none;
-  border-right: none;
-  border-bottom: none;
-  border-left: none;
   box-shadow: 0 0 0 0 color-mix(in srgb, var(--kronberg-signal-3) 0%, transparent), 0 0 0 0 color-mix(in srgb, var(--kronberg-signal-3) 0%, transparent), inset 0 0 0 1px rgba(30, 29, 27, 0.15), inset 0 1px 1px rgba(30, 29, 27, 0.2);
   color: light-dark(var(--kronberg-dark-gray1), var(--kronberg-bg-light));
 }
 
 input {
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  border-left: none;
   border-radius: 3px;
   font-size: 1rem;
   font-weight: 400;
@@ -26114,15 +26110,15 @@ pre code,
 pre,
 .bp3-dark pre {
   background-color: light-dark(rgba(245, 243, 239, 0.7), rgba(30, 29, 27, 0.3));
-  border-top: none;
-  border-right: none;
-  border-bottom: none;
-  border-left: none;
   box-shadow: inset 0 0 0 1px light-dark(rgba(30, 29, 27, 0.15), rgba(30, 29, 27, 0.4));
   color: light-dark(var(--kronberg-dark-gray1), var(--kronberg-bg-light));
 }
 
 pre {
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  border-left: none;
   border-radius: 3px;
   font-size: 0.9rem;
 }
