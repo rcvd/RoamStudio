@@ -136,6 +136,7 @@
 .bp3-icon-video:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a),
 .bp3-popover .bp3-icon-zoom-in:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a),
 .bp3-icon-applications:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a),
+.bp3-icon-arrow-left:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a),
 .bp3-icon-arrow-right:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a),
 .bp3-icon-build:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a),
 .bp3-icon-caret-down:not(.rm-caret):is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a),
@@ -448,6 +449,8 @@
 .bp3-popover .bp3-icon-zoom-in:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a)::before,
 .bp3-icon-applications:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a) > svg,
 .bp3-icon-applications:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a)::before,
+.bp3-icon-arrow-left:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a) > svg,
+.bp3-icon-arrow-left:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a)::before,
 .bp3-icon-arrow-right:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a) > svg,
 .bp3-icon-arrow-right:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a)::before,
 .bp3-icon-build:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a) > svg,
@@ -653,6 +656,7 @@
 .bp3-icon-video:not(:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a))::before,
 .bp3-popover .bp3-icon-zoom-in:not(:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a))::before,
 .bp3-icon-applications:not(:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a))::before,
+.bp3-icon-arrow-left:not(:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a))::before,
 .bp3-icon-arrow-right:not(:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a))::before,
 .bp3-icon-build:not(:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a))::before,
 .bp3-icon-caret-down:not(.rm-caret):not(:is(.bp3-icon, .bp3-icon-standard, .bp3-icon-large, .bp3-icon-small):not(.bp3-button, button, a))::before,
@@ -1135,6 +1139,10 @@
 
 .bp3-icon-applications {
   --rs-x-icon: url("data:image/svg+xml,%3Csvg width='16' height='16' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M200,42H56A14,14,0,0,0,42,56V200a14,14,0,0,0,14,14H200a14,14,0,0,0,14-14V56A14,14,0,0,0,200,42Zm2,14v66H134V54h66A2,2,0,0,1,202,56ZM56,54h66v68H54V56A2,2,0,0,1,56,54ZM54,200V134h68v68H56A2,2,0,0,1,54,200Zm146,2H134V134h68v66A2,2,0,0,1,200,202Z'/%3E%3C/svg%3E");
+}
+
+.bp3-icon-arrow-left {
+  --rs-x-icon: url("data:image/svg+xml,%3Csvg width='16' height='16' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='currentColor'%3E%3Cpath d='M222,128a6,6,0,0,1-6,6H54.49l61.75,61.76a6,6,0,1,1-8.48,8.48l-72-72a6,6,0,0,1,0-8.48l72-72a6,6,0,0,1,8.48,8.48L54.49,122H216A6,6,0,0,1,222,128Z'/%3E%3C/svg%3E");
 }
 
 .bp3-icon-arrow-right {
